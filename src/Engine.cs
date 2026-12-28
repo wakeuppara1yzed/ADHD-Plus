@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("0.1.0.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
