@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
@@ -123,7 +123,10 @@ static class Program {
                 }
                 Preferences();
                 Prepare();
-                using(var window=new Shell())Application.Run(window);
+                try{
+                    if(ViaHapp)Happ.Begin();
+                    using(var window=new Shell())Application.Run(window);
+                }finally{Happ.End();}
                 gate.ReleaseMutex();
             }
         }catch(Exception){

@@ -138,7 +138,7 @@ sealed partial class Shell : Form {
     int checkedAt;
 
     void Tick(object sender,EventArgs args){
-        if(Program.ViaHapp && Active!=null && (Active.Waiting || Active.Alive) && Program.Since(checkedAt)>(Active.Waiting?400:3500)){
+        if(Program.ViaHapp && Program.Since(checkedAt)>(!Happ.Ready?400:3500)){
             checkedAt=Program.Now;
             Happ.Ensure();
         }
@@ -220,12 +220,13 @@ sealed partial class Shell : Form {
             case Connection:
                 string question=Program.ViaHapp?
                     "Use the Windows connection without the Happ proxy? This mode uses separate sign-ins.":
-                    "Switch to Happ? This requires Happ and a local SOCKS5 proxy on port 10808. This mode uses separate profiles.";
+                    "Switch to Happ? This requires a local SOCKS5 proxy on port 10808 and uses separate sign-ins.\n\nIf Happ is disconnected, ADHD+ temporarily disables TUN and the system proxy in Happ. Close ADHD+ normally to disconnect and restore those settings. Existing connections stay active.";
                 if(MessageBoxEx(Handle,question,"ADHD+",0x124,0x0409)==6){
                     try{
                         Program.WriteChanged(Path.Combine(Program.Folder,"connection.txt"),Program.ViaHapp?"system":"happ");
                         Program.ViaHapp=!Program.ViaHapp;
                         foreach(var f in feeds)f.Close();
+                        if(Program.ViaHapp)Happ.Begin();else Happ.End();
                     }catch(Exception){MessageBox.Show(this,"Could not save your connection settings.","ADHD+");}
                 }
                 Invalidate();break;

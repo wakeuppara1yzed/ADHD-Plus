@@ -1,6 +1,6 @@
 # ADHD+
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v1.3.0/ADHD-Plus-Setup-1.3.0-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v1.4.0/ADHD-Plus-Setup-1.4.0-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
 
 [![Donate USDT](docs/donate.svg)](#donate)
 
@@ -14,7 +14,7 @@ The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resi
 
 ## Install
 
-1. Open **Releases** on this repository and download `ADHD-Plus-Setup-1.3.0-x64.exe`.
+1. Open **Releases** on this repository and download `ADHD-Plus-Setup-1.4.0-x64.exe`.
 2. Run the installer and select whether to create a desktop shortcut.
 3. Launch **ADHD+** from the Start menu or desktop. Choose a feed and sign in on the website if you want personalized recommendations.
 
@@ -25,7 +25,7 @@ You need Windows 10 version 1809 or later, or Windows 11, on an x64 PC with inte
 - **One window for three platforms.** Switch between Reels, TikTok, and Shorts with a swipe or a keyboard shortcut.
 - **Personalized feeds.** Sign in on each platform and keep your sessions in dedicated browser profiles.
 - **Always on top.** Pin the resizable window beside another app.
-- **Optional Happ integration.** Route video feeds through a local SOCKS5 proxy.
+- **[Optional Happ integration](#optional-happ-connection).** Route video feeds through a local SOCKS5 proxy.
 - **Single-file installer.** Install ADHD+ for your Windows account and launch it from the desktop or Start menu.
 
 ## Controls
@@ -51,9 +51,29 @@ Uninstalling ADHD+ leaves local profiles and preferences on the computer. If you
 
 ## Optional Happ connection
 
-New installations use the Windows network connection. To route ADHD+ through Happ, install Happ separately, select a working server, and configure its local SOCKS5 proxy on `127.0.0.1:10808`. Keep TUN and the system proxy off in Happ. To share the connection with another app, set its SOCKS5 proxy to the same address.
+New installations use **Connection: System**. Choose **Happ** if you want ADHD+ to start a local proxy for its feeds while the rest of Windows keeps its usual connection.
 
-Click **Connection** on the ADHD+ home screen and confirm the switch to Happ. If Happ is unavailable, ADHD+ waits for it and offers a retry. It never switches back to System automatically. Existing Happ users keep their connection mode when upgrading.
+### Set up Happ for Windows
+
+1. Install [Happ for Windows x64](https://www.happ.su/main) in its default folder, `C:\Program Files\FlyFrogLLC\Happ`. Happ is a separate download. You need your own server or subscription.
+2. Open Happ, add your subscription or server, and select a working server. Connect once to check that it works, then disconnect.
+3. In Happ settings, check that the local SOCKS5 proxy uses `127.0.0.1` on port `10808`. Keep LAN access disabled. If you normally use Happ for all of Windows, leave **TUN** enabled while disconnected.
+4. Open ADHD+. At the bottom of the home screen, click **Connection: System** and confirm the switch. The label changes to **Connection: Happ**. If it already says **Connection: Happ**, keep that setting.
+5. Open a feed. You may need to sign in once because System and Happ use separate browser profiles. ADHD+ remembers your choice.
+
+### What happens when you open or close ADHD+
+
+| What you do | What happens |
+| --- | --- |
+| Open ADHD+ with Happ disconnected | ADHD+ temporarily turns off TUN and the system proxy in Happ, then starts the local proxy. Other apps keep their usual connection unless configured to use that proxy. |
+| Minimize ADHD+ or switch feeds | The connection stays active. |
+| Close ADHD+ with **X** or **Alt+F4** | ADHD+ disconnects the session it started and restores your previous Happ settings. Happ itself may stay open in the tray. |
+| Connect Happ manually before opening ADHD+ | ADHD+ uses the existing local proxy and leaves your connection running when you close the app. |
+| Switch back to **Connection: System** | ADHD+ releases its own Happ session and uses the Windows connection. |
+
+**To use Happ for all of Windows afterward**, close ADHD+ normally, check that TUN is enabled in Happ, then click Connect in Happ. Disconnect there when you finish.
+
+**If a feed says “Happ is offline”**, check the selected server, installation folder and SOCKS5 port, then click Retry. ADHD+ never falls back to System automatically. If you force-quit ADHD+ in Task Manager or Windows crashes, automatic cleanup may be skipped. Disconnect in Happ and restore your preferred TUN and system proxy settings manually.
 
 ## Build from source
 
