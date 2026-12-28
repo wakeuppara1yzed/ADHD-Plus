@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHD+</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ui.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M3 19 8 5" stroke="#ff9a73"/><path d="M10 19 15 5" stroke="#b6a6ff"/><path d="M17 19 22 5" stroke="#74f4c2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g transform="rotate(39 12 12)"><path d="M7 3h10M9 3v8l-3 4h12l-3-4V3m-3 12v7"/></g></symbol>
+<symbol id="size" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M11 17h2M2 10l2 2-2 2m20 0-2-2 2-2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="min" viewBox="0 0 24 24"><path d="M5 14h14"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M5 12h15M12 5l-7 7 7 7"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-2-7l2 2m0-6v6h-6"/></symbol>
+</defs></svg>
+<header>
+<button id="brand" data-action="home"><svg><use href="#mark"/></svg>ADHD+</button>
+<span class="spacer"></span>
+<button id="language" data-action="language" class="homeOnly" aria-haspopup="true" aria-expanded="false"></button>
+<button data-action="info" class="homeOnly"><svg><use href="#info"/></svg></button>
+<button data-action="back" class="feedOnly"><svg><use href="#back"/></svg></button>
+<button data-action="reload" class="feedOnly"><svg><use href="#reload"/></svg></button>
+<button data-action="reset"><svg><use href="#size"/></svg></button>
+<button data-action="pin"><svg><use href="#pin"/></svg></button>
+<button data-action="min"><svg><use href="#min"/></svg></button>
+<button data-action="close"><svg><use href="#close"/></svg></button>
+</header>
+<section id="languages" hidden></section>
+<main id="home">
+<div class="art"><img src="art.png" draggable="false" alt=""></div>
+<h1 data-i="Choose"></h1>
+<p data-i="Swipe"></p>
+<div id="cards"></div>
+<button id="connection" data-action="connection"></button>
+</main>
+<nav class="feedOnly"></nav>
+<section id="notice" hidden><img alt=""><h2></h2><p></p><button class="primary" data-action="reload" data-i="Retry"></button></section>
+<dialog>
+<div class="cap"><svg><use href="#mark"/></svg>ADHD+ <span class="spacer"></span><button data-action="dismiss" data-i-title="Close"><svg><use href="#close"/></svg></button></div>
+<h2></h2><p id="description"></p><div id="keys"></div><p id="note"></p>
+<footer><button data-action="dismiss"></button><button class="primary" data-action="apply" data-i="Apply"></button></footer>
+</dialog>
+</body></html>

@@ -1,0 +1,7 @@
+/app/languages.json
+/app/Inter_*.ttf
+/app/LICENSE_FONT
+/dist/
+/build/
+/.cache/
+__pycache__/

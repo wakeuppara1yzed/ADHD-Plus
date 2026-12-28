@@ -159,7 +159,7 @@ sealed partial class Shell {
             g.Restore(clip);
         }
         Frame(g,Color.FromArgb(130,255,255,255),-40,-64,80,128,14,1.05f);
-        float cx=which==2?-6:which==0?6:0;
+        const float cx=0; // Each platform mark is centered in the rotated local coordinate system.
         if(which==2)Fill(g,Color.White,cx-22,-22,44,44,13);
         Platform(g,which,cx-20,-20,40);
         Fill(g,Color.FromArgb(180,255,255,255),-13,54,26,2,1);
@@ -172,10 +172,10 @@ sealed partial class Shell {
             p.AddEllipse(-182,-127,364,254);
             using(var glow=new PathGradientBrush(p){CenterColor=C(0x293345),SurroundColors=new[]{Black}})g.FillPath(glow,p);
         }
-        Poster(g,-65,9,-17,2,C(0xff806e),C(0xe21d47));
-        Poster(g,65,9,17,0,C(0xceafff),C(0x7853f6));
+        Poster(g,-69,9,-17,2,C(0xff806e),C(0xe21d47));
+        Poster(g,69,9,17,0,C(0xceafff),C(0x7853f6));
         Poster(g,0,-5,0,1,C(0x99f9cc),C(0x14ac98));
-        Star(g,-117,-49,7,C(0xffad86));Star(g,118,39,9,C(0xc7abff));Star(g,85,-69,5,Mint);
+        Star(g,-123,-49,7,C(0xffad86));Star(g,124,39,9,C(0xc7abff));Star(g,85,-69,5,Mint);
         Star(g,-124,37,3,Ink);Star(g,128,-25,3,Ink);
         g.Restore(state);
     }

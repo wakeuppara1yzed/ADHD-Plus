@@ -1,4 +1,4 @@
-﻿ADHD+ 0.5.0   /   Windows 10 and 11, x64
+﻿ADHD+ 0.5.1   /   Windows 10 and 11, x64
 
 Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
 switch services. Use the mouse wheel to browse videos. Opened feeds stay in memory.

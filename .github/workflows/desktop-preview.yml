@@ -1,0 +1,45 @@
+name: Desktop preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [preview/0.5.1]
+    paths: ['desktop/**', 'src/Languages.txt', 'src/fonts/**', 'src/ADHD+.ico', '.github/workflows/desktop-preview.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            target: mac-intel
+            arch: x86_64
+          - os: macos-15
+            target: mac-arm
+            arch: arm64
+          - os: ubuntu-24.04
+            target: linux
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Confirm native CPU
+        run: test "$(uname -m)" = "${{ matrix.arch }}"
+      - name: Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth desktop-file-utils libgtk-3-0t64 libnss3 libasound2t64 libgbm1
+      - name: Test and package
+        run: python3 desktop/tools/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preview-${{ matrix.target }}
+          path: desktop/dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
