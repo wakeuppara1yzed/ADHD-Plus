@@ -1,0 +1,21 @@
+ADHD+ · macOS 13+ · First launch
+
+English
+Choose the ZIP for your Mac in Apple menu → About This Mac. Extract it and move ADHD+.app to Applications. This preview is ad hoc signed. It has no Developer ID signature or Apple notarization.
+If macOS says Apple could not verify the app, click Done. Only if you trust the source and have checked the ZIP against SHA256SUMS.txt, open System Settings → Privacy & Security → Security, find ADHD+.app, click Open Anyway and confirm. If macOS reports malware or a damaged app, stop.
+https://support.apple.com/en-us/102445
+
+Русский
+Проверьте процессор в меню Apple → «Об этом Mac». Распакуйте подходящий ZIP и перенесите ADHD+.app в «Программы». У тестовой сборки локальная подпись ad hoc. Подписи Developer ID и нотариализации Apple нет.
+Если Apple не удалось проверить приложение, нажмите «Готово». Только если вы доверяете источнику и сверили контрольную сумму ZIP с SHA256SUMS.txt, откройте «Системные настройки» → «Конфиденциальность и безопасность» → «Безопасность». Найдите ADHD+.app, нажмите «Всё равно открыть» и подтвердите запуск. Если macOS сообщает о вредоносном ПО или повреждении приложения, не запускайте его.
+https://support.apple.com/ru-ru/102445
+
+简体中文
+在苹果菜单 → “关于本机”中确认芯片型号。解压对应的 ZIP，将 ADHD+.app 移到“应用程序”。预览版仅使用临时签名，没有 Developer ID 签名或 Apple 公证。
+如果 Apple 无法验证此应用，请点按“完成”。仅当您信任来源并已对照 SHA256SUMS.txt 核实 ZIP 校验值后，才可前往“系统设置”→“隐私与安全性”→“安全性”，找到 ADHD+.app，点按“仍要打开”并确认。如果系统提示恶意软件或应用已损坏，请勿运行。
+https://support.apple.com/zh-cn/102445
+
+日本語
+Apple メニューの「この Mac について」でチップを確認し、対応する ZIP を展開して ADHD+.app を「アプリケーション」に移動します。このプレビュー版にはアドホック署名のみがあり、Developer ID 署名と Apple の公証はありません。
+Apple が検証できない場合は「完了」を選びます。入手元を信頼し、ZIP のハッシュを SHA256SUMS.txt と照合した場合に限り、「システム設定」→「プライバシーとセキュリティ」→「セキュリティ」で ADHD+.app の「このまま開く」を選んで確認します。マルウェアや破損の警告が出た場合は起動しないでください。
+https://support.apple.com/ja-jp/102445

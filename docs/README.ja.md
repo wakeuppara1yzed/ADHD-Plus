@@ -2,26 +2,30 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**Windows x64 版をダウンロード**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-Setup-0.5.1-x64.exe) · [**macOS・Linux プレビュー版**](#preview) · [VPN とプロキシの設定](#vpn) · [リリース一覧](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [開発を支援する](#donate)
+[**Windows x64 版をダウンロード**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**macOS・Linux プレビュー版**](#preview) · [VPN とプロキシの設定](#vpn) · [リリース一覧](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [開発を支援する](#donate)
 
 **Instagram Reels、TikTok、YouTube Shorts をスマートフォンほどの大きさのウィンドウで楽しめます。** 横にスワイプしてサービスを切り替え、戻ったときに続きを再生できます。アカウント、フォロー、おすすめはサービスごとに独立しています。
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.1/docs/home-ja.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home-ja.png" width="320" alt="ADHD+">
 
 <a name="preview"></a>
 
-## macOS・Linux プレビュー版 · 0.5.1
+## macOS・Linux プレビュー版 · 0.6.0
 
-[0.5.1 のリリースページ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1)からお使いの環境に合うテスト版を選んでください。安定版は引き続き [Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) です。
+[0.6.0 のリリースページ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0)からお使いの環境に合うテスト版を選んでください。安定版は引き続き [Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) です。
 
 | 環境 | インストール方法 |
 | --- | --- |
-| macOS 13 以降 · Intel | [Intel 版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Intel.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
-| macOS 13 以降 · Apple シリコン（M シリーズ） | [Apple シリコン版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Apple-Silicon.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
-| Debian 12 以降 · amd64 | [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus_0.5.1_amd64.deb) をダウンロードし、保存先で `sudo apt install ./adhd-plus_0.5.1_amd64.deb` を実行します。 |
-| Arch Linux · x86_64 | [Arch パッケージ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus-0.5.1-1-x86_64.pkg.tar.zst) をダウンロードし、保存先で `sudo pacman -U ./adhd-plus-0.5.1-1-x86_64.pkg.tar.zst` を実行します。 |
+| macOS 13 以降 · Intel | [Intel 版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Intel.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
+| macOS 13 以降 · Apple シリコン（M シリーズ） | [Apple シリコン版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Apple-Silicon.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
+| Debian 12 以降 · amd64 | [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus_0.6.0_amd64.deb) をダウンロードし、保存先で `sudo apt install ./adhd-plus_0.6.0_amd64.deb` を実行します。 |
+| Arch Linux · x86_64 | [Arch パッケージ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus-0.6.0-1-x86_64.pkg.tar.zst) をダウンロードし、保存先で `sudo pacman -U ./adhd-plus-0.6.0-1-x86_64.pkg.tar.zst` を実行します。 |
 
 Apple メニューの「この Mac について」でプロセッサを確認できます。M シリーズの場合は Apple シリコン版を選びます。Mac 版はアドホック署名のみで、Developer ID 署名と Apple の公証はありません。[初回起動時に macOS がブロックする場合があります](https://support.apple.com/ja-jp/102445)。Linux ではアプリ一覧または `adhd-plus` コマンドから起動します。Wayland 環境によっては、ウィンドウの位置や最前面表示が制限されます。
+
+**Mac での初回起動**
+
+Apple が検証できない場合は「完了」を選びます。入手元を信頼し、ZIP のハッシュを [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/SHA256SUMS.txt) と照合した場合に限り、「システム設定」→「プライバシーとセキュリティ」→「セキュリティ」で ADHD+.app の「このまま開く」を選んで確認します。マルウェアや破損の警告が出た場合は起動しないでください。
 
 内蔵ブラウザーのプロファイルは普段のブラウザーとは別です。フィードを選んで各サイトにログインしてください。[Google は埋め込みブラウザーからのログインを制限することがあります](https://support.google.com/accounts/answer/7675428?hl=ja)。ログイン、再生、いいね、フィードの切り替えをお試しください。
 
@@ -31,7 +35,7 @@ Apple メニューの「この Mac について」でプロセッサを確認で
 
 ## Windows へのインストール
 
-1. `ADHD-Plus-Setup-0.5.1-x64.exe` をダウンロードします。更新する場合は、先に ADHD+ を通常の手順で終了してください。
+1. `ADHD-Plus-Setup-0.6.0-x64.exe` をダウンロードします。更新する場合は、先に ADHD+ を通常の手順で終了してください。
 2. インストーラーを実行します。デスクトップにショートカットを作成するか選べます。現在の Windows ユーザー用にインストールされます。
 3. スタートメニューまたはデスクトップから ADHD+ を開き、フィードを選んで各公式サイトにログインします。
 

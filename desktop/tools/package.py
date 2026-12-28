@@ -83,9 +83,15 @@ def macos(root, arch):
         check_launch(binary)
     tag = 'Apple-Silicon' if arch=='arm64' else 'Intel'
     archive = DIST/f'ADHD-Plus-{VERSION}-macOS-{tag}.zip'
-    run('ditto','-c','-k','--keepParent','--norsrc',bundle,archive)
+    payload = root/'payload'
+    payload.mkdir()
+    bundle.rename(payload/bundle.name)
+    shutil.copyfile(ROOT/'FIRST-OPEN.txt', payload/'FIRST-OPEN.txt')
+    run('ditto','-c','-k','--norsrc',payload,archive)
     run('ditto','-x','-k',archive,root/'check')
     run('codesign','--verify','--deep','--strict',root/'check/ADHD+.app')
+    if (root/'check/FIRST-OPEN.txt').read_bytes() != (ROOT/'FIRST-OPEN.txt').read_bytes():
+        raise ValueError('Missing first-launch instructions')
 
 
 def check_launch(binary):

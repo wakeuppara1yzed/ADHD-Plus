@@ -2,26 +2,30 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**Скачать для Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-Setup-0.5.1-x64.exe) · [**Тестовые версии для macOS и Linux**](#preview) · [Настройка VPN и прокси](#vpn) · [Все версии](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [Поддержать проект](#donate)
+[**Скачать для Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**Тестовые версии для macOS и Linux**](#preview) · [Настройка VPN и прокси](#vpn) · [Все версии](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [Поддержать проект](#donate)
 
 **Instagram Reels, TikTok и YouTube Shorts в одном окне размером с экран телефона.** Переключайтесь свайпом между лентами и возвращайтесь к тому же ролику. У каждой платформы сохраняются свои подписки, рекомендации и аккаунт.
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.1/docs/home-ru.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home-ru.png" width="320" alt="ADHD+">
 
 <a name="preview"></a>
 
-## Предварительная версия для macOS и Linux · 0.5.1
+## Предварительная версия для macOS и Linux · 0.6.0
 
-Выберите сборку на [странице релиза 0.5.1](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1). Это версия для тестирования. Стабильной остаётся [0.5.0 для Windows](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0).
+Выберите сборку на [странице релиза 0.6.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0). Это версия для тестирования. Стабильной остаётся [0.5.0 для Windows](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0).
 
 | Платформа | Установка |
 | --- | --- |
-| macOS 13 и новее · Intel | Скачайте [ZIP для Intel](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Intel.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
-| macOS 13 и новее · Apple Silicon (серия M) | Скачайте [ZIP для Apple Silicon](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Apple-Silicon.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
-| Debian 12 и новее · amd64 | Скачайте [пакет .deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus_0.5.1_amd64.deb). В папке загрузки выполните `sudo apt install ./adhd-plus_0.5.1_amd64.deb`. |
-| Arch Linux · x86_64 | Скачайте [пакет Arch](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus-0.5.1-1-x86_64.pkg.tar.zst). В папке загрузки выполните `sudo pacman -U ./adhd-plus-0.5.1-1-x86_64.pkg.tar.zst`. |
+| macOS 13 и новее · Intel | Скачайте [ZIP для Intel](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Intel.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
+| macOS 13 и новее · Apple Silicon (серия M) | Скачайте [ZIP для Apple Silicon](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Apple-Silicon.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
+| Debian 12 и новее · amd64 | Скачайте [пакет .deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus_0.6.0_amd64.deb). В папке загрузки выполните `sudo apt install ./adhd-plus_0.6.0_amd64.deb`. |
+| Arch Linux · x86_64 | Скачайте [пакет Arch](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus-0.6.0-1-x86_64.pkg.tar.zst). В папке загрузки выполните `sudo pacman -U ./adhd-plus-0.6.0-1-x86_64.pkg.tar.zst`. |
 
 Модель процессора указана в меню Apple → «Об этом Mac». Для чипов M выбирайте Apple Silicon. У сборок локальная подпись ad hoc, нет Developer ID и нотариализации Apple. [macOS может заблокировать первый запуск](https://support.apple.com/ru-ru/102445). В Linux откройте ADHD+ через меню приложений или командой `adhd-plus`. В некоторых окружениях Wayland положение и закрепление окна определяет оконный менеджер.
+
+**Первый запуск на Mac**
+
+Если Apple не удалось проверить приложение, нажмите «Готово». Только если вы доверяете источнику и сверили контрольную сумму ZIP с [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/SHA256SUMS.txt), откройте «Системные настройки» → «Конфиденциальность и безопасность» → «Безопасность». Найдите ADHD+.app, нажмите «Всё равно открыть» и подтвердите запуск. Если macOS сообщает о вредоносном ПО или повреждении приложения, не запускайте его.
 
 В этих сборках есть встроенный браузер. Откройте ленту и войдите в аккаунт на сайте. Профили основного браузера остаются отдельными. [Google может ограничить вход через встроенный браузер](https://support.google.com/accounts/answer/7675428?hl=ru). При тестировании проверьте вход, воспроизведение, лайки и переключение лент.
 
@@ -31,7 +35,7 @@
 
 ## Установка в Windows
 
-1. Скачайте `ADHD-Plus-Setup-0.5.1-x64.exe`. Если ADHD+ уже запущен, закройте его крестиком.
+1. Скачайте `ADHD-Plus-Setup-0.6.0-x64.exe`. Если ADHD+ уже запущен, закройте его крестиком.
 2. Запустите установщик и при желании создайте ярлык на рабочем столе. Приложение установится для вашей учётной записи Windows.
 3. Откройте ADHD+, выберите ленту и войдите в аккаунт на самом сайте.
 

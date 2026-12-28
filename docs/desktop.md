@@ -1,6 +1,6 @@
-# ADHD+ desktop preview · 0.5.1
+# ADHD+ desktop preview · 0.6.0
 
-[Downloads](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1) · [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+[Downloads](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0) · [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ## Before testing
 

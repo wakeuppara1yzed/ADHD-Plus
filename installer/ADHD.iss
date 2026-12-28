@@ -1,10 +1,10 @@
 ﻿[Setup]
 AppId={{269D17CB-3D36-4C8A-BDF0-8411C30BA3F3}
 AppName=ADHD+
-AppVersion=0.5.1
-AppVerName=ADHD+ 0.5.1
+AppVersion=0.6.0
+AppVerName=ADHD+ 0.6.0
 AppPublisher=ADHD+
-VersionInfoVersion=0.5.1.0
+VersionInfoVersion=0.6.0.0
 VersionInfoDescription=ADHD+ Setup
 DefaultDirName={localappdata}\Programs\ADHD+
 DefaultGroupName=ADHD+
@@ -22,7 +22,7 @@ WizardSmallImageFile=small.bmp
 SetupIconFile=..\src\ADHD+.ico
 UninstallDisplayIcon={app}\ADHD+.exe
 OutputDir=dist
-OutputBaseFilename=ADHD-Plus-Setup-0.5.1-x64
+OutputBaseFilename=ADHD-Plus-Setup-0.6.0-x64
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
