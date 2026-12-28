@@ -1,0 +1,23 @@
+﻿ADHD+ 1.1   /   Windows 10 and 11, x64
+
+Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
+switch services. Use the mouse wheel to browse videos. The previous page
+closes when you switch, so playback may resume on a different video.
+
+Click ADHD+ to go home. Click EN / RU to change the interface language.
+This preference is saved. Websites have their own language controls.
+Alt + 1, 2 or 3 selects a feed. Alt + Home returns to the start screen.
+The pin keeps the app on top. Drag the title bar to move the window.
+
+Choose Edge or Chrome at the bottom of the home screen. Sign in directly
+on each site. Each browser, platform and connection mode has its own profile.
+Changing modes may require a new sign-in.
+
+New installations use the Windows network connection. Click Connection
+to opt into Happ. This requires a separate Happ installation with an active
+server, TUN and system proxy off, and local SOCKS5 on 127.0.0.1:10808.
+Happ mode never automatically switches to System. Existing Happ profiles
+keep their original connection mode.
+
+Windows Settings > Apps lets you uninstall ADHD+. Profiles and preferences
+stay on this computer. Sign out on each site first if sharing this PC.

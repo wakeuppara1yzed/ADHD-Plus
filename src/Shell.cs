@@ -1,0 +1,280 @@
+﻿using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Collections.Generic;
+
+sealed partial class Shell : Form {
+    readonly Feed[] feeds;
+    readonly Timer pulse=new Timer{Interval=28};
+    readonly ToolTip hint=new ToolTip{InitialDelay=380,ReshowDelay=120,AutoPopDelay=4500};
+    readonly Dictionary<int, RectangleF> targets=new Dictionary<int, RectangleF>();
+    int current=-1, hover=-1, down=-1, downX,downY, lastGesture, lastWheel, wheelTotal;
+    float scale=1;
+    bool stopped, moving, compact, ready, held, tracking, shortcuts; int dragX,dragY,dragTime;
+    const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
+    static string L(string ru,string en){return Program.L(ru,en);}
+    float W { get{return ClientSize.Width/scale;} }
+    float H { get{return ClientSize.Height/scale;} }
+    int Px(float v){return (int)Math.Round(v*scale);}
+    Feed Active { get{return current<0?null:feeds[current];} }
+    public Shell(){
+        Text=Program.Caption; BackColor=Color.FromArgb(15,16,20); ForeColor=Color.White;
+        Font=new Font("Segoe UI",10); FormBorderStyle=FormBorderStyle.Sizable;
+        MaximizeBox=false;StartPosition=FormStartPosition.Manual;
+        AutoScaleMode=AutoScaleMode.None; DoubleBuffered=true; KeyPreview=true;
+        Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        SetStyle(ControlStyles.ResizeRedraw | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint,true);
+        feeds=new[]{
+            new Feed(0,"Reels","Instagram","https://www.instagram.com/reels/",this),
+            new Feed(1,"TikTok","For You","https://www.tiktok.com/foryou",this),
+            new Feed(2,"Shorts","YouTube","https://www.youtube.com/shorts",this)
+        };
+        var work=Screen.FromPoint(Cursor.Position).WorkingArea;
+        Location=work.Location;
+        try{scale=Math.Max(1,Win.GetDpiForWindow(Handle)/96f);}catch{}
+        MinimumSize=new Size(Px(318),Math.Min(Px(484),work.Height));
+        int height=Math.Min(Px(780),work.Height-Px(26));
+        int width=Math.Min(Px(394),Math.Max(Px(326),(int)(height*.535)));
+        Bounds=new Rectangle(work.X+(work.Width-width)/2,work.Y+(work.Height-height)/2,width,height);
+        int dark=1,round=2;
+        Win.DwmSetWindowAttribute(Handle,20,ref dark,4);
+        Win.DwmSetWindowAttribute(Handle,33,ref round,4);
+        ready=true;
+        LayoutPages();
+        pulse.Tick+=Tick;
+        pulse.Start();
+
+    }
+    void LayoutPages(){
+        if(!ready || WindowState==FormWindowState.Minimized)return;
+        compact=H<620;
+        int y=Px(93);
+        foreach(var f in feeds)f.View.Bounds=new Rectangle(Px(4),y,Math.Max(1,ClientSize.Width-Px(8)),Math.Max(1,ClientSize.Height-y-Px(5)));
+        if(Active!=null && Active.Alive)Active.SizePage(scale);
+        Invalidate();
+    }
+    protected override void OnResize(EventArgs e){
+        base.OnResize(e);if(!ready)return;
+        if(WindowState==FormWindowState.Minimized){
+
+            stopped=true;
+        }else{
+            LayoutPages();
+            if(stopped && Active!=null)Active.Wake(scale);
+            stopped=false;
+        }
+    }
+    void SelectFeed(int index,bool restart=false){
+        if(index< -1 || index>2 || (index==current && !restart))return;
+        if(Active!=null){
+            if(Active.Waiting || (restart && index==current))Active.Close();
+            else if(Active.Alive){ if(index<0)Active.Close(); else Active.View.Hide(); }
+        }
+        current=index;hover=-1;hint.RemoveAll();
+        lastGesture=Program.Now;
+        if(Active!=null){
+            Feed f=Active;
+            if(f.Alive)f.Wake(scale);
+            else if(!f.Pending){
+                try{f.Open();}catch{f.Failed=true;f.Pending=false;}
+            }
+        }
+        Invalidate();
+    }
+    void Step(int d){
+        if(Program.Since(lastGesture)<460 && current>=0)return;
+        SelectFeed(current<0?(d>0?0:2):(current+3+d)%3);
+    }
+    int checkedAt;
+    bool interrupted;
+    void Tick(object sender,EventArgs args){
+        if(Program.ViaHapp && Active!=null && (Active.Waiting || Active.Alive) && Program.Since(checkedAt)>(Active.Waiting?400:3500)){
+            checkedAt=Program.Now;
+            bool available=Happ.Ensure();
+            if(!available && Active.Alive)interrupted=true;
+            if(available && interrupted && Active.Alive){Active.Navigate(3);interrupted=false;}
+        }
+        for(int i=0;i<feeds.Length;i++){
+            Feed f=feeds[i];
+            bool front=i==current && !stopped;
+            if(f.Pending){
+                f.Attach();
+                if(f.Alive){
+                    if(front){
+                        f.Wake(scale);
+                        foreach(var old in feeds)if(old!=f && old.Alive)old.Close();
+                    }else if(i!=current)f.Close();
+                }
+                Invalidate();
+            }
+            if(f.Window==IntPtr.Zero)continue;
+            if(i!=current && (Active==null || !Active.Pending || Program.Since(Active.Opened)>1050)){f.Close();continue;}
+            if(!f.Alive){
+                f.Close();f.Failed=true;Invalidate();continue;
+            }
+        }
+        // Only watch for a horizontal left-button drag inside the current feed.
+        // No global input hook, keyboard capture, page content or browser add-on.
+        bool foreground=(Win.GetForegroundWindow()==Handle || (Active!=null && Active.Alive && Win.GetForegroundWindow()==Active.Window)) && !stopped;
+        if(foreground!=shortcuts)SetShortcuts(foreground);
+        if(!foreground || Active==null || !Active.Alive || moving){
+            held=false;tracking=false;return;
+        }
+        bool left=Win.GetAsyncKeyState(1)<0;
+        if(left){
+            Point p=PointToClient(Cursor.Position);
+            if(!held){
+                tracking=Active.View.Bounds.Contains(p) && p.Y>Px(125) && p.Y<Height-Px(32);
+                dragX=p.X;dragY=p.Y;dragTime=Program.Now;
+            }else if(tracking){
+                int dx=p.X-dragX,dy=Math.Abs(p.Y-dragY);
+                if(Program.Since(dragTime)>1050 || (dy>Px(24) && dy>Math.Abs(dx)))tracking=false;
+                else if(Math.Abs(dx)>Px(64) && Math.Abs(dx)>dy*1.6){
+                    tracking=false;Step(dx<0?1:-1);
+                }
+            }
+        }else tracking=false;
+        held=left;
+    }
+    void SetShortcuts(bool enable){
+        shortcuts=enable;
+        for(int i=0;i<4;i++){
+            if(enable)Win.RegisterHotKey(Handle,120+i,0x4001,(uint)(i==3?0x24:0x31+i));
+            else Win.UnregisterHotKey(Handle,120+i);
+        }
+    }
+    int Hit(int x,int y){
+        foreach(var pair in targets)if(pair.Value.Contains(x/scale,y/scale))return pair.Key;
+        return -1;
+    }
+    string Hint(int id){
+        switch(id){
+            case Language:return L("Switch to English","Переключить на русский");
+            case Connection:return L("Настройки подключения","Connection settings");
+            case Home:return L("На главную   ·   Alt + Home","Home   ·   Alt + Home");
+            case Back:return L("Назад на сайте","Go back");
+            case Reload:return L("Обновить страницу","Reload page");
+            case Pin:return TopMost?L("Открепить окно","Unpin window"):L("Поверх всех окон","Always on top");
+            case Min:return L("Свернуть","Minimize");
+            case Quit:return L("Закрыть","Close");
+            case Retry:return L("Попробовать снова","Try again");
+            case Info:return L("Управление и аккаунты","Controls and accounts");
+            case Browser:return Program.UseChrome?L("Переключиться на отдельный профиль Edge","Switch to Edge"):L("Переключиться на отдельный профиль Chrome","Switch to Chrome");
+            default:return id>=0 && id<=2 ? (id==current?L("Вернуться в ленту ","Return to "):L("Открыть ","Open "))+feeds[id].Name+"   ·   Alt + "+(id+1):null;
+        }
+    }
+    void ActionFor(int id){
+        if(id>=0 && id<3){SelectFeed(id,current==id && !feeds[id].Pending);return;}
+        switch(id){
+            case Language:
+                try{
+                    Program.WriteChanged(Path.Combine(Program.Folder,"language.txt"),Program.English?"ru":"en");
+                    Program.English=!Program.English; Text=Program.Caption;
+                }catch(Exception ex){MessageBox.Show(this,ex.Message,"ADHD+");}
+                hover=-1;hint.RemoveAll();Invalidate();break;
+            case Connection:
+                string question=Program.ViaHapp?
+                    L("Использовать обычное подключение Windows без прокси Happ? В этом режиме нужен отдельный вход на сайты.","Use the Windows connection without the Happ proxy? This mode uses separate sign-ins."):
+                    L("Переключиться на Happ? Нужны установленный Happ и локальный SOCKS5 на порту 10808. Для этого режима используются отдельные профили.","Switch to Happ? This requires Happ and a local SOCKS5 proxy on port 10808. This mode uses separate profiles.");
+                if(MessageBox.Show(this,question,"ADHD+",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes){
+                    try{
+                        Program.WriteChanged(Path.Combine(Program.Folder,"connection.txt"),Program.ViaHapp?"system":"happ");
+                        Program.ViaHapp=!Program.ViaHapp;
+                        interrupted=false;
+                    }catch(Exception ex){MessageBox.Show(this,ex.Message,"ADHD+");}
+                }
+                Invalidate();break;
+            case Browser:Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
+            case Home:SelectFeed(-1);break;
+            case Pin:TopMost=!TopMost;hint.SetToolTip(this,Hint(Pin));Invalidate();break;
+            case Min:WindowState=FormWindowState.Minimized;break;
+            case Quit:Close();break;
+            case Retry:SelectFeed(current,true);break;
+            case Back:if(Active!=null)Active.Navigate(1);break;
+            case Reload:if(Active!=null){if(Active.Alive)Active.Navigate(3);else SelectFeed(current,true);}break;
+            case Info:
+                MessageBox.Show(this,L(
+                  "Потяните мышью вбок по ряду платформ или по ролику. Колесо листает ролики. Alt + 1, 2, 3 выбирают платформу. Кнопка ADHD+ возвращает на главную. Булавка закрепляет окно.\n\nВойдите на каждом сайте. При переключении лента открывается заново. Внизу главного экрана можно сменить браузер и подключение. Для каждого режима сохраняются отдельные профили.\n\nКнопка EN / RU меняет язык приложения. Язык самих сайтов настраивается отдельно.",
+                  "Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top.\n\nSign in on each website. Switching platforms reloads the feed. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nEN / RU switches the app language. Websites have their own language settings."),
+                  L("Как пользоваться ADHD+","Using ADHD+"),MessageBoxButtons.OK,MessageBoxIcon.Information);
+                break;
+        }
+    }
+    protected override void OnMouseDown(MouseEventArgs e){
+        base.OnMouseDown(e);
+        if(e.Button!=MouseButtons.Left)return;
+        down=Hit(e.X,e.Y);downX=e.X;downY=e.Y;
+        if(down<0 && e.Y<Px(44)){
+            Win.ReleaseCapture();Win.SendMessage(Handle,0xa1,(IntPtr)2,IntPtr.Zero);return;
+        }
+        moving=true;Capture=true;Invalidate();
+    }
+    protected override void OnMouseMove(MouseEventArgs e){
+        base.OnMouseMove(e);
+        if(moving && e.Button==MouseButtons.Left && downY>=Px(44) && Math.Abs(e.X-downX)>Px(48) && Math.Abs(e.X-downX)>Math.Abs(e.Y-downY)*1.4){
+            moving=false;Capture=false;down=-1; Step(e.X<downX?1:-1);return;
+        }
+        int next=Hit(e.X,e.Y);if(next==hover)return;
+        hover=next;Cursor=hover<0?Cursors.Default:Cursors.Hand;
+        hint.SetToolTip(this,Hint(hover));Invalidate();
+    }
+    protected override void OnMouseUp(MouseEventArgs e){
+        base.OnMouseUp(e);
+        bool clicked=moving && e.Button==MouseButtons.Left && down>=0 && down==Hit(e.X,e.Y);
+        int old=down;down=-1;Capture=false;moving=false;Invalidate();
+        if(clicked)ActionFor(old);
+    }
+    protected override void OnMouseLeave(EventArgs e){
+        base.OnMouseLeave(e);hover=-1;Invalidate();
+    }
+    protected override bool ProcessCmdKey(ref Message msg, Keys key){
+        if(key==(Keys.Alt|Keys.Home)){SelectFeed(-1);return true;}
+        if(key==(Keys.Alt|Keys.D1)||key==(Keys.Alt|Keys.D2)||key==(Keys.Alt|Keys.D3)){
+            SelectFeed((int)(key&Keys.KeyCode)-(int)Keys.D1);return true;
+        }
+        if(key==Keys.Left || key==Keys.Right){Step(key==Keys.Right?1:-1);return true;}
+        if(key==Keys.F5 && Active!=null){ActionFor(Reload);return true;}
+        return base.ProcessCmdKey(ref msg,key);
+    }
+    protected override void WndProc(ref Message m){
+        if(m.Msg==0x312 && ready){
+            int id=m.WParam.ToInt32()-120;
+            if(shortcuts && id>=0 && id<=3)SelectFeed(id==3?-1:id);
+            return;
+        }
+        if(m.Msg==0x83 && m.WParam!=IntPtr.Zero){m.Result=IntPtr.Zero;return;}
+        if(m.Msg==0x84 && ready){
+            Point p=PointToClient(new Point(unchecked((short)m.LParam.ToInt64()),unchecked((short)(m.LParam.ToInt64()>>16))));
+            int r=Px(5);
+            bool l=p.X<r,rt=p.X>=ClientSize.Width-r,t=p.Y<r,b=p.Y>=ClientSize.Height-r;
+            m.Result=(IntPtr)(t?(l?13:rt?14:12):b?(l?16:rt?17:15):l?10:rt?11:1);
+            return;
+        }
+        if(ready && (m.Msg==0x20e || (m.Msg==0x20a && (ModifierKeys&Keys.Shift)!=0))){
+            if(Program.Since(lastWheel)>250)wheelTotal=0;
+            wheelTotal+=unchecked((short)(m.WParam.ToInt64()>>16))*(m.Msg==0x20a?-1:1);
+            lastWheel=Program.Now;
+            if(Math.Abs(wheelTotal)>=64){Step(Math.Sign(wheelTotal));wheelTotal=0;}
+            m.Result=IntPtr.Zero;return;
+        }
+        if(m.Msg==0x2e0 && ready){
+            scale=(m.WParam.ToInt32()&0xffff)/96f;
+            base.WndProc(ref m);LayoutPages();return;
+        }
+        base.WndProc(ref m);
+    }
+    protected override void OnFormClosing(FormClosingEventArgs e){
+        pulse.Stop();SetShortcuts(false);
+        foreach(var f in feeds){
+            if(f.Pending)f.Attach();
+            f.Close();
+        }
+        base.OnFormClosing(e);
+    }
+    protected override void Dispose(bool disposing){
+        if(disposing){pulse.Dispose();hint.Dispose();}
+        base.Dispose(disposing);
+    }
+}
