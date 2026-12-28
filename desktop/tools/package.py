@@ -143,7 +143,7 @@ Description: Compact desktop viewer for Reels, TikTok and Shorts
     run('dpkg-deb','--info',deb)
     run('docker','run','--rm','-v',f'{DIST}:/out:ro','debian:bookworm-slim','bash','-ec',
         'apt-get update -qq && apt-get install -y --no-install-recommends /out/*.deb >/dev/null && '
-        'runuser -u nobody -- test -x /usr/bin/adhd-plus && ldd /usr/bin/adhd-plus > /tmp/linked && '
+        'runuser -u nobody -- test -x /usr/bin/adhd-plus && ldd "$(readlink -f /usr/bin/adhd-plus)" > /tmp/linked && '
         '! grep "not found" /tmp/linked')
     control.unlink()
     control.parent.rmdir()
