@@ -9,4 +9,8 @@ runuser -u builder -- env VERSION="$VERSION" makepkg --nodeps --noconfirm
 pkg="adhd-plus-$VERSION-1-x86_64.pkg.tar.zst"
 pacman -Qip "$pkg"
 pacman -Qlp "$pkg" | grep 'opt/adhd-plus/resources/app/main.cjs'
+pacman -U --noconfirm "$pkg"
+runuser -u builder -- test -x /usr/bin/adhd-plus
+ldd /usr/bin/adhd-plus > /tmp/linked
+if grep 'not found' /tmp/linked; then exit 1; fi
 cp "$pkg" /out/

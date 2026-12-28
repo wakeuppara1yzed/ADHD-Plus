@@ -25,8 +25,8 @@ def run(*args, **kwargs):
     subprocess.run(args, check=True, **kwargs)
 
 
-def runtime(dest):
-    name = f"electron-v{ELECTRON}-{'darwin' if MAC else 'linux'}-{ARCH}.zip"
+def runtime(dest, arch):
+    name = f"electron-v{ELECTRON}-{'darwin' if MAC else 'linux'}-{arch}.zip"
     checksums = {s.split()[1]:s.split()[0] for s in (ROOT/'tools/checksums.txt').read_text().splitlines() if s.strip()}
     file = CACHE/name
     if not file.exists():
@@ -55,7 +55,7 @@ def icns(out):
     out.write_bytes(b'icns'+struct.pack('>I',8+len(data))+data)
 
 
-def macos(root):
+def macos(root, arch):
     bundle = root/'ADHD+.app'
     (root/'Electron.app').rename(bundle)
     contents = bundle/'Contents'
@@ -76,11 +76,12 @@ def macos(root):
         helper['CFBundleDisplayName'] = plist.parents[1].stem.replace('Electron','ADHD+')
         plist.write_bytes(plistlib.dumps(helper))
     binary = contents/'MacOS'/meta['CFBundleExecutable']
-    run('lipo',binary,'-verify_arch',platform.machine())
+    run('lipo',binary,'-verify_arch','arm64' if arch=='arm64' else 'x86_64')
     run('codesign','--force','--deep','--timestamp=none','--sign','-',bundle)
     run('codesign','--verify','--deep','--strict','--verbose=2',bundle)
-    check_launch(binary)
-    tag = 'Apple-Silicon' if ARCH=='arm64' else 'Intel'
+    if arch == ARCH:
+        check_launch(binary)
+    tag = 'Apple-Silicon' if arch=='arm64' else 'Intel'
     archive = DIST/f'ADHD-Plus-{VERSION}-macOS-{tag}.zip'
     run('ditto','-c','-k','--keepParent','--norsrc',bundle,archive)
     run('ditto','-x','-k',archive,root/'check')
@@ -99,6 +100,9 @@ def linux(root):
     opt = target/'opt/adhd-plus'
     opt.parent.mkdir(parents=True)
     shutil.copytree(root,opt,symlinks=True)
+    # copytree inherits the private build directory's mode. Installed files must
+    # be readable and directories traversable by the desktop user.
+    opt.chmod(0o755)
     (opt/'electron').rename(opt/'adhd-plus')
     fill(opt/'resources')
     share = target/'usr/share'
@@ -137,6 +141,10 @@ Description: Compact desktop viewer for Reels, TikTok and Shorts
     deb = DIST/f'adhd-plus_{VERSION}_amd64.deb'
     run('dpkg-deb','--root-owner-group','-Zxz','-z3','--build',target,deb)
     run('dpkg-deb','--info',deb)
+    run('docker','run','--rm','-v',f'{DIST}:/out:ro','debian:bookworm-slim','bash','-ec',
+        'apt-get update -qq && apt-get install -y --no-install-recommends /out/*.deb >/dev/null && '
+        'runuser -u nobody -- test -x /usr/bin/adhd-plus && ldd /usr/bin/adhd-plus > /tmp/linked && '
+        '! grep "not found" /tmp/linked')
     control.unlink()
     control.parent.rmdir()
     # makepkg runs as a regular builder inside a clean Arch container.
@@ -153,7 +161,14 @@ if __name__ == '__main__':
     run('node','--test',ROOT/'test/model.test.cjs')
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
-        runtime(root)
+        runtime(root, ARCH)
         executable = root/('Electron.app/Contents/MacOS/Electron' if MAC else 'electron')
         run(*([] if MAC else ['xvfb-run','-a']),executable,ROOT/'test/smoke.cjs',timeout=80)
-        (macos if MAC else linux)(root)
+        if MAC:
+            macos(root, ARCH)
+        else:
+            linux(root)
+    if MAC and ARCH=='x64' and '--also-arm64' in sys.argv:
+        with tempfile.TemporaryDirectory() as work:
+            runtime(Path(work), 'arm64')
+            macos(Path(work), 'arm64')
