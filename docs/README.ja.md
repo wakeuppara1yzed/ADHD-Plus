@@ -2,15 +2,36 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**Windows x64 版をダウンロード**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.0/ADHD-Plus-Setup-0.5.0-x64.exe) · [VPN とプロキシの設定](#vpn) · [リリース一覧](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [開発を支援する](#donate)
+[**Windows x64 版をダウンロード**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-Setup-0.5.1-x64.exe) · [**macOS・Linux プレビュー版**](#preview) · [VPN とプロキシの設定](#vpn) · [リリース一覧](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [開発を支援する](#donate)
 
 **Instagram Reels、TikTok、YouTube Shorts をスマートフォンほどの大きさのウィンドウで楽しめます。** 横にスワイプしてサービスを切り替え、戻ったときに続きを再生できます。アカウント、フォロー、おすすめはサービスごとに独立しています。
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.0/docs/home.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.1/docs/home-ja.png" width="320" alt="ADHD+">
 
-## インストール
+<a name="preview"></a>
 
-1. `ADHD-Plus-Setup-0.5.0-x64.exe` をダウンロードします。更新する場合は、先に ADHD+ を通常の手順で終了してください。
+## macOS・Linux プレビュー版 · 0.5.1
+
+[0.5.1 のリリースページ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1)からお使いの環境に合うテスト版を選んでください。安定版は引き続き [Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) です。
+
+| 環境 | インストール方法 |
+| --- | --- |
+| macOS 13 以降 · Intel | [Intel 版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Intel.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
+| macOS 13 以降 · Apple シリコン（M シリーズ） | [Apple シリコン版 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Apple-Silicon.zip) を展開し、**ADHD+.app** を「アプリケーション」に移動します。 |
+| Debian 12 以降 · amd64 | [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus_0.5.1_amd64.deb) をダウンロードし、保存先で `sudo apt install ./adhd-plus_0.5.1_amd64.deb` を実行します。 |
+| Arch Linux · x86_64 | [Arch パッケージ](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus-0.5.1-1-x86_64.pkg.tar.zst) をダウンロードし、保存先で `sudo pacman -U ./adhd-plus-0.5.1-1-x86_64.pkg.tar.zst` を実行します。 |
+
+Apple メニューの「この Mac について」でプロセッサを確認できます。M シリーズの場合は Apple シリコン版を選びます。Mac 版はアドホック署名のみで、Developer ID 署名と Apple の公証はありません。[初回起動時に macOS がブロックする場合があります](https://support.apple.com/ja-jp/102445)。Linux ではアプリ一覧または `adhd-plus` コマンドから起動します。Wayland 環境によっては、ウィンドウの位置や最前面表示が制限されます。
+
+内蔵ブラウザーのプロファイルは普段のブラウザーとは別です。フィードを選んで各サイトにログインしてください。[Google は埋め込みブラウザーからのログインを制限することがあります](https://support.google.com/accounts/answer/7675428?hl=ja)。ログイン、再生、いいね、フィードの切り替えをお試しください。
+
+**接続設定。** 通常の回線やシステム全体の VPN では「システム接続」を選びます。アプリ専用のプロキシを使う場合は、先に `127.0.0.1:10808` で SOCKS5 クライアントを起動し、ホーム画面下部の接続表示をクリックして切り替えます。クライアントの起動と終了は手動です。Happ の自動制御と Edge・Chrome の選択は Windows 版の機能です。
+
+[ビルド手順とテスト項目](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/desktop.md) · [問題を報告](https://github.com/wakeuppara1yzed/ADHD-Plus/issues)
+
+## Windows へのインストール
+
+1. `ADHD-Plus-Setup-0.5.1-x64.exe` をダウンロードします。更新する場合は、先に ADHD+ を通常の手順で終了してください。
 2. インストーラーを実行します。デスクトップにショートカットを作成するか選べます。現在の Windows ユーザー用にインストールされます。
 3. スタートメニューまたはデスクトップから ADHD+ を開き、フィードを選んで各公式サイトにログインします。
 
@@ -32,7 +53,7 @@ Windows 10 バージョン 1809 以降または Windows 11（x64）、インタ�
 
 ホーム画面上部の言語コードをクリックすると、英語、ロシア語、簡体字中国語、アラビア語、日本語、韓国語、トルコ語、スペイン語、ドイツ語、フランス語、ポルトガル語、ヒンディー語から選べます。選択は保存されます。各サイトには Windows の言語設定が渡されますが、アカウントの設定が優先されることがあります。
 
-## アカウントと再生
+## アカウントと再生 · Windows
 
 ホーム画面下部で Edge または Chrome を選びます。ADHD+ は各サービスの公式サイトを開きます。ブラウザー、サービス、接続モードの組み合わせごとに専用プロファイルを使用するため、普段のブラウザーでログイン済みでも初回はログインが必要な場合があります。
 
@@ -42,7 +63,7 @@ Windows 10 バージョン 1809 以降または Windows 11（x64）、インタ�
 
 <a name="vpn"></a>
 
-## VPN とプロキシの設定
+## VPN とプロキシの設定 · Windows
 
 ADHD+ は VPN なしでも利用できます。ホーム画面下部には**現在の接続モード**が表示されます。変更するときだけクリックして確認します。切り替えると開いているフィードが閉じ、別のログイン情報が使われます。
 
@@ -89,7 +110,7 @@ ADHD+ が接続を開始するときは、Happ の TUN とシステムプロキ�
 - **終了後も接続が続く**。手動の接続は維持されます。クラッシュや強制終了の後は、Happ で切断し、TUN とシステムプロキシを確認してください。
 - **普段のブラウザーでしか開けない**。普段使っている VPN 拡張機能は ADHD+ の専用プロファイルには引き継がれません。選択したブラウザーの経路設定と、フィードを開いたときの VPN 通信ログを確認してください。別のウィンドウで表示した IP アドレスだけでは経路を確認できません。
 
-## ビルドとプロジェクト情報
+## ビルドとプロジェクト情報 · Windows
 
 Windows で .NET Framework 4.x コンパイラーを使って `src\Build.cmd` を実行すると、ルートに `ADHD+.exe` が生成されます。ロシア語対応の Inno Setup 6.7.3 で `installer\ADHD.iss` をコンパイルすると、`installer\dist\` に単一のインストーラーが生成されます。Inter フォントは [SIL Open Font License 1.1](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/src/fonts/LICENSE_FONT) に基づいて配布されます。
 

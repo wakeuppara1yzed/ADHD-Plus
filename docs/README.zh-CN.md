@@ -2,15 +2,36 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**下载 Windows x64 版**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.0/ADHD-Plus-Setup-0.5.0-x64.exe) · [VPN 和代理设置](#vpn) · [所有版本](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [支持项目](#donate)
+[**下载 Windows x64 版**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-Setup-0.5.1-x64.exe) · [**macOS 和 Linux 预览版**](#preview) · [VPN 和代理设置](#vpn) · [所有版本](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [支持项目](#donate)
 
-**在一个手机屏幕大小的 Windows 窗口中观看 Instagram Reels、TikTok 和 YouTube Shorts。** 左右滑动即可切换平台，返回时可以继续观看。每个平台都有独立的账号、关注列表和推荐内容。
+**在一个手机屏幕大小的窗口中观看 Instagram Reels、TikTok 和 YouTube Shorts。** 左右滑动即可切换平台，返回时可以继续观看。每个平台都有独立的账号、关注列表和推荐内容。
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.0/docs/home.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.1/docs/home-zh.png" width="320" alt="ADHD+">
 
-## 安装
+<a name="preview"></a>
 
-1. 下载 `ADHD-Plus-Setup-0.5.0-x64.exe`。升级前请先正常关闭 ADHD+。
+## macOS 和 Linux 预览版 · 0.5.1
+
+请在 [0.5.1 发布页面](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1)选择适合您电脑的测试版本。[Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) 仍为稳定版。
+
+| 平台 | 安装方法 |
+| --- | --- |
+| macOS 13 及以上 · Intel | 下载 [Intel ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Intel.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
+| macOS 13 及以上 · Apple 芯片（M 系列） | 下载 [Apple 芯片 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Apple-Silicon.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
+| Debian 12 及以上 · amd64 | 下载 [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus_0.5.1_amd64.deb)，在下载目录中执行 `sudo apt install ./adhd-plus_0.5.1_amd64.deb`。 |
+| Arch Linux · x86_64 | 下载 [Arch 软件包](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus-0.5.1-1-x86_64.pkg.tar.zst)，在下载目录中执行 `sudo pacman -U ./adhd-plus-0.5.1-1-x86_64.pkg.tar.zst`。 |
+
+在苹果菜单中打开“关于本机”查看处理器型号。M 系列请选择 Apple 芯片版。两个版本均采用本地临时签名，未使用 Apple Developer ID，也未经过苹果公证。[macOS 可能会阻止首次启动](https://support.apple.com/zh-cn/102445)。在 Linux 上可从应用菜单启动 ADHD+，或运行 `adhd-plus`。部分 Wayland 环境会自行管理窗口位置与置顶行为。
+
+这些版本内置浏览器，与日常浏览器的登录状态相互独立。请选择平台并在网站登录。[Google 可能限制嵌入式浏览器登录](https://support.google.com/accounts/answer/7675428?hl=zh-Hans)。测试时请检查登录、播放、点赞和平台切换。
+
+**网络设置。** 使用普通网络或系统 VPN 时，保留“系统连接”。若需单独使用代理，先启动监听 `127.0.0.1:10808` 的 SOCKS5 客户端，点击主页底部的连接选项并确认。请手动管理客户端。自动控制 Happ 和选择 Edge 或 Chrome 是 Windows 版功能。
+
+[构建和测试说明](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/desktop.md) · [反馈问题](https://github.com/wakeuppara1yzed/ADHD-Plus/issues)
+
+## Windows 安装
+
+1. 下载 `ADHD-Plus-Setup-0.5.1-x64.exe`。升级前请先正常关闭 ADHD+。
 2. 运行安装程序，选择是否创建桌面快捷方式。程序会安装到当前 Windows 用户账户下。
 3. 从桌面或开始菜单启动 ADHD+，选择平台并在官方网站上登录。
 
@@ -32,7 +53,7 @@
 
 点击主页顶部的语言代码即可选择英语、俄语、简体中文、阿拉伯语、日语、韩语、土耳其语、西班牙语、德语、法语、葡萄牙语或印地语。应用会保存选择。各网站收到的是 Windows 语言偏好，网站的账号设置可能优先。
 
-## 账号和播放
+## 账号和播放 · Windows
 
 在主页底部选择 Edge 或 Chrome。ADHD+ 通过浏览器打开各平台的官方网站。浏览器、平台和连接模式的每种组合都有独立的本地配置文件。即使已在日常使用的浏览器中登录，首次打开时也可能需要重新登录。
 
@@ -42,7 +63,7 @@
 
 <a name="vpn"></a>
 
-## VPN 和代理设置
+## VPN 和代理设置 · Windows
 
 ADHD+ 无需 VPN 即可使用。主页底部显示**当前连接模式**。如需更改，请点击并确认。切换模式会关闭已打开的内容流，并使用独立的登录信息。
 
@@ -89,7 +110,7 @@ ADHD+ 自行建立连接时会暂时关闭 Happ 的 TUN 和系统代理。除非
 - **退出后 Happ 仍处于连接状态**。手动建立的连接会保留。如果应用崩溃或被任务管理器强制关闭，请手动断开并检查 TUN 和系统代理。
 - **普通浏览器可以访问，应用却无法访问**。日常浏览器中的 VPN 扩展不会自动应用到 ADHD+ 的独立配置文件。检查 VPN 的浏览器分流规则和打开视频时的流量日志。仅查看其他浏览器窗口中的公网 IP 无法确认 ADHD+ 的实际路由。
 
-## 从源码构建及项目信息
+## 从源码构建及项目信息 · Windows
 
 在 Windows 中使用 .NET Framework 4.x 编译器运行 `src\Build.cmd`，根目录下将生成 `ADHD+.exe`。使用带俄语支持的 Inno Setup 6.7.3 编译 `installer\ADHD.iss`，单文件安装程序位于 `installer\dist\`。Inter 字体遵循 [SIL Open Font License 1.1](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/src/fonts/LICENSE_FONT)。
 

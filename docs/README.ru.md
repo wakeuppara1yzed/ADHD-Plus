@@ -2,15 +2,36 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**Скачать для Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.0/ADHD-Plus-Setup-0.5.0-x64.exe) · [Настройка VPN и прокси](#vpn) · [Все версии](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [Поддержать проект](#donate)
+[**Скачать для Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-Setup-0.5.1-x64.exe) · [**Тестовые версии для macOS и Linux**](#preview) · [Настройка VPN и прокси](#vpn) · [Все версии](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [Поддержать проект](#donate)
 
 **Instagram Reels, TikTok и YouTube Shorts в одном окне размером с экран телефона.** Переключайтесь свайпом между лентами и возвращайтесь к тому же ролику. У каждой платформы сохраняются свои подписки, рекомендации и аккаунт.
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.0/docs/home.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.1/docs/home-ru.png" width="320" alt="ADHD+">
 
-## Установка
+<a name="preview"></a>
 
-1. Скачайте `ADHD-Plus-Setup-0.5.0-x64.exe`. Если ADHD+ уже запущен, закройте его крестиком.
+## Предварительная версия для macOS и Linux · 0.5.1
+
+Выберите сборку на [странице релиза 0.5.1](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.1). Это версия для тестирования. Стабильной остаётся [0.5.0 для Windows](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0).
+
+| Платформа | Установка |
+| --- | --- |
+| macOS 13 и новее · Intel | Скачайте [ZIP для Intel](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Intel.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
+| macOS 13 и новее · Apple Silicon (серия M) | Скачайте [ZIP для Apple Silicon](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/ADHD-Plus-0.5.1-macOS-Apple-Silicon.zip), распакуйте и перетащите **ADHD+.app** в «Программы». |
+| Debian 12 и новее · amd64 | Скачайте [пакет .deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus_0.5.1_amd64.deb). В папке загрузки выполните `sudo apt install ./adhd-plus_0.5.1_amd64.deb`. |
+| Arch Linux · x86_64 | Скачайте [пакет Arch](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.1/adhd-plus-0.5.1-1-x86_64.pkg.tar.zst). В папке загрузки выполните `sudo pacman -U ./adhd-plus-0.5.1-1-x86_64.pkg.tar.zst`. |
+
+Модель процессора указана в меню Apple → «Об этом Mac». Для чипов M выбирайте Apple Silicon. У сборок локальная подпись ad hoc, нет Developer ID и нотариализации Apple. [macOS может заблокировать первый запуск](https://support.apple.com/ru-ru/102445). В Linux откройте ADHD+ через меню приложений или командой `adhd-plus`. В некоторых окружениях Wayland положение и закрепление окна определяет оконный менеджер.
+
+В этих сборках есть встроенный браузер. Откройте ленту и войдите в аккаунт на сайте. Профили основного браузера остаются отдельными. [Google может ограничить вход через встроенный браузер](https://support.google.com/accounts/answer/7675428?hl=ru). При тестировании проверьте вход, воспроизведение, лайки и переключение лент.
+
+**Подключение.** Для обычного интернета или системного VPN оставьте системное подключение. Если прокси нужен только для ADHD+, запустите клиент SOCKS5 с локальным адресом `127.0.0.1:10808`, нажмите строку подключения и подтвердите переход. Включать и выключать клиент нужно самостоятельно. Автоматическое управление Happ и выбор Edge или Chrome доступны в Windows.
+
+[Сборка и список проверок](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/desktop.md) · [Сообщить о проблеме](https://github.com/wakeuppara1yzed/ADHD-Plus/issues)
+
+## Установка в Windows
+
+1. Скачайте `ADHD-Plus-Setup-0.5.1-x64.exe`. Если ADHD+ уже запущен, закройте его крестиком.
 2. Запустите установщик и при желании создайте ярлык на рабочем столе. Приложение установится для вашей учётной записи Windows.
 3. Откройте ADHD+, выберите ленту и войдите в аккаунт на самом сайте.
 
@@ -32,7 +53,7 @@
 
 Чтобы сменить язык интерфейса, нажмите код языка вверху главного экрана. Доступны английский, русский, упрощённый китайский, арабский, японский, корейский, турецкий, испанский, немецкий, французский, португальский и хинди. Выбор сохраняется. Сайтам передаётся язык Windows, но у аккаунта могут быть свои настройки.
 
-## Аккаунты и воспроизведение
+## Аккаунты и воспроизведение · Windows
 
 Внизу главного экрана можно выбрать Edge или Chrome. ADHD+ открывает официальные сайты в отдельных профилях. Для каждой комбинации браузера, платформы и подключения вход сохраняется отдельно. При первом запуске может потребоваться войти заново.
 
@@ -42,7 +63,7 @@
 
 <a name="vpn"></a>
 
-## VPN и прокси
+## VPN и прокси · Windows
 
 ADHD+ работает и без VPN. Внизу главного экрана указан **текущий** режим. Нажмите на него и подтвердите смену, только если хотите переключиться. Открытые ленты закроются.
 
@@ -89,7 +110,7 @@ ADHD+ работает и без VPN. Внизу главного экрана �
 - **Happ остался подключён.** Ручной сеанс сохраняется. После сбоя или завершения через диспетчер задач отключите Happ и проверьте TUN и системный прокси вручную.
 - **В обычном браузере сайт работает.** Расширения VPN не переносятся в отдельные профили ADHD+. Проверьте правила VPN-клиента для выбранного браузера и его журнал трафика при открытии ленты. IP в другом окне сам по себе не подтверждает маршрут ADHD+.
 
-## Сборка и сведения о проекте
+## Сборка и сведения о проекте · Windows
 
 В Windows запустите `src\Build.cmd` с компилятором .NET Framework 4.x. В корне появится `ADHD+.exe`. Для единого установщика откройте `installer\ADHD.iss` в Inno Setup 6.7.3 с поддержкой русского языка и скомпилируйте его. Результат появится в `installer\dist\`. Шрифт Inter распространяется по [лицензии SIL Open Font License 1.1](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/src/fonts/LICENSE_FONT).
 
