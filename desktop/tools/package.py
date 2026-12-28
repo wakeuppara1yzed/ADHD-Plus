@@ -76,7 +76,7 @@ def macos(root):
         helper['CFBundleDisplayName'] = plist.parents[1].stem.replace('Electron','ADHD+')
         plist.write_bytes(plistlib.dumps(helper))
     binary = contents/'MacOS'/meta['CFBundleExecutable']
-    run('lipo','-verify_arch',platform.machine(),binary)
+    run('lipo',binary,'-verify_arch',platform.machine())
     run('codesign','--force','--deep','--timestamp=none','--sign','-',bundle)
     run('codesign','--verify','--deep','--strict','--verbose=2',bundle)
     check_launch(binary)

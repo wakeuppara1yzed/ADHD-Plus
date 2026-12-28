@@ -15,10 +15,10 @@ jobs:
           - os: macos-15-intel
             target: mac-intel
             arch: x86_64
-          - os: macos-15
+          - os: macos-26
             target: mac-arm
             arch: arm64
-          - os: ubuntu-24.04
+          - os: ubuntu-22.04
             target: linux
             arch: x86_64
     runs-on: ${{ matrix.os }}
@@ -33,7 +33,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth desktop-file-utils libgtk-3-0t64 libnss3 libasound2t64 libgbm1
+          sudo apt-get install -y xvfb xauth desktop-file-utils libgtk-3-0 libnss3 libasound2 libgbm1
       - name: Test and package
         run: python3 desktop/tools/package.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
