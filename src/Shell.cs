@@ -13,8 +13,7 @@ sealed partial class Shell : Form {
     int current=-1, hover=-1, down=-1, downX,downY, lastGesture, lastWheel, wheelTotal;
     float scale=1;
     bool stopped, moving, compact, ready, held, tracking, shortcuts; int dragX,dragY,dragTime;
-    const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
-    static string L(string ru,string en){return Program.L(ru,en);}
+    const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Connection=13;
     float W { get{return ClientSize.Width/scale;} }
     float H { get{return ClientSize.Height/scale;} }
     int Px(float v){return (int)Math.Round(v*scale);}
@@ -151,39 +150,34 @@ sealed partial class Shell : Form {
     }
     string Hint(int id){
         switch(id){
-            case Language:return L("Switch to English","Переключить на русский");
-            case Connection:return L("Настройки подключения","Connection settings");
-            case Home:return L("На главную   ·   Alt + Home","Home   ·   Alt + Home");
-            case Back:return L("Назад на сайте","Go back");
-            case Reload:return L("Обновить страницу","Reload page");
-            case Pin:return TopMost?L("Открепить окно","Unpin window"):L("Поверх всех окон","Always on top");
-            case Min:return L("Свернуть","Minimize");
-            case Quit:return L("Закрыть","Close");
-            case Retry:return L("Попробовать снова","Try again");
-            case Info:return L("Управление и аккаунты","Controls and accounts");
-            case Browser:return Program.UseChrome?L("Переключиться на отдельный профиль Edge","Switch to Edge"):L("Переключиться на отдельный профиль Chrome","Switch to Chrome");
-            default:return id>=0 && id<=2 ? (id==current?L("Вернуться в ленту ","Return to "):L("Открыть ","Open "))+feeds[id].Name+"   ·   Alt + "+(id+1):null;
+            case Connection:return "Connection settings";
+            case Home:return "Home   ·   Alt + Home";
+            case Back:return "Go back";
+            case Reload:return "Reload page";
+            case Pin:return TopMost?"Unpin window":"Always on top";
+            case Min:return "Minimize";
+            case Quit:return "Close";
+            case Retry:return "Try again";
+            case Info:return "Controls and accounts";
+            case Browser:return Program.UseChrome?"Switch to Edge":"Switch to Chrome";
+            default:return id>=0 && id<=2 ? (id==current?"Return to ":"Open ")+feeds[id].Name+"   ·   Alt + "+(id+1):null;
         }
     }
+    [DllImport("user32.dll",CharSet=CharSet.Unicode)]
+    static extern int MessageBoxEx(IntPtr owner,string message,string title,uint flags,ushort language);
     void ActionFor(int id){
         if(id>=0 && id<3){SelectFeed(id,current==id && !feeds[id].Pending);return;}
         switch(id){
-            case Language:
-                try{
-                    Program.WriteChanged(Path.Combine(Program.Folder,"language.txt"),Program.English?"ru":"en");
-                    Program.English=!Program.English; Text=Program.Caption;
-                }catch(Exception ex){MessageBox.Show(this,ex.Message,"ADHD+");}
-                hover=-1;hint.RemoveAll();Invalidate();break;
             case Connection:
                 string question=Program.ViaHapp?
-                    L("Использовать обычное подключение Windows без прокси Happ? В этом режиме нужен отдельный вход на сайты.","Use the Windows connection without the Happ proxy? This mode uses separate sign-ins."):
-                    L("Переключиться на Happ? Нужны установленный Happ и локальный SOCKS5 на порту 10808. Для этого режима используются отдельные профили.","Switch to Happ? This requires Happ and a local SOCKS5 proxy on port 10808. This mode uses separate profiles.");
-                if(MessageBox.Show(this,question,"ADHD+",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes){
+                    "Use the Windows connection without the Happ proxy? This mode uses separate sign-ins.":
+                    "Switch to Happ? This requires Happ and a local SOCKS5 proxy on port 10808. This mode uses separate profiles.";
+                if(MessageBoxEx(Handle,question,"ADHD+",0x124,0x0409)==6){
                     try{
                         Program.WriteChanged(Path.Combine(Program.Folder,"connection.txt"),Program.ViaHapp?"system":"happ");
                         Program.ViaHapp=!Program.ViaHapp;
                         interrupted=false;
-                    }catch(Exception ex){MessageBox.Show(this,ex.Message,"ADHD+");}
+                    }catch(Exception){MessageBox.Show(this,"Could not save your connection settings.","ADHD+");}
                 }
                 Invalidate();break;
             case Browser:Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
@@ -195,10 +189,8 @@ sealed partial class Shell : Form {
             case Back:if(Active!=null)Active.Navigate(1);break;
             case Reload:if(Active!=null){if(Active.Alive)Active.Navigate(3);else SelectFeed(current,true);}break;
             case Info:
-                MessageBox.Show(this,L(
-                  "Потяните мышью вбок по ряду платформ или по ролику. Колесо листает ролики. Alt + 1, 2, 3 выбирают платформу. Кнопка ADHD+ возвращает на главную. Булавка закрепляет окно.\n\nВойдите на каждом сайте. При переключении лента открывается заново. Внизу главного экрана можно сменить браузер и подключение. Для каждого режима сохраняются отдельные профили.\n\nКнопка EN / RU меняет язык приложения. Язык самих сайтов настраивается отдельно.",
-                  "Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top.\n\nSign in on each website. Switching platforms reloads the feed. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nEN / RU switches the app language. Websites have their own language settings."),
-                  L("Как пользоваться ADHD+","Using ADHD+"),MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show(this,"Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top.\n\nSign in on each website. Switching platforms reloads the feed. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nWebsite language settings are managed by each platform.",
+                  "Using ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Information);
                 break;
         }
     }

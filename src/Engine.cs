@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
@@ -60,13 +60,9 @@ static class Win {
     }
 }
 static class Program {
-    internal static bool English,ViaHapp;
-    internal static string L(string ru,string en){return English?en:ru;}
-    internal static string Caption {get{return L("ADHD+ · Короткие видео","ADHD+ · Short videos");}}
+    internal static bool ViaHapp;
+    internal const string Caption="ADHD+ · Short videos";
     static void Preferences(){
-        var lang=Path.Combine(Folder,"language.txt");
-        if(!File.Exists(lang))lang=Path.Combine(Application.StartupPath,"default.lang");
-        English=File.Exists(lang)?File.ReadAllText(lang).Trim()=="en":System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName!="ru";
         string mode=Path.Combine(Folder,"connection.txt");
         bool previous=Directory.Exists(Path.Combine(Folder,"Profile"));
         ViaHapp=File.Exists(mode)?File.ReadAllText(mode).Trim()!="system":previous;
@@ -103,7 +99,7 @@ static class Program {
     static void Prepare(){
         Edge=Locate(@"Microsoft\Edge\Application\msedge.exe");
         Chrome=Locate(@"Google\Chrome\Application\chrome.exe");
-        if(Edge==null && Chrome==null)throw new FileNotFoundException(L("Установите Microsoft Edge или Google Chrome и запустите ADHD+ ещё раз.","Install Microsoft Edge or Google Chrome and reopen ADHD+."));
+        if(Edge==null && Chrome==null)throw new FileNotFoundException("Install Microsoft Edge or Google Chrome and reopen ADHD+.");
         string pref=Path.Combine(Folder,"browser.txt");
         UseChrome=Chrome!=null && (Edge==null || (File.Exists(pref) && File.ReadAllText(pref)=="Chrome"));
 
@@ -121,8 +117,7 @@ static class Program {
                 bool first;
                 try{ first=gate.WaitOne(0); }catch(AbandonedMutexException){first=true;}
                 if(!first){
-                    IntPtr old=Win.FindWindow(null,"ADHD+ · Короткие видео");
-                    if(old==IntPtr.Zero)old=Win.FindWindow(null,"ADHD+ · Short videos");
+                    IntPtr old=Win.FindWindow(null,Caption);
                     if(Win.IsIconic(old))Win.ShowWindow(old,9);
                     Win.SetForegroundWindow(old);return;
                 }
@@ -131,8 +126,8 @@ static class Program {
                 using(var window=new Shell())Application.Run(window);
                 gate.ReleaseMutex();
             }
-        }catch(Exception e){
-            MessageBox.Show(L("Не получилось запустить ADHD+.\n\n","Could not start ADHD+.\n\n")+e.Message, "ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Error);
+        }catch(Exception){
+            MessageBox.Show("Could not start ADHD+. Check that Edge or Chrome is installed and that your profile folder is writable.", "ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Error);
 
         }
     }

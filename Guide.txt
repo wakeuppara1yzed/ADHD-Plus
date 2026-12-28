@@ -1,11 +1,10 @@
-﻿ADHD+ 1.1   /   Windows 10 and 11, x64
+﻿ADHD+ 1.2   /   Windows 10 and 11, x64
 
 Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
 switch services. Use the mouse wheel to browse videos. The previous page
 closes when you switch, so playback may resume on a different video.
 
-Click ADHD+ to go home. Click EN / RU to change the interface language.
-This preference is saved. Websites have their own language controls.
+Click ADHD+ to go home. Each website controls its own language.
 Alt + 1, 2 or 3 selects a feed. Alt + Home returns to the start screen.
 The pin keeps the app on top. Drag the title bar to move the window.
 

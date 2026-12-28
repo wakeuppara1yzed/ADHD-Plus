@@ -97,12 +97,6 @@ sealed partial class Shell {
         HeaderButton(g,Quit,W-39,35);HeaderButton(g,Min,W-75,35);HeaderButton(g,Pin,W-111,35);
         if(home){
             HeaderButton(g,Info,W-147,35);
-            float lx=W-203;
-            targets[Language]=new RectangleF(lx,5,55,34);
-            Fill(g,hover==Language?C(0x30333a):C(0x1e2026),lx,9,55,26,10);
-            TextAt(g,"EN",11.5f,Program.English?Mint:Dim,lx,9,25,26,true,true);
-            TextAt(g,"/",11,Dim,lx+23,9,9,26,false,true);
-            TextAt(g,"RU",11.5f,Program.English?Dim:Mint,lx+30,9,25,26,true,true);
         }
         else{ HeaderButton(g,Back,116,33);HeaderButton(g,Reload,150,33); }
         if(home)return;
@@ -171,8 +165,8 @@ sealed partial class Shell {
         float y=Math.Min(H-bottom-listH,H*.5f+6);
         float title=y-(compact?66:80);
         if(title>129)Art(g,(title+50)/2,Math.Min(1.32f,(title-62)/173));
-        TextAt(g,L("Выберите ленту","Choose a feed"),compact?24:28,Ink,0,title,W,38,true,true);
-        TextAt(g,L("Свайп вбок меняет платформу","Swipe sideways to switch platforms"),14,Dim,0,title+38,W,22,false,true);
+        TextAt(g,"Choose a feed",compact?24:28,Ink,0,title,W,38,true,true);
+        TextAt(g,"Swipe sideways to switch platforms",14,Dim,0,title+38,W,22,false,true);
         for(int i=0;i<3;i++){
             float top=y+i*(rh+gap),cy=top+rh/2;
             targets[i]=new RectangleF(x,top,width,rh);
@@ -181,7 +175,7 @@ sealed partial class Shell {
             Frame(g,over?C(0x565966):C(0x303139),x,top,width,rh,17);
             Platform(g,i,x+17,cy-19,38);
             TextAt(g,feeds[i].Name,17,Ink,x+69,cy-23,width-138,25,true);
-            TextAt(g,i==1?L("Для вас","For You"):feeds[i].Origin,13,Dim,x+69,cy+1,width-132,21);
+            TextAt(g,feeds[i].Origin,13,Dim,x+69,cy+1,width-132,21);
             float ax=x+width-30;
             Stroke(g,over?Mint:Dim,1.65f,ax-2,cy-5,ax+3,cy,ax-2,cy+5);
         }
@@ -196,7 +190,7 @@ sealed partial class Shell {
             Stroke(g,Mint,1.3f,q-3,tipTop+18,q,tipTop+21,q+3,tipTop+18);
         }
         targets[Connection]=new RectangleF(W/2-109,tipTop+33,218,25);
-        TextAt(g,Program.ViaHapp?L("Подключение через Happ  ›","Connection: Happ  ›"):L("Системное подключение  ›","Connection: System  ›"),12.5f,hover==Connection?Ink:Mint,0,tipTop+34,W,23,false,true);
+        TextAt(g,Program.ViaHapp?"Connection: Happ  ›":"Connection: System  ›",12.5f,hover==Connection?Ink:Mint,0,tipTop+34,W,23,false,true);
     }
     protected override void OnPaint(PaintEventArgs e){
         if(!ready)return;
@@ -208,12 +202,12 @@ sealed partial class Shell {
         else if(!Active.Alive){
             float mid=(H+93)*.5f;
             Platform(g,current,W*.5f-25,mid-84,50);
-            TextAt(g,Active.ProxyError?L("Happ не подключён","Happ is offline"):Active.Waiting?L("Подключаем Happ…","Connecting to Happ…"):Active.Failed?L("Не удалось открыть ленту","Could not open feed"):L("Открываем ","Opening ")+Active.Name+"…",18,Ink,0,mid-21,W,31,true,true);
-            if(Active.ProxyError)TextAt(g,L("Проверьте сервер и порт 10808 в Happ","Check the Happ server and port 10808"),13,Dim,0,mid+5,W,22,false,true);
+            TextAt(g,Active.ProxyError?"Happ is offline":Active.Waiting?"Connecting to Happ…":Active.Failed?"Could not open feed":"Opening "+Active.Name+"…",18,Ink,0,mid-21,W,31,true,true);
+            if(Active.ProxyError)TextAt(g,"Check the Happ server and port 10808",13,Dim,0,mid+5,W,22,false,true);
             if(Active.Failed){
                 float x=(W-186)*.5f;targets[Retry]=new RectangleF(x,mid+28,186,45);
                 Fill(g,Mint,x,mid+28,186,45,13);
-                TextAt(g,L("Попробовать снова","Try again"),15,Black,x,mid+28,186,45,true,true);
+                TextAt(g,"Try again",15,Black,x,mid+28,186,45,true,true);
             }
         }
         Header(g);
