@@ -1,4 +1,4 @@
-﻿ADHD+ 0.4.0   /   Windows 10 and 11, x64
+﻿ADHD+ 0.5.0   /   Windows 10 and 11, x64
 
 Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
 switch services. Use the mouse wheel to browse videos. Opened feeds stay in memory.
@@ -6,27 +6,25 @@ Switching pauses the video. Return to resume it. A manually paused video
 stays paused. Reloading, switching browsers or connection modes, and
 closing the app end the current viewing session.
 
-Click ADHD+ to go home. Each website controls its own language.
+Click ADHD+ to go home. Click the language code at the top to choose one of 12 languages.
+This preference is saved. Sites receive your Windows language preference and may use their own account settings.
 Alt + 1, 2 or 3 selects a feed. Alt + Home returns to the start screen.
 The pin keeps the app on top. Drag the title bar to move the window.
-The app remembers its size when closed. Click the phone icon just left
+The app remembers its position, monitor and size when closed. Click the phone icon just left
 of the pin to restore the original size without reloading the feed.
 
 Choose Edge or Chrome at the bottom of the home screen. Sign in directly
 on each site. Each browser, platform and connection mode has its own profile.
 Changing modes may require a new sign-in.
 
-New installations use the Windows connection. To use Happ, install Happ
-in its default folder, select a working server and set the local SOCKS5
-proxy to 127.0.0.1:10808. Disconnect in Happ, then click Connection: System
-on the ADHD+ home screen and confirm the switch to Happ.
-
-ADHD+ temporarily disables TUN and the system proxy in Happ when starting
-its own connection. Minimize to stay connected. Close normally to disconnect
-and restore your previous settings. You can then connect manually in Happ
-with TUN enabled for all of Windows. If you connected Happ before opening
-ADHD+, that session stays active. After a forced exit, check Happ settings
-manually. ADHD+ never falls back to System automatically.
+New installations use the Windows network connection. Click Connection
+to opt into Happ. This requires a separate Happ installation with an active
+server and local SOCKS5 on 127.0.0.1:10808. When disconnected, Happ starts
+in local mode for ADHD+. Closing ADHD+ normally disconnects that session
+and restores the previous TUN and system proxy settings. Minimizing keeps
+the session active. An existing manual connection is left running.
+Happ mode never automatically switches to System. Existing Happ profiles
+keep their original connection mode.
 
 Windows Settings > Apps lets you uninstall ADHD+. Profiles and preferences
 stay on this computer. Sign out on each site first if sharing this PC.

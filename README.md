@@ -1,8 +1,10 @@
 # ADHD+
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.4.0/ADHD-Plus-Setup-0.4.0-x64.exe)  ·  [VPN and proxy setup](#vpn-and-proxy-setup)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[![Donate USDT](https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.4.0/docs/donate.svg)](#donate)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.5.0/ADHD-Plus-Setup-0.5.0-x64.exe)  ·  [VPN and proxy setup](#vpn-and-proxy-setup)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+
+[![Donate USDT](https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.0/docs/donate.svg)](#donate)
 
 **Instagram Reels, TikTok, and YouTube Shorts in one phone-sized window for Windows.**
 
@@ -10,11 +12,11 @@ ADHD+ puts all three feeds within a sideways swipe. Scroll to watch the next vid
 
 The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resize it to fit a second monitor, or pin it above another window. If you prefer the keyboard, press **Alt + 1**, **Alt + 2**, or **Alt + 3** to jump straight to a feed.
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.4.0/docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.5.0/docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
 
 ## Install
 
-1. Open **Releases** on this repository and download `ADHD-Plus-Setup-0.4.0-x64.exe`.
+1. Open **Releases** on this repository and download `ADHD-Plus-Setup-0.5.0-x64.exe`.
 2. Run the installer and select whether to create a desktop shortcut.
 3. Launch **ADHD+** from the Start menu or desktop. Choose a feed and sign in on the website if you want personalized recommendations.
 
@@ -36,8 +38,13 @@ You need Windows 10 version 1809 or later, or Windows 11, on an x64 PC with inte
 | Switch platforms | Drag left or right across the platform bar, or click a platform name |
 | Jump to Reels, TikTok, or Shorts | Press **Alt + 1**, **Alt + 2**, or **Alt + 3**, respectively |
 | Return home | Click **ADHD+** or press **Alt + Home** |
-| Restore the default size | Click the phone icon to the left of the pin. The window remembers its size when closed. |
+| Restore the default size | Click the phone icon to the left of the pin. The app restores its monitor, position and size on launch. If the monitor is unavailable, the window opens on an available display. |
 | Keep the window on top | Click the pin in the title bar |
+| Open the controls guide | Click **ⓘ** on the home screen |
+
+## Interface language
+
+Click the language code at the top of the home screen to choose English, Russian, Simplified Chinese, Arabic, Japanese, Korean, Turkish, Spanish, German, French, Portuguese or Hindi. ADHD+ remembers your choice. Websites receive your Windows language preference and may follow their own account settings.
 
 ## Accounts and playback
 
@@ -51,7 +58,7 @@ Uninstalling ADHD+ leaves local profiles and preferences on the computer. If you
 
 ## VPN and proxy setup
 
-ADHD+ 0.4.0 works without a VPN. To change the connection, click the **ADHD+** logo to return home. The label at the bottom shows the **current** mode. Click it and confirm only if you want to switch. Changing modes closes open feeds and uses separate sign-ins.
+ADHD+ 0.5.0 works without a VPN. To change the connection, click the **ADHD+** logo to return home. The label at the bottom shows the **current** mode. Click it and confirm only if you want to switch. Changing modes closes open feeds and uses separate sign-ins.
 
 | What you have | Mode in ADHD+ | Who starts and stops the connection? |
 | --- | --- | --- |
@@ -92,7 +99,7 @@ In Happ settings, find the local SOCKS5 port under the LAN connection settings. 
 
 #### 3. Connect and check the result
 
-1. Open ADHD+. If the home screen says **Connection: System**, click it and confirm. If it says **Connection: Happ**, you are already set up. ADHD+ remembers the mode.
+1. Open ADHD+. If the home screen says **Connection · System**, click it and confirm. If it says **Connection · Happ**, you are already set up. ADHD+ remembers the mode.
 2. Open a feed. When ADHD+ starts the connection, Happ should connect with TUN and its system proxy temporarily disabled. Minimize ADHD+ or switch feeds to keep the session active.
 3. Close ADHD+ with **X** or **Alt+F4**. Check that Happ disconnects and your previous TUN and system proxy settings return. Happ may stay in the tray.
 4. To use Happ across Windows afterward, enable **TUN** in Happ if needed and click **Connect**. Disconnect in Happ when finished.
@@ -101,7 +108,7 @@ In Happ settings, find the local SOCKS5 port under the LAN connection settings. 
 
 ### Other VPNs
 
-Select **Connection: System** in ADHD+. Connect before opening a feed. After connecting, reopen ADHD+ if it was already running. Close the app and disconnect in your VPN client when finished. Closing ADHD+ alone leaves these VPNs running.
+Select **Connection · System** in ADHD+. Connect before opening a feed. After connecting, reopen ADHD+ if it was already running. Close the app and disconnect in your VPN client when finished. Closing ADHD+ alone leaves these VPNs running.
 
 - **VPN apps such as Proton VPN, NordVPN or Surfshark.** Install your provider’s Windows app, sign in, select a location and connect. Start with full-device routing. If you use [split tunneling](https://protonvpn.com/support/protonvpn-split-tunneling), include the browser selected in ADHD+ (`msedge.exe` or `chrome.exe`). A browser-wide rule can also affect ordinary browser windows.
 - **WireGuard (.conf).** Install [WireGuard for Windows](https://www.wireguard.com/install/). Choose **Import tunnel(s) from file**, select the provider’s Windows configuration and click **Activate**. Choose **Deactivate** to stop. Use a provider profile that routes internet traffic. [Windows walkthrough](https://protonvpn.com/support/wireguard-manual-windows).
@@ -110,7 +117,7 @@ Select **Connection: System** in ADHD+. Connect before opening a feed. After con
 
 ### Other proxies
 
-Use **Connection: System**. ADHD+ 0.4.0 has no custom proxy address or password field. Windows proxy settings also affect other applications that honor them. Record the previous settings before making changes.
+Use **Connection · System**. ADHD+ 0.5.0 has no custom proxy address or password field. Windows proxy settings also affect other applications that honor them. Record the previous settings before making changes.
 
 - **HTTP proxy for web traffic.** Go to **Settings → Network & internet → Proxy → Manual proxy setup**. Enable the proxy, enter the host and port separately and save. Use a proxy that supports HTTPS sites. If the proxy itself requires an HTTPS connection, use the provider’s client or setup script.
 - **Automatic configuration (PAC).** Under **Proxy → Automatic proxy setup**, enable **Use setup script**, paste the provider’s script URL and save. Only use a script from a trusted source. [Microsoft’s proxy guide](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/use-a-proxy-server-in-windows).
@@ -131,7 +138,9 @@ When finished, restore the previous Windows proxy settings or disable the client
 
 The app uses C# and Windows Forms. On Windows, run `src\Build.cmd` with the .NET Framework 4.x compiler available. This creates `ADHD+.exe` in the project root.
 
-To build the installer, install Inno Setup 6.7.3 and compile `installer\ADHD.iss`. The output is a single executable in `installer\dist\`.
+To build the installer, install Inno Setup 6.7.3 with Russian language support and compile `installer\ADHD.iss`. The output is a single executable in `installer\dist\`.
+
+Inter is bundled under the [SIL Open Font License 1.1](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/src/fonts/LICENSE_FONT).
 
 ## Project status
 

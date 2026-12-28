@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
@@ -23,10 +23,10 @@ sealed partial class Shell {
         var a=new PointF[coords.Length/2];for(int i=0;i<a.Length;i++)a[i]=new PointF(coords[i*2],coords[i*2+1]);
         using(var pen=new Pen(c,width){StartCap=LineCap.Round,EndCap=LineCap.Round,LineJoin=LineJoin.Round})g.DrawLines(pen,a);
     }
-    static void TextAt(Graphics g,string txt,float size,Color color,float x,float y,float width,float height,bool bold=false,bool center=false){
-        using(var f=new Font(bold?"Segoe UI Semibold":"Segoe UI",size,FontStyle.Regular,GraphicsUnit.Pixel))
+    static void TextAt(Graphics g,string txt,float size,Color color,float x,float y,float width,float height,bool bold=false,bool center=false,bool alignLeft=false){
+        using(var f=UiFont(txt,size,bold))
         using(var b=new SolidBrush(color))
-        using(var fmt=new StringFormat{Alignment=center?StringAlignment.Center:StringAlignment.Near,LineAlignment=StringAlignment.Center,FormatFlags=StringFormatFlags.NoWrap,Trimming=StringTrimming.EllipsisCharacter})
+        using(var fmt=new StringFormat{Alignment=center?StringAlignment.Center:alignLeft && Words.Arabic(txt)?StringAlignment.Far:StringAlignment.Near,LineAlignment=StringAlignment.Center,FormatFlags=StringFormatFlags.NoWrap | (Words.Arabic(txt)?StringFormatFlags.DirectionRightToLeft:0),Trimming=StringTrimming.EllipsisCharacter})
             g.DrawString(txt,f,b,new RectangleF(x,y,width,height),fmt);
     }
     static void Mark(Graphics g,float x,float y,float size){
@@ -55,11 +55,21 @@ sealed partial class Shell {
             for(int i=0;i<3;i++){
                 float dx=i==0?-1.35f:i==1?1.35f:0,dy=dx*.8f;
                 Color c=i==0?C(0x24f6ec):i==1?C(0xfd2855):Color.White;
-                using(var p=new Pen(c,4.35f)){
-                    g.DrawArc(p,8.35f+dx,17.4f+dy,10.8f,10.8f,-90,270);
-                    g.DrawLine(p,19.1f+dx,23.1f+dy,19.1f+dx,5.8f+dy);
-                    g.DrawArc(p,19.1f+dx,-1.7f+dy,16.9f,16.9f,90,90);
+                var layer=g.Save();g.TranslateTransform(dx,dy);
+                using(var path=new GraphicsPath())using(var brush=new SolidBrush(c)){
+                    path.AddLine(17,6,21.7f,6);
+                    path.AddBezier(21.7f,6,22,10,24.5f,12.4f,28.5f,12.7f);
+                    path.AddLine(28.5f,12.7f,28.5f,17.2f);
+                    path.AddBezier(28.5f,17.2f,26,17.2f,23.5f,16.3f,21.7f,14.9f);
+                    path.AddLine(21.7f,14.9f,21.7f,22.7f);
+                    path.AddBezier(21.7f,22.7f,21.7f,32.8f,6,33,6,22.6f);
+                    path.AddBezier(6,22.6f,6,17.6f,10.2f,14,15,14.9f);
+                    path.AddLine(15,14.9f,15,19.5f);
+                    path.AddBezier(15,19.5f,12.8f,18.6f,10.5f,20.2f,10.5f,22.6f);
+                    path.AddBezier(10.5f,22.6f,10.5f,27,17,27,17,22.6f);
+                    path.CloseFigure();g.FillPath(brush,path);
                 }
+                g.Restore(layer);
             }
         }else{
             var t=g.Save();g.TranslateTransform(18,18);g.RotateTransform(-29);
@@ -105,6 +115,11 @@ sealed partial class Shell {
         HeaderButton(g,Pin,W-3-3*slot,slot-1);HeaderButton(g,ResetSize,W-3-4*slot,slot-1);
         if(home){
             HeaderButton(g,Info,W-3-5*slot,slot-1);
+            float lx=W-3-5*slot-56;
+            targets[Language]=new RectangleF(lx,5,55,34);
+            Fill(g,hover==Language?C(0x30333a):C(0x1e2026),lx,9,55,26,10);
+            TextAt(g,Words.Code.ToUpperInvariant(),12,Mint,lx+3,9,31,26,true,true);
+            Stroke(g,Dim,1.4f,lx+36,20,lx+40,24,lx+44,20);
         }
         else{ HeaderButton(g,Back,112,32);HeaderButton(g,Reload,144,32); }
         if(home)return;
@@ -116,7 +131,7 @@ sealed partial class Shell {
             if(current==i)Frame(g,C(0x4b4d57),x+1,47,tw-2,36,10);
             float left=x+tw*.5f-(i==0?30:34);
             Platform(g,i,left,55,20);
-            TextAt(g,feeds[i].Name,13.4f,current==i?Ink:C(0xc8cad4),left+24,46,57,37,true);
+            TextAt(g,feeds[i].Name,13f,current==i?Ink:C(0xc8cad4),left+23,46,62,37,true);
         }
     }
     static void Star(Graphics g,float x,float y,float r,Color color){
@@ -144,10 +159,9 @@ sealed partial class Shell {
             g.Restore(clip);
         }
         Frame(g,Color.FromArgb(130,255,255,255),-40,-64,80,128,14,1.05f);
-        if(which==2){
-            using(var b1=new SolidBrush(Color.FromArgb(238,18,26,34)))g.FillEllipse(b1,-21,-21,42,42);
-            Play(g,Color.White,1,0,15);
-        }
+        float cx=which==2?-6:which==0?6:0;
+        if(which==2)Fill(g,Color.White,cx-22,-22,44,44,13);
+        Platform(g,which,cx-20,-20,40);
         Fill(g,Color.FromArgb(180,255,255,255),-13,54,26,2,1);
         g.Restore(state);
     }
@@ -158,9 +172,9 @@ sealed partial class Shell {
             p.AddEllipse(-182,-127,364,254);
             using(var glow=new PathGradientBrush(p){CenterColor=C(0x293345),SurroundColors=new[]{Black}})g.FillPath(glow,p);
         }
-        Poster(g,-59,9,-19,0,C(0xffad7d),C(0xf14c86));
-        Poster(g,59,9,19,1,C(0xceafff),C(0x7853f6));
-        Poster(g,0,-5,0,2,C(0x99f9cc),C(0x14ac98));
+        Poster(g,-65,9,-17,2,C(0xff806e),C(0xe21d47));
+        Poster(g,65,9,17,0,C(0xceafff),C(0x7853f6));
+        Poster(g,0,-5,0,1,C(0x99f9cc),C(0x14ac98));
         Star(g,-117,-49,7,C(0xffad86));Star(g,118,39,9,C(0xc7abff));Star(g,85,-69,5,Mint);
         Star(g,-124,37,3,Ink);Star(g,128,-25,3,Ink);
         g.Restore(state);
@@ -172,9 +186,9 @@ sealed partial class Shell {
         float bottom=compact?81:111;
         float y=Math.Min(H-bottom-listH,H*.5f+6);
         float title=y-(compact?66:80);
-        if(title>129)Art(g,(title+50)/2,Math.Min(1.32f,(title-62)/173));
-        TextAt(g,"Choose a feed",compact?24:28,Ink,0,title,W,38,true,true);
-        TextAt(g,"Swipe sideways to switch platforms",14,Dim,0,title+38,W,22,false,true);
+        if(title>129)Art(g,(title+50)/2,Math.Min(W/275,Math.Min(1.32f,(title-62)/173)));
+        TextAt(g,Words.Get("Choose"),compact?23:27,Ink,0,title,W,38,true,true);
+        TextAt(g,Words.Get("Swipe"),14,Dim,0,title+38,W,22,false,true);
         for(int i=0;i<3;i++){
             float top=y+i*(rh+gap),cy=top+rh/2;
             targets[i]=new RectangleF(x,top,width,rh);
@@ -182,8 +196,8 @@ sealed partial class Shell {
             Fill(g,down==i?C(0x303338):over?C(0x25272e):C(0x1b1c22),x,top,width,rh,17);
             Frame(g,over?C(0x565966):C(0x303139),x,top,width,rh,17);
             Platform(g,i,x+17,cy-19,38);
-            TextAt(g,feeds[i].Name,17,Ink,x+69,cy-23,width-138,25,true);
-            TextAt(g,feeds[i].Origin,13,Dim,x+69,cy+1,width-132,21);
+            TextAt(g,feeds[i].Name,16.5f,Ink,x+69,cy-23,width-138,25,true);
+            TextAt(g,i==1?Words.Get("ForYou"):feeds[i].Origin,13,Dim,x+69,cy+1,width-132,21);
             float ax=x+width-30;
             Stroke(g,over?Mint:Dim,1.65f,ax-2,cy-5,ax+3,cy,ax-2,cy+5);
         }
@@ -198,24 +212,24 @@ sealed partial class Shell {
             Stroke(g,Mint,1.3f,q-3,tipTop+18,q,tipTop+21,q+3,tipTop+18);
         }
         targets[Connection]=new RectangleF(W/2-109,tipTop+33,218,25);
-        TextAt(g,Program.ViaHapp?"Connection: Happ  ›":"Connection: System  ›",12.5f,hover==Connection?Ink:Mint,0,tipTop+34,W,23,false,true);
+        TextAt(g,Program.ViaHapp?Words.Get("Happ"):Words.Get("System"),13,hover==Connection?Ink:Mint,0,tipTop+34,W,23,false,true);
     }
     protected override void OnPaint(PaintEventArgs e){
         if(!ready)return;
         Graphics g=e.Graphics;
         g.Clear(Black);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-        g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;g.ScaleTransform(scale,scale);
+        g.TextRenderingHint=TextRenderingHint.AntiAlias;g.ScaleTransform(scale,scale);
         targets.Clear();
         if(current<0)Landing(g);
         else if(!Active.Alive){
             float mid=(H+93)*.5f;
             Platform(g,current,W*.5f-25,mid-84,50);
-            TextAt(g,Active.ProxyError?"Happ is offline":Active.Waiting?"Connecting to Happ…":Active.Failed?"Could not open feed":"Opening "+Active.Name+"…",18,Ink,0,mid-21,W,31,true,true);
-            if(Active.ProxyError)TextAt(g,"Check the Happ server and port 10808",13,Dim,0,mid+5,W,22,false,true);
+            TextAt(g,Active.ProxyError?Words.Get("Offline"):Active.Waiting?Words.Get("Connecting"):Active.Failed?Words.Get("Failed"):Words.Get("Opening")+Active.Name+"…",18,Ink,0,mid-21,W,31,true,true);
+            if(Active.ProxyError)TextAt(g,Words.Get("Check"),13,Dim,0,mid+5,W,22,false,true);
             if(Active.Failed){
                 float x=(W-186)*.5f;targets[Retry]=new RectangleF(x,mid+28,186,45);
                 Fill(g,Mint,x,mid+28,186,45,13);
-                TextAt(g,"Try again",15,Black,x,mid+28,186,45,true,true);
+                TextAt(g,Words.Get("Retry"),15,Black,x,mid+28,186,45,true,true);
             }
         }
         Header(g);

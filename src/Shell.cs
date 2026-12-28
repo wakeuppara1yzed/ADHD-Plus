@@ -13,10 +13,49 @@ sealed partial class Shell : Form {
     int current=-1, hover=-1, down=-1, downX,downY, lastGesture, lastWheel, wheelTotal;
     float scale=1;
     bool stopped, moving, compact, ready, held, tracking, shortcuts; int dragX,dragY,dragTime;
-    const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Connection=13;
+    const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
+
     const int ResetSize=15;
     Size lastNormal;
     int lastDpi;
+    Point lastOffset;
+    string lastScreen;
+    Rectangle StartupBounds(){
+        Screen screen=Screen.FromPoint(Cursor.Position);
+        string[] fields=null;
+        try{
+            if(File.Exists(SizeFile))fields=File.ReadAllText(SizeFile).Trim().Split(' ');
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+        int ox=0,oy=0;
+        bool positioned=fields!=null && fields.Length==6 && int.TryParse(fields[3],out ox)
+            && int.TryParse(fields[4],out oy) && Math.Abs((long)ox)<100000 && Math.Abs((long)oy)<100000;
+        if(positioned){
+            var found=Array.Find(Screen.AllScreens,m=>m.DeviceName==fields[5]);
+            if(found==null)positioned=false;else screen=found;
+        }
+        var work=screen.WorkingArea;
+        Location=work.Location;
+        try{scale=Math.Max(1,Win.GetDpiForWindow(Handle)/96f);}catch{}
+        MinimumSize=new Size(Math.Min(Px(318),work.Width),Math.Min(Px(484),work.Height));
+        int w,h,dpi;
+        var size=BaseSize(work);
+        if(fields!=null && (fields.Length==3 || fields.Length==6)
+            && int.TryParse(fields[0],out w) && int.TryParse(fields[1],out h)
+            && int.TryParse(fields[2],out dpi) && w>0 && h>0 && w<=65536 && h<=65536 && dpi>=48 && dpi<=960){
+            double ratio=(double)Dpi/dpi;
+            size=Fit(new Size((int)Math.Round(w*ratio),(int)Math.Round(h*ratio)),work);
+            if(positioned){
+                int x=Math.Max(0,Math.Min(work.Width-size.Width,(int)Math.Round(ox*ratio)));
+                int y=Math.Max(0,Math.Min(work.Height-size.Height,(int)Math.Round(oy*ratio)));
+                return new Rectangle(work.X+x,work.Y+y,size.Width,size.Height);
+            }
+        }
+        return new Rectangle(work.X+(work.Width-size.Width)/2,work.Y+(work.Height-size.Height)/2,size.Width,size.Height);
+    }
+    protected override void OnLocationChanged(EventArgs e){
+        base.OnLocationChanged(e);
+        if(ready)RememberSize();
+    }
     string SizeFile {get{return Path.Combine(Program.Folder,"window-size.txt");}}
     int Dpi {get{return (int)Math.Round(scale*96);}}
     Size Fit(Size size,Rectangle work){
@@ -28,27 +67,18 @@ sealed partial class Shell : Form {
         int width=Math.Min(Px(394),Math.Max(Px(326),(int)(height*.535)));
         return Fit(new Size(width,height),work);
     }
-    Size LoadSize(Rectangle work){
-        try{
-            if(File.Exists(SizeFile)){
-                string[] fields=File.ReadAllText(SizeFile).Trim().Split(' ');
-                int w,h,dpi;
-                if(fields.Length==3 && int.TryParse(fields[0],out w) && int.TryParse(fields[1],out h)
-                    && int.TryParse(fields[2],out dpi) && w>0 && h>0 && w<=65536 && h<=65536 && dpi>=48 && dpi<=960){
-                    return Fit(new Size((int)Math.Round(w*(double)Dpi/dpi),(int)Math.Round(h*(double)Dpi/dpi)),work);
-                }
-            }
-        }catch(IOException){}catch(UnauthorizedAccessException){}
-        return BaseSize(work);
-    }
     void RememberSize(){
         if(WindowState!=FormWindowState.Normal || Width<MinimumSize.Width || Height<MinimumSize.Height)return;
+        if(Left<=-30000 || Top<=-30000)return;
+        var screen=Screen.FromRectangle(Bounds);
         lastNormal=Size;lastDpi=Dpi;
+        lastScreen=screen.DeviceName;
+        lastOffset=new Point(Left-screen.WorkingArea.Left,Top-screen.WorkingArea.Top);
     }
     void SaveSize(){
         if(lastNormal.IsEmpty)return;
         try{
-            Program.WriteChanged(SizeFile,lastNormal.Width+" "+lastNormal.Height+" "+lastDpi);
+            Program.WriteChanged(SizeFile,lastNormal.Width+" "+lastNormal.Height+" "+lastDpi+" "+lastOffset.X+" "+lastOffset.Y+" "+lastScreen);
         }catch(IOException){}catch(UnauthorizedAccessException){}
     }
     void RestoreBaseSize(){
@@ -67,7 +97,7 @@ sealed partial class Shell : Form {
     Feed Active { get{return current<0?null:feeds[current];} }
     public Shell(){
         Text=Program.Caption; BackColor=Color.FromArgb(15,16,20); ForeColor=Color.White;
-        Font=new Font("Segoe UI",10); FormBorderStyle=FormBorderStyle.Sizable;
+        Font=new Font("Segoe UI",10);StyleHints(); FormBorderStyle=FormBorderStyle.Sizable;
         MaximizeBox=false;StartPosition=FormStartPosition.Manual;
         AutoScaleMode=AutoScaleMode.None; DoubleBuffered=true; KeyPreview=true;
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -77,12 +107,7 @@ sealed partial class Shell : Form {
             new Feed(1,"TikTok","For You","https://www.tiktok.com/foryou",this),
             new Feed(2,"Shorts","YouTube","https://www.youtube.com/shorts",this)
         };
-        var work=Screen.FromPoint(Cursor.Position).WorkingArea;
-        Location=work.Location;
-        try{scale=Math.Max(1,Win.GetDpiForWindow(Handle)/96f);}catch{}
-        MinimumSize=new Size(Math.Min(Px(318),work.Width),Math.Min(Px(484),work.Height));
-        Size initial=LoadSize(work);
-        Bounds=new Rectangle(work.X+(work.Width-initial.Width)/2,work.Y+(work.Height-initial.Height)/2,initial.Width,initial.Height);
+        Bounds=StartupBounds();
         RememberSize();
         int dark=1,round=2;
         Win.DwmSetWindowAttribute(Handle,20,ref dark,4);
@@ -160,7 +185,7 @@ sealed partial class Shell : Form {
             }
         }
         bool manualPause=feeds[0].ManualPause || feeds[1].ManualPause || feeds[2].ManualPause;
-        string caption=Program.Caption+(manualPause?" · Pause manually":"");
+        string caption=Program.Caption+(manualPause?" · "+Words.Get("Pause"):"");
         if(Text!=caption)Text=caption;
         // Only watch for a horizontal left-button drag inside the current feed.
         // No global input hook, keyboard capture, page content or browser add-on.
@@ -198,36 +223,36 @@ sealed partial class Shell : Form {
     }
     string Hint(int id){
         switch(id){
-            case Connection:return "Connection settings";
-            case Home:return "Home   ·   Alt + Home";
-            case Back:return "Go back";
-            case Reload:return "Reload page";
-            case ResetSize:return "Restore default size";
-            case Pin:return TopMost?"Unpin window":"Always on top";
-            case Min:return "Minimize";
-            case Quit:return "Close";
-            case Retry:return "Try again";
-            case Info:return "Controls and accounts";
-            case Browser:return Program.UseChrome?"Switch to Edge":"Switch to Chrome";
-            default:return id>=0 && id<=2 ? "Open "+feeds[id].Name+"   ·   Alt + "+(id+1):null;
+            case Language:return Words.Get("Language");
+            case Connection:return Words.Get("Settings");
+            case Home:return Words.Get("GoHome");
+            case Back:return Words.Get("Back");
+            case Reload:return Words.Get("Reload");
+            case ResetSize:return Words.Get("Reset");
+            case Pin:return TopMost?Words.Get("Unpin"):Words.Get("Pin");
+            case Min:return Words.Get("Min");
+            case Quit:return Words.Get("Close");
+            case Retry:return Words.Get("Retry");
+            case Info:return Words.Get("Info");
+            case Browser:return Program.UseChrome?Words.Get("Edge"):Words.Get("Chrome");
+            default:return id>=0 && id<=2 ? Words.Get("Open")+feeds[id].Name+"   ·   Alt + "+(id+1):null;
         }
     }
-    [DllImport("user32.dll",CharSet=CharSet.Unicode)]
-    static extern int MessageBoxEx(IntPtr owner,string message,string title,uint flags,ushort language);
     void ActionFor(int id){
         if(id>=0 && id<3){SelectFeed(id,current==id && feeds[id].Failed);return;}
         switch(id){
+            case Language:ShowLanguages();break;
             case Connection:
                 string question=Program.ViaHapp?
-                    "Use the Windows connection without the Happ proxy? This mode uses separate sign-ins.":
-                    "Switch to Happ? This requires a local SOCKS5 proxy on port 10808 and uses separate sign-ins.\n\nIf Happ is disconnected, ADHD+ temporarily disables TUN and the system proxy in Happ. Close ADHD+ normally to disconnect and restore those settings. Existing connections stay active.";
-                if(MessageBoxEx(Handle,question,"ADHD+",0x124,0x0409)==6){
+                    Words.Get("SystemQ"):
+                    Words.Get("HappQ");
+                if(ShowPanel(Words.Get("Settings"),question,false,true)){
                     try{
                         Program.WriteChanged(Path.Combine(Program.Folder,"connection.txt"),Program.ViaHapp?"system":"happ");
                         Program.ViaHapp=!Program.ViaHapp;
                         foreach(var f in feeds)f.Close();
                         if(Program.ViaHapp)Happ.Begin();else Happ.End();
-                    }catch(Exception){MessageBox.Show(this,"Could not save your connection settings.","ADHD+");}
+                    }catch(Exception ex){ShowPanel("ADHD+",ex.Message);}
                 }
                 Invalidate();break;
             case Browser:foreach(var f in feeds)f.Close();Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
@@ -240,8 +265,7 @@ sealed partial class Shell : Form {
             case Back:if(Active!=null)Active.Navigate(1);break;
             case Reload:if(Active!=null){if(Active.Alive)Active.Navigate(3);else SelectFeed(current,true);}break;
             case Info:
-                MessageBox.Show(this,"Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top. The button to its left restores the default size.\n\nSign in on each website. Switching platforms pauses the current video and keeps the feed open. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nWebsite language settings are managed by each platform.",
-                  "Using ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                ShowPanel(Words.Get("Info"),Words.Get("Help"),true);
                 break;
         }
     }

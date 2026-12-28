@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.5.0.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
@@ -61,8 +61,10 @@ static class Win {
 }
 static class Program {
     internal static bool ViaHapp;
-    internal const string Caption="ADHD+ · Short videos";
+    internal static string Caption {get{return Words.Get("Caption");}}
     static void Preferences(){
+        var lang=Path.Combine(Folder,"language.txt");
+        Words.Load(lang);
         string mode=Path.Combine(Folder,"connection.txt");
         bool previous=Directory.Exists(Path.Combine(Folder,"Profile"));
         ViaHapp=File.Exists(mode)?File.ReadAllText(mode).Trim()!="system":previous;
@@ -99,7 +101,7 @@ static class Program {
     static void Prepare(){
         Edge=Locate(@"Microsoft\Edge\Application\msedge.exe");
         Chrome=Locate(@"Google\Chrome\Application\chrome.exe");
-        if(Edge==null && Chrome==null)throw new FileNotFoundException("Install Microsoft Edge or Google Chrome and reopen ADHD+.");
+        if(Edge==null && Chrome==null)throw new FileNotFoundException(Words.Get("Missing"));
         string pref=Path.Combine(Folder,"browser.txt");
         UseChrome=Chrome!=null && (Edge==null || (File.Exists(pref) && File.ReadAllText(pref)=="Chrome"));
 
@@ -117,7 +119,10 @@ static class Program {
                 bool first;
                 try{ first=gate.WaitOne(0); }catch(AbandonedMutexException){first=true;}
                 if(!first){
-                    IntPtr old=Win.FindWindow(null,Caption);
+                    IntPtr old=IntPtr.Zero;
+                    foreach(var proc in Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName)){
+                        using(proc)if(proc.Id!=Process.GetCurrentProcess().Id && proc.MainWindowTitle.StartsWith("ADHD+ · ")){old=proc.MainWindowHandle;break;}
+                    }
                     if(Win.IsIconic(old))Win.ShowWindow(old,9);
                     Win.SetForegroundWindow(old);return;
                 }
@@ -129,8 +134,8 @@ static class Program {
                 }finally{Happ.End();}
                 gate.ReleaseMutex();
             }
-        }catch(Exception){
-            MessageBox.Show("Could not start ADHD+. Check that Edge or Chrome is installed and that your profile folder is writable.", "ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Error);
+        }catch(Exception e){
+            MessageBox.Show(Words.Get("Startup")+e.Message, "ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Error);
 
         }
     }
@@ -173,7 +178,7 @@ sealed class Feed {
         string root=Program.UseChrome?Path.Combine(Program.Folder,"ChromeProfile"):Program.Profile;
         if(!Program.ViaHapp)root=Path.Combine(Program.Folder,"System",Program.UseChrome?"Chrome":"Edge");
         string profile=Path.Combine(root,Index==2?"YouTube":Index==1?"TikTok":"Instagram");
-        string args="--no-first-run --no-default-browser-check --disable-background-mode --disable-sync "+
+        string args="--lang="+Words.SystemLocale+" --accept-lang="+Words.SystemLocale+" --no-first-run --no-default-browser-check --disable-background-mode --disable-sync "+
             (Program.ViaHapp?"--proxy-server=socks5://127.0.0.1:"+Happ.Port+" --disable-quic "+
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp ":"")+
             "--user-data-dir=\""+profile+"\" --window-size=396,740 --app=\""+new Uri(page).AbsoluteUri+"?"+Token+"\"";
