@@ -1,6 +1,6 @@
 # ADHD+
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v1.2.1/ADHD-Plus-Setup-1.2.1-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.2.0/ADHD-Plus-Setup-0.2.0-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
 
 [![Donate USDT](docs/donate.svg)](#donate)
 
@@ -14,7 +14,7 @@ The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resi
 
 ## Install
 
-1. Open **Releases** on this repository and download `ADHD-Plus-Setup-1.2.1-x64.exe`.
+1. Open **Releases** on this repository and download `ADHD-Plus-Setup-0.2.0-x64.exe`.
 2. Run the installer and select whether to create a desktop shortcut.
 3. Launch **ADHD+** from the Start menu or desktop. Choose a feed and sign in on the website if you want personalized recommendations.
 
