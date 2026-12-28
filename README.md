@@ -1,8 +1,8 @@
 # ADHD+
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.4.0/ADHD-Plus-Setup-0.4.0-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.4.0/ADHD-Plus-Setup-0.4.0-x64.exe)  ·  [VPN and proxy setup](#vpn-and-proxy-setup)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
 
-[![Donate USDT](docs/donate.svg)](#donate)
+[![Donate USDT](https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.4.0/docs/donate.svg)](#donate)
 
 **Instagram Reels, TikTok, and YouTube Shorts in one phone-sized window for Windows.**
 
@@ -10,7 +10,7 @@ ADHD+ puts all three feeds within a sideways swipe. Scroll to watch the next vid
 
 The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resize it to fit a second monitor, or pin it above another window. If you prefer the keyboard, press **Alt + 1**, **Alt + 2**, or **Alt + 3** to jump straight to a feed.
 
-<img src="docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.4.0/docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
 
 ## Install
 
@@ -49,31 +49,83 @@ Closing the app, changing browsers or connection modes, and reloading the page c
 
 Uninstalling ADHD+ leaves local profiles and preferences on the computer. If you share a Windows account, sign out of each website before uninstalling.
 
-## Optional Happ connection
+## VPN and proxy setup
 
-New installations use **Connection: System**. Choose **Happ** if you want ADHD+ to start a local proxy for its feeds while the rest of Windows keeps its usual connection.
+ADHD+ 0.4.0 works without a VPN. To change the connection, click the **ADHD+** logo to return home. The label at the bottom shows the **current** mode. Click it and confirm only if you want to switch. Changing modes closes open feeds and uses separate sign-ins.
 
-### Set up Happ for Windows
+| What you have | Mode in ADHD+ | Who starts and stops the connection? |
+| --- | --- | --- |
+| [Happ for ADHD+ only](#optional-happ-connection) | Happ | ADHD+ |
+| [A VPN app, WireGuard, OpenVPN or a Windows VPN](#other-vpns) | System | You or your VPN client |
+| [A proxy address, PAC URL or another proxy client](#other-proxies) | System | Windows or your proxy client |
 
-1. Install [Happ for Windows x64](https://www.happ.su/main) in its default folder, `C:\Program Files\FlyFrogLLC\Happ`. Happ is a separate download. You need your own server or subscription.
-2. Open Happ, add your subscription or server, and select a working server. Connect once to check that it works, then disconnect.
-3. In Happ settings, check that the local SOCKS5 proxy uses `127.0.0.1` on port `10808`. Keep LAN access disabled. If you normally use Happ for all of Windows, leave **TUN** enabled while disconnected.
-4. Open ADHD+. At the bottom of the home screen, click **Connection: System** and confirm the switch. The label changes to **Connection: Happ**. If it already says **Connection: Happ**, keep that setting.
-5. Open a feed. You may need to sign in once because System and Happ use separate browser profiles. ADHD+ remembers your choice.
+### Optional Happ connection
 
-### What happens when you open or close ADHD+
+**For a VPN that follows ADHD+**, start with Happ disconnected. ADHD+ uses a local SOCKS5 proxy for its feeds. The rest of Windows keeps its usual connection unless another app is explicitly set to use the same proxy.
 
-| What you do | What happens |
+#### 1. Set up your server in Happ
+
+1. Download [Happ for Windows x64](https://www.happ.su/main) and install it in the default folder `C:\Program Files\FlyFrogLLC\Happ`. You need a working server or subscription from your provider.
+2. Open Happ and click **+**. Choose the option that matches what your provider sent you.
+
+   | Provider gives you | What to do in Happ |
+   | --- | --- |
+   | Subscription URL or server link | Copy the entire link, import it from the clipboard and select a server from the list. |
+   | SOCKS5 host and port | Choose **Manual Input → SOCKS5**. Enter the provider’s host, port and credentials if required, then save. |
+   | VLESS, VMess, Trojan, Shadowsocks or Hysteria2 settings | Choose **Manual Input**, select that protocol and enter the values from your provider. |
+
+   See [Happ’s import instructions](https://www.happ.su/main/faq/adding-configuration-subscription). Keep server links, passwords and configuration files private.
+3. Connect in Happ once to check the server, then **disconnect**. Leave the working server selected. If you usually use Happ across Windows, leave **TUN** enabled while disconnected.
+
+#### 2. Check the local proxy
+
+In Happ settings, find the local SOCKS5 port under the LAN connection settings. Labels vary by version. Use these values on your PC.
+
+| Setting | Value |
 | --- | --- |
-| Open ADHD+ with Happ disconnected | ADHD+ temporarily turns off TUN and the system proxy in Happ, then starts the local proxy. Other apps keep their usual connection unless configured to use that proxy. |
-| Minimize ADHD+ or switch feeds | The connection stays active. |
-| Close ADHD+ with **X** or **Alt+F4** | ADHD+ disconnects the session it started and restores your previous Happ settings. Happ itself may stay open in the tray. |
-| Connect Happ manually before opening ADHD+ | ADHD+ uses the existing local proxy and leaves your connection running when you close the app. |
-| Switch back to **Connection: System** | ADHD+ releases its own Happ session and uses the Windows connection. |
+| Local address | `127.0.0.1` (this PC) |
+| Local SOCKS5 port | `10808` |
+| Allow connections from LAN | Off |
+| Windows manual proxy | Leave unchanged. You do not need to add the Happ address here. |
 
-**To use Happ for all of Windows afterward**, close ADHD+ normally, check that TUN is enabled in Happ, then click Connect in Happ. Disconnect there when you finish.
+**Keep the two ports separate.** A provider might give you a remote server on port `443`. Keep `443` in the server profile. ADHD+ connects to Happ locally on `10808`. It checks that Happ’s own Xray process owns this port, so another SOCKS5 client listening there will not work in Happ mode.
 
-**If a feed says “Happ is offline”**, check the selected server, installation folder and SOCKS5 port, then click Retry. ADHD+ never falls back to System automatically. If you force-quit ADHD+ in Task Manager or Windows crashes, automatic cleanup may be skipped. Disconnect in Happ and restore your preferred TUN and system proxy settings manually.
+#### 3. Connect and check the result
+
+1. Open ADHD+. If the home screen says **Connection: System**, click it and confirm. If it says **Connection: Happ**, you are already set up. ADHD+ remembers the mode.
+2. Open a feed. When ADHD+ starts the connection, Happ should connect with TUN and its system proxy temporarily disabled. Minimize ADHD+ or switch feeds to keep the session active.
+3. Close ADHD+ with **X** or **Alt+F4**. Check that Happ disconnects and your previous TUN and system proxy settings return. Happ may stay in the tray.
+4. To use Happ across Windows afterward, enable **TUN** in Happ if needed and click **Connect**. Disconnect in Happ when finished.
+
+**Already connected manually?** ADHD+ uses the existing Happ connection and leaves it running on exit. To get app-only behavior again, close ADHD+, disconnect Happ and reopen ADHD+. Switching to System also ends a session started by ADHD+.
+
+### Other VPNs
+
+Select **Connection: System** in ADHD+. Connect before opening a feed. After connecting, reopen ADHD+ if it was already running. Close the app and disconnect in your VPN client when finished. Closing ADHD+ alone leaves these VPNs running.
+
+- **VPN apps such as Proton VPN, NordVPN or Surfshark.** Install your provider’s Windows app, sign in, select a location and connect. Start with full-device routing. If you use [split tunneling](https://protonvpn.com/support/protonvpn-split-tunneling), include the browser selected in ADHD+ (`msedge.exe` or `chrome.exe`). A browser-wide rule can also affect ordinary browser windows.
+- **WireGuard (.conf).** Install [WireGuard for Windows](https://www.wireguard.com/install/). Choose **Import tunnel(s) from file**, select the provider’s Windows configuration and click **Activate**. Choose **Deactivate** to stop. Use a provider profile that routes internet traffic. [Windows walkthrough](https://protonvpn.com/support/wireguard-manual-windows).
+- **OpenVPN (.ovpn).** Install OpenVPN Connect and [import the profile](https://openvpn.net/connect-docs/import-profile/) from a file or the URL supplied by your provider. Enter credentials if prompted and switch the profile on. Use the same switch to disconnect.
+- **Windows built-in VPN, including IKEv2.** Go to **Settings → Network & internet → VPN → Add VPN**. Choose **Windows (built-in)**, enter the server address, VPN type and sign-in method supplied by your provider, save and select **Connect**. [Microsoft’s VPN guide](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/connect-to-a-vpn-in-windows).
+
+### Other proxies
+
+Use **Connection: System**. ADHD+ 0.4.0 has no custom proxy address or password field. Windows proxy settings also affect other applications that honor them. Record the previous settings before making changes.
+
+- **HTTP proxy for web traffic.** Go to **Settings → Network & internet → Proxy → Manual proxy setup**. Enable the proxy, enter the host and port separately and save. Use a proxy that supports HTTPS sites. If the proxy itself requires an HTTPS connection, use the provider’s client or setup script.
+- **Automatic configuration (PAC).** Under **Proxy → Automatic proxy setup**, enable **Use setup script**, paste the provider’s script URL and save. Only use a script from a trusted source. [Microsoft’s proxy guide](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/use-a-proxy-server-in-windows).
+- **SOCKS5 or encrypted proxy clients.** For a SOCKS5 server, you can use [Happ’s manual setup](#optional-happ-connection) above and switch to Happ mode. To keep using a different client such as [v2rayN](https://github.com/2dust/v2rayN/wiki/Description-of-system-proxy-routing) or Clash Verge Rev, import your provider’s profile there, select a server and enable its **System Proxy** or **TUN** mode. Keep ADHD+ in System mode. A local SOCKS5 listener by itself does not change Windows routing.
+
+When finished, restore the previous Windows proxy settings or disable the client’s system proxy or TUN mode before exiting it.
+
+### Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| **Happ is offline** | Test the selected server in Happ. Check the default installation folder and local port `10808`. Resolve any port conflict, then click **Try again**. Happ mode never switches to System automatically. |
+| Happ stayed connected after exit | A manual session stays active. After a crash or **End task**, disconnect in Happ and restore TUN and the system proxy manually. |
+| A site works in your browser but not in ADHD+ | A VPN extension in your everyday browser does not carry over to ADHD+ profiles. Use a Windows client and check its routing rules for the selected browser. |
+| You want to verify routing | In System mode, check the VPN client’s traffic log for the selected browser while loading a feed. A public IP check in another browser window alone cannot confirm the route used by ADHD+. |
 
 ## Build from source
 
