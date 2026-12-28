@@ -1,12 +1,16 @@
-﻿ADHD+ 1.2   /   Windows 10 and 11, x64
+﻿ADHD+ 1.3   /   Windows 10 and 11, x64
 
 Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
-switch services. Use the mouse wheel to browse videos. The previous page
-closes when you switch, so playback may resume on a different video.
+switch services. Use the mouse wheel to browse videos. Opened feeds stay in memory.
+Switching pauses the video. Return to resume it. A manually paused video
+stays paused. Reloading, switching browsers or connection modes, and
+closing the app end the current viewing session.
 
 Click ADHD+ to go home. Each website controls its own language.
 Alt + 1, 2 or 3 selects a feed. Alt + Home returns to the start screen.
 The pin keeps the app on top. Drag the title bar to move the window.
+The app remembers its size when closed. Click the phone icon just left
+of the pin to restore the original size without reloading the feed.
 
 Choose Edge or Chrome at the bottom of the home screen. Sign in directly
 on each site. Each browser, platform and connection mode has its own profile.

@@ -14,6 +14,53 @@ sealed partial class Shell : Form {
     float scale=1;
     bool stopped, moving, compact, ready, held, tracking, shortcuts; int dragX,dragY,dragTime;
     const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Connection=13;
+    const int ResetSize=15;
+    Size lastNormal;
+    int lastDpi;
+    string SizeFile {get{return Path.Combine(Program.Folder,"window-size.txt");}}
+    int Dpi {get{return (int)Math.Round(scale*96);}}
+    Size Fit(Size size,Rectangle work){
+        return new Size(Math.Min(work.Width,Math.Max(MinimumSize.Width,size.Width)),
+                        Math.Min(work.Height,Math.Max(MinimumSize.Height,size.Height)));
+    }
+    Size BaseSize(Rectangle work){
+        int height=Math.Min(Px(780),work.Height-Px(26));
+        int width=Math.Min(Px(394),Math.Max(Px(326),(int)(height*.535)));
+        return Fit(new Size(width,height),work);
+    }
+    Size LoadSize(Rectangle work){
+        try{
+            if(File.Exists(SizeFile)){
+                string[] fields=File.ReadAllText(SizeFile).Trim().Split(' ');
+                int w,h,dpi;
+                if(fields.Length==3 && int.TryParse(fields[0],out w) && int.TryParse(fields[1],out h)
+                    && int.TryParse(fields[2],out dpi) && w>0 && h>0 && w<=65536 && h<=65536 && dpi>=48 && dpi<=960){
+                    return Fit(new Size((int)Math.Round(w*(double)Dpi/dpi),(int)Math.Round(h*(double)Dpi/dpi)),work);
+                }
+            }
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+        return BaseSize(work);
+    }
+    void RememberSize(){
+        if(WindowState!=FormWindowState.Normal || Width<MinimumSize.Width || Height<MinimumSize.Height)return;
+        lastNormal=Size;lastDpi=Dpi;
+    }
+    void SaveSize(){
+        if(lastNormal.IsEmpty)return;
+        try{
+            Program.WriteChanged(SizeFile,lastNormal.Width+" "+lastNormal.Height+" "+lastDpi);
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+    }
+    void RestoreBaseSize(){
+        var work=Screen.FromControl(this).WorkingArea;
+        if(WindowState!=FormWindowState.Normal)WindowState=FormWindowState.Normal;
+        var size=BaseSize(work);
+        int x=Math.Max(work.Left,Math.Min(Left,work.Right-size.Width));
+        int y=Math.Max(work.Top,Math.Min(Top,work.Bottom-size.Height));
+        Bounds=new Rectangle(new Point(x,y),size);
+        RememberSize();
+        hover=-1;hint.RemoveAll();Invalidate();
+    }
     float W { get{return ClientSize.Width/scale;} }
     float H { get{return ClientSize.Height/scale;} }
     int Px(float v){return (int)Math.Round(v*scale);}
@@ -33,10 +80,10 @@ sealed partial class Shell : Form {
         var work=Screen.FromPoint(Cursor.Position).WorkingArea;
         Location=work.Location;
         try{scale=Math.Max(1,Win.GetDpiForWindow(Handle)/96f);}catch{}
-        MinimumSize=new Size(Px(318),Math.Min(Px(484),work.Height));
-        int height=Math.Min(Px(780),work.Height-Px(26));
-        int width=Math.Min(Px(394),Math.Max(Px(326),(int)(height*.535)));
-        Bounds=new Rectangle(work.X+(work.Width-width)/2,work.Y+(work.Height-height)/2,width,height);
+        MinimumSize=new Size(Math.Min(Px(318),work.Width),Math.Min(Px(484),work.Height));
+        Size initial=LoadSize(work);
+        Bounds=new Rectangle(work.X+(work.Width-initial.Width)/2,work.Y+(work.Height-initial.Height)/2,initial.Width,initial.Height);
+        RememberSize();
         int dark=1,round=2;
         Win.DwmSetWindowAttribute(Handle,20,ref dark,4);
         Win.DwmSetWindowAttribute(Handle,33,ref round,4);
@@ -56,8 +103,10 @@ sealed partial class Shell : Form {
     }
     protected override void OnResize(EventArgs e){
         base.OnResize(e);if(!ready)return;
+        RememberSize();
         if(WindowState==FormWindowState.Minimized){
 
+            if(Active!=null)Active.Park();
             stopped=true;
         }else{
             LayoutPages();
@@ -69,7 +118,7 @@ sealed partial class Shell : Form {
         if(index< -1 || index>2 || (index==current && !restart))return;
         if(Active!=null){
             if(Active.Waiting || (restart && index==current))Active.Close();
-            else if(Active.Alive){ if(index<0)Active.Close(); else Active.View.Hide(); }
+            else Active.Park();
         }
         current=index;hover=-1;hint.RemoveAll();
         lastGesture=Program.Now;
@@ -87,13 +136,11 @@ sealed partial class Shell : Form {
         SelectFeed(current<0?(d>0?0:2):(current+3+d)%3);
     }
     int checkedAt;
-    bool interrupted;
+
     void Tick(object sender,EventArgs args){
         if(Program.ViaHapp && Active!=null && (Active.Waiting || Active.Alive) && Program.Since(checkedAt)>(Active.Waiting?400:3500)){
             checkedAt=Program.Now;
-            bool available=Happ.Ensure();
-            if(!available && Active.Alive)interrupted=true;
-            if(available && interrupted && Active.Alive){Active.Navigate(3);interrupted=false;}
+            Happ.Ensure();
         }
         for(int i=0;i<feeds.Length;i++){
             Feed f=feeds[i];
@@ -103,17 +150,18 @@ sealed partial class Shell : Form {
                 if(f.Alive){
                     if(front){
                         f.Wake(scale);
-                        foreach(var old in feeds)if(old!=f && old.Alive)old.Close();
-                    }else if(i!=current)f.Close();
+                    }else f.Park();
                 }
                 Invalidate();
             }
             if(f.Window==IntPtr.Zero)continue;
-            if(i!=current && (Active==null || !Active.Pending || Program.Since(Active.Opened)>1050)){f.Close();continue;}
             if(!f.Alive){
                 f.Close();f.Failed=true;Invalidate();continue;
             }
         }
+        bool manualPause=feeds[0].ManualPause || feeds[1].ManualPause || feeds[2].ManualPause;
+        string caption=Program.Caption+(manualPause?" · Pause manually":"");
+        if(Text!=caption)Text=caption;
         // Only watch for a horizontal left-button drag inside the current feed.
         // No global input hook, keyboard capture, page content or browser add-on.
         bool foreground=(Win.GetForegroundWindow()==Handle || (Active!=null && Active.Alive && Win.GetForegroundWindow()==Active.Window)) && !stopped;
@@ -154,19 +202,20 @@ sealed partial class Shell : Form {
             case Home:return "Home   ·   Alt + Home";
             case Back:return "Go back";
             case Reload:return "Reload page";
+            case ResetSize:return "Restore default size";
             case Pin:return TopMost?"Unpin window":"Always on top";
             case Min:return "Minimize";
             case Quit:return "Close";
             case Retry:return "Try again";
             case Info:return "Controls and accounts";
             case Browser:return Program.UseChrome?"Switch to Edge":"Switch to Chrome";
-            default:return id>=0 && id<=2 ? (id==current?"Return to ":"Open ")+feeds[id].Name+"   ·   Alt + "+(id+1):null;
+            default:return id>=0 && id<=2 ? "Open "+feeds[id].Name+"   ·   Alt + "+(id+1):null;
         }
     }
     [DllImport("user32.dll",CharSet=CharSet.Unicode)]
     static extern int MessageBoxEx(IntPtr owner,string message,string title,uint flags,ushort language);
     void ActionFor(int id){
-        if(id>=0 && id<3){SelectFeed(id,current==id && !feeds[id].Pending);return;}
+        if(id>=0 && id<3){SelectFeed(id,current==id && feeds[id].Failed);return;}
         switch(id){
             case Connection:
                 string question=Program.ViaHapp?
@@ -176,12 +225,13 @@ sealed partial class Shell : Form {
                     try{
                         Program.WriteChanged(Path.Combine(Program.Folder,"connection.txt"),Program.ViaHapp?"system":"happ");
                         Program.ViaHapp=!Program.ViaHapp;
-                        interrupted=false;
+                        foreach(var f in feeds)f.Close();
                     }catch(Exception){MessageBox.Show(this,"Could not save your connection settings.","ADHD+");}
                 }
                 Invalidate();break;
-            case Browser:Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
+            case Browser:foreach(var f in feeds)f.Close();Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
             case Home:SelectFeed(-1);break;
+            case ResetSize:RestoreBaseSize();break;
             case Pin:TopMost=!TopMost;hint.SetToolTip(this,Hint(Pin));Invalidate();break;
             case Min:WindowState=FormWindowState.Minimized;break;
             case Quit:Close();break;
@@ -189,7 +239,7 @@ sealed partial class Shell : Form {
             case Back:if(Active!=null)Active.Navigate(1);break;
             case Reload:if(Active!=null){if(Active.Alive)Active.Navigate(3);else SelectFeed(current,true);}break;
             case Info:
-                MessageBox.Show(this,"Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top.\n\nSign in on each website. Switching platforms reloads the feed. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nWebsite language settings are managed by each platform.",
+                MessageBox.Show(this,"Drag sideways across the platform bar or video. Scroll to change videos. Alt + 1, 2 or 3 selects a platform. Click ADHD+ to go home. The pin keeps the window on top. The button to its left restores the default size.\n\nSign in on each website. Switching platforms pauses the current video and keeps the feed open. Choose the browser and connection at the bottom of the home screen. Each mode saves its own profiles.\n\nWebsite language settings are managed by each platform.",
                   "Using ADHD+",MessageBoxButtons.OK,MessageBoxIcon.Information);
                 break;
         }
@@ -253,14 +303,18 @@ sealed partial class Shell : Form {
         }
         if(m.Msg==0x2e0 && ready){
             scale=(m.WParam.ToInt32()&0xffff)/96f;
-            base.WndProc(ref m);LayoutPages();return;
+            base.WndProc(ref m);
+            var work=Screen.FromControl(this).WorkingArea;
+            MinimumSize=new Size(Math.Min(Px(318),work.Width),Math.Min(Px(484),work.Height));
+            RememberSize();LayoutPages();return;
         }
         base.WndProc(ref m);
     }
     protected override void OnFormClosing(FormClosingEventArgs e){
+        SaveSize();
         pulse.Stop();SetShortcuts(false);
         foreach(var f in feeds){
-            if(f.Pending)f.Attach();
+            if(f.Pending && !f.Waiting)f.Attach();
             f.Close();
         }
         base.OnFormClosing(e);

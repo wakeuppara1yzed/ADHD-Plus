@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
@@ -138,6 +138,8 @@ sealed class Feed {
     public readonly Panel View;
     public IntPtr Window;
     public bool Pending,Failed,Waiting,ProxyError;
+    Playback playback;
+    public bool ManualPause {get{return playback!=null && playback.Failed;}}
     public int Opened;
     int style;
     HashSet<IntPtr> existing;
@@ -173,7 +175,8 @@ sealed class Feed {
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp ":"")+
             "--user-data-dir=\""+profile+"\" --window-size=396,740 --app=\""+new Uri(page).AbsoluteUri+"?"+Token+"\"";
         existing=Win.TopLevelWindows();
-        using(var proc=Process.Start(new ProcessStartInfo(Program.UseChrome?Program.Chrome:Program.Edge,args){UseShellExecute=false,WindowStyle=ProcessWindowStyle.Normal})){}
+        playback=new Playback();
+        playback.Start(Program.UseChrome?Program.Chrome:Program.Edge,args,Token);
     }
     public void Attach(){
         if(!Pending)return;
@@ -206,10 +209,15 @@ sealed class Feed {
         int edge=(int)Math.Round(7*dpi), top=(int)Math.Round(30*dpi);
         Win.SetWindowPos(Window,IntPtr.Zero,-edge,-top,View.Width+edge*2,View.Height+top+edge,0x14);
     }
+    public void Park(){
+        if(playback!=null)playback.SetHidden(true);
+        View.Hide();
+    }
     public void Wake(float dpi){
 
         if(!Alive)return;
         SizePage(dpi);View.Show();View.BringToFront();
+        if(playback!=null)playback.SetHidden(false);
         if(View.FindForm().ContainsFocus || Win.GetForegroundWindow()==Window)Win.SetForegroundWindow(View.FindForm().Handle);
         if(View.FindForm().ContainsFocus || Win.GetForegroundWindow()==View.FindForm().Handle)Win.SetFocus(Window);
     }
@@ -220,6 +228,7 @@ sealed class Feed {
             Win.SetWindowLong(Window,-16,style&~0x10000000);
             Win.PostMessage(Window,0x10,IntPtr.Zero,IntPtr.Zero);
         }
+        if(playback!=null){playback.Dispose();playback=null;}
         View.Hide();Window=IntPtr.Zero;Pending=Waiting=false;
     }
     public void Navigate(int command){

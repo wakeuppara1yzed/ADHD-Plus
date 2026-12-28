@@ -79,6 +79,12 @@ sealed partial class Shell {
             switch(id){
                 case Min:Stroke(g,color,1.4f,-5,1,5,1);break;
                 case Quit:Stroke(g,color,1.4f,-5,-5,5,5);Stroke(g,color,1.4f,5,-5,-5,5);break;
+                case ResetSize:
+                    Frame(g,color,-4.5f,-7,9,14,2,1.35f);
+                    Stroke(g,color,1.25f,-1.2f,4.5f,1.2f,4.5f);
+                    Stroke(g,color,1.25f,-9,-2,-7,0,-9,2);
+                    Stroke(g,color,1.25f,9,-2,7,0,9,2);
+                    break;
                 case Pin:g.RotateTransform(39);Stroke(g,color,1.4f,-4,-7,4,-7);Stroke(g,color,1.4f,-3,-7,-3,-1,-5.7f,2,5.7f,2,3,-1,3,-7);Stroke(g,color,1.4f,0,2,0,8);break;
                 case Back:Stroke(g,color,1.6f,1,-6,-5,0,1,6);Stroke(g,color,1.6f,-5,0,7,0);break;
                 case Reload:g.DrawArc(p,-6,-6,12,12,22,293);Stroke(g,color,1.5f,5,-7,5,-3,1,-3);break;
@@ -94,11 +100,13 @@ sealed partial class Shell {
             if(hover==Home)Fill(g,C(0x282a31),6,5,106,34,8);
         }
         Mark(g,15,11,22);TextAt(g,"ADHD+",17,Ink,41,0,73,43,true);
-        HeaderButton(g,Quit,W-39,35);HeaderButton(g,Min,W-75,35);HeaderButton(g,Pin,W-111,35);
+        float slot=W<357?29:36;
+        HeaderButton(g,Quit,W-3-slot,slot-1);HeaderButton(g,Min,W-3-2*slot,slot-1);
+        HeaderButton(g,Pin,W-3-3*slot,slot-1);HeaderButton(g,ResetSize,W-3-4*slot,slot-1);
         if(home){
-            HeaderButton(g,Info,W-147,35);
+            HeaderButton(g,Info,W-3-5*slot,slot-1);
         }
-        else{ HeaderButton(g,Back,116,33);HeaderButton(g,Reload,150,33); }
+        else{ HeaderButton(g,Back,112,32);HeaderButton(g,Reload,144,32); }
         if(home)return;
         float tw=(W-20)/3f;
         Fill(g,C(0x1b1c22),8,44,W-16,42,13);

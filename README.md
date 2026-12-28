@@ -1,6 +1,6 @@
 # ADHD+
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v1.2.1/ADHD-Plus-Setup-1.2.1-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v1.3.0/ADHD-Plus-Setup-1.3.0-x64.exe)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
 
 [![Donate USDT](docs/donate.svg)](#donate)
 
@@ -14,7 +14,7 @@ The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resi
 
 ## Install
 
-1. Open **Releases** on this repository and download `ADHD-Plus-Setup-1.2.1-x64.exe`.
+1. Open **Releases** on this repository and download `ADHD-Plus-Setup-1.3.0-x64.exe`.
 2. Run the installer and select whether to create a desktop shortcut.
 3. Launch **ADHD+** from the Start menu or desktop. Choose a feed and sign in on the website if you want personalized recommendations.
 
@@ -36,19 +36,22 @@ You need Windows 10 version 1809 or later, or Windows 11, on an x64 PC with inte
 | Switch platforms | Drag left or right across the platform bar, or click a platform name |
 | Jump to Reels, TikTok, or Shorts | Press **Alt + 1**, **Alt + 2**, or **Alt + 3**, respectively |
 | Return home | Click **ADHD+** or press **Alt + Home** |
+| Restore the default size | Click the phone icon to the left of the pin. The window remembers its size when closed. |
 | Keep the window on top | Click the pin in the title bar |
 
 ## Accounts and playback
 
 ADHD+ opens each platform’s official website through Edge or Chrome. Choose your browser at the bottom of the home screen. Each combination of browser, platform, and connection mode has a separate local profile, so you may need to sign in even if you already use that site in your everyday browser.
 
-When you switch platforms, ADHD+ closes the previous page to stop its audio. Returning opens the feed again, and the platform may show a different video. Each website controls its own language, playback, recommendations, and sign-in requirements.
+ADHD+ keeps each opened feed in memory. Switching platforms pauses the current video and returning resumes it. A video paused manually stays paused. The app controls playback through a private browser pipe restricted to the app’s separate browser profiles. If automatic pause is unavailable, the window title shows “Pause manually”.
+
+Closing the app, changing browsers or connection modes, and reloading the page can reset your place. The website may also replace a video. Each website controls its own language, playback, recommendations, and sign-in requirements.
 
 Uninstalling ADHD+ leaves local profiles and preferences on the computer. If you share a Windows account, sign out of each website before uninstalling.
 
 ## Optional Happ connection
 
-New installations use the Windows network connection. To route ADHD+ through Happ, install Happ separately, select a working server, and configure its local SOCKS5 proxy on `127.0.0.1:10808`. Turn off TUN and the system proxy in Happ if you want other apps to keep using their usual connection.
+New installations use the Windows network connection. To route ADHD+ through Happ, install Happ separately, select a working server, and configure its local SOCKS5 proxy on `127.0.0.1:10808`. Keep TUN and the system proxy off in Happ. To share the connection with another app, set its SOCKS5 proxy to the same address.
 
 Click **Connection** on the ADHD+ home screen and confirm the switch to Happ. If Happ is unavailable, ADHD+ waits for it and offers a retry. It never switches back to System automatically. Existing Happ users keep their connection mode when upgrading.
 
