@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("ADHD+")]
 [assembly: AssemblyProduct("ADHD+")]
 [assembly: AssemblyDescription("Instagram Reels, TikTok & YouTube Shorts")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
@@ -170,7 +170,6 @@ sealed class Feed {
         string profile=Path.Combine(root,Index==2?"YouTube":Index==1?"TikTok":"Instagram");
         string args="--no-first-run --no-default-browser-check --disable-background-mode --disable-sync "+
             (Program.ViaHapp?"--proxy-server=socks5://127.0.0.1:"+Happ.Port+" --disable-quic "+
-            "--host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost\" "+
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp ":"")+
             "--user-data-dir=\""+profile+"\" --window-size=396,740 --app=\""+new Uri(page).AbsoluteUri+"?"+Token+"\"";
         existing=Win.TopLevelWindows();
