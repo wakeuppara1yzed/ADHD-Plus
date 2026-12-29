@@ -15,7 +15,7 @@ sealed partial class Shell : Form {
     bool stopped, moving, compact, ready, shortcuts;
     const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
 
-    const int ResetSize=15, Triple=16, RetryPane=17;
+    const int ResetSize=15, Triple=16, RetryPane=17, Bell=20;
     bool unlocked, triple;
     Rectangle single;
     string UnlockFile {get{return Path.Combine(Program.Folder,"x3.enabled");}}
@@ -142,6 +142,9 @@ sealed partial class Shell : Form {
             new Feed(2,"Shorts","YouTube","https://www.youtube.com/shorts",this)
         };
         unlocked=File.Exists(UnlockFile);
+        try{unread=!File.Exists(ReadFile) || File.ReadAllText(ReadFile).Trim()!=Updates.VersionText;}
+        catch(IOException){}catch(UnauthorizedAccessException){}
+        Shown+=CheckOnLaunch;
         Bounds=StartupBounds();
         RememberSize();
         int dark=1,round=2;
@@ -237,6 +240,7 @@ sealed partial class Shell : Form {
     }
     string Hint(int id){
         switch(id){
+            case Bell:return Words.Get("News");
             case Language:return Words.Get("Language");
             case Connection:return Words.Get("Settings");
             case Home:return Words.Get("GoHome");
@@ -256,6 +260,11 @@ sealed partial class Shell : Form {
         if(id>=RetryPane && id<RetryPane+3){SelectFeed(id-RetryPane,true);return;}
         if(id>=0 && id<3){SelectFeed(id,current==id && feeds[id].Failed);return;}
         switch(id){
+            case Bell:
+                ShowPanel(Words.Get("News")+" · "+Updates.VersionText,Words.Get("Changes"));
+                unread=false;
+                try{Program.WriteChanged(ReadFile,Updates.VersionText);}catch(IOException){}catch(UnauthorizedAccessException){}
+                hover=-1;Invalidate();break;
             case Language:ShowLanguages();break;
             case Connection:
                 string question=Program.ViaHapp?

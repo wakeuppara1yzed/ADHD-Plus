@@ -74,3 +74,14 @@ footer button,.primary{flex:1;background:#292c35;font-weight:600;min-height:42px
 #entry input{width:0;flex:1;outline:none;border:none;background:transparent;color:var(--ink);font:600 17px Inter,sans-serif;text-align:center;user-select:text}
 #entry button{flex:none;width:54px;height:42px}
 @media(max-width:390px){.unlocked:not(.feed) header{gap:0;padding:0 2px}.unlocked:not(.feed) header button:not(#brand,#language){width:calc((100vw - 150px)/6)}}
+
+#news{color:var(--ink);width:26px}
+#changes strong,#update strong{color:var(--mint);font-size:16px}
+#changes button,#update button,#update progress{width:100%}
+#update progress{accent-color:var(--mint);height:8px}
+#eta{color:var(--dim);font-variant-numeric:tabular-nums}
+@media(max-width:415px){
+ body:not(.feed):has(#news:not([hidden])) header{padding:0 3px;gap:0}
+ body:not(.feed):has(#news:not([hidden])) #brand{width:85px;font-size:14px;gap:3px}
+ body:not(.feed):has(#news:not([hidden])) header button:not(#brand,#language){width:min(32px,calc((100vw - 144px)/7))}
+}

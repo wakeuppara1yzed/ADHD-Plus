@@ -23,3 +23,20 @@ test('web views reject local files and non-HTTPS navigation',()=>{
   for(const s of ['javascript:1','file:///tmp/','data:text/plain,x','http://example.org','custom://start','about:blank'])assert.equal(web(s),false)
   assert.ok(web('https://www.tiktok.com/'))
 })
+
+const {newer,filename,verifiedHash}=require('../app/update.cjs')
+test('only newer numeric releases qualify',()=>{
+  assert.equal(newer('0.10.0','0.9.9'),true)
+  for(const tag of ['0.7.0','0.6.1','0.8.0-rc','0.08.0','../2.0.0','0.8.0/'])
+    assert.equal(newer(tag,'0.7.0'),false)
+})
+test('updates use the exact platform package',()=>{
+  assert.equal(filename('0.7.0','darwin','x64'),'ADHD-Plus-0.7.0-macOS-Intel.zip')
+  assert.equal(filename('0.7.0','darwin','arm64'),'ADHD-Plus-0.7.0-macOS-Apple-Silicon.zip')
+  assert.equal(filename('0.7.0','linux','x64',true),'adhd-plus-0.7.0-1-x86_64.pkg.tar.zst')
+  assert.equal(filename('0.7.0','linux','x64',false),'adhd-plus_0.7.0_amd64.deb')
+  assert.equal(filename('0.7.0','linux','arm64'),undefined)
+})
+test('reject unsigned checksums',()=>{
+  assert.throws(()=>verifiedHash(Buffer.from('0'.repeat(64)+'  sample'),Buffer.alloc(384),'sample'),/Signature/)
+})

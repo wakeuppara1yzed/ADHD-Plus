@@ -19,7 +19,7 @@ function secureSite(wc){
   wc.on('will-redirect',(e,url,_inPlace,top)=>{if(top&&!web(url))e.preventDefault()})
   wc.on('content-bounds-updated',e=>e.preventDefault())
 }
-function start(testPage){
+function start(testPage,checkUpdates=false){
   const settings=path.join(app.getPath('userData'),'settings.json')
   let prefs={}
   try{prefs=JSON.parse(fs.readFileSync(settings,'utf8'))||{}}catch{}
@@ -32,6 +32,7 @@ function start(testPage){
     minWidth:318,minHeight:484,autoHideMenuBar:true,fullscreenable:false,
     webPreferences:{...sandbox,preload:here('preload.cjs')}})
   const contents=win.webContents
+  let readVersion=prefs.readVersion,progress=null
   let current=-1,ready=false,quitting=false,saveTimer
   let unlocked=prefs.unlocked===true,single=null
   const tabs=new Map(),popups=new Set()
@@ -42,7 +43,7 @@ function start(testPage){
     const rect=single||win.getNormalBounds()
     const bounds=savedPlacement(rect,screen.getDisplayMatching(rect))
     try{
-      fs.writeFileSync(settings+'.tmp',JSON.stringify({language,proxy,bounds,unlocked}),{mode:0o600})
+      fs.writeFileSync(settings+'.tmp',JSON.stringify({language,proxy,bounds,unlocked,readVersion}),{mode:0o600})
       fs.renameSync(settings+'.tmp',settings)
     }catch(err){console.error('Could not save preferences',err.code)}
   }
@@ -50,7 +51,7 @@ function start(testPage){
     if(!ready||quitting||contents.isDestroyed())return
     const tab=tabs.get(current)
     contents.send('state',{language,labels:lang[language],languages:Object.entries(lang).map(([code,l])=>[code,l.Name]),
-      current,proxy,unlocked,triple:!!single,statuses:feeds.map((_,i)=>tabs.get(i)?.status),pinned:win.isAlwaysOnTop(),status:tab?.status,version:app.getVersion()})
+      unread:readVersion!==app.getVersion(),progress,current,proxy,unlocked,triple:!!single,statuses:feeds.map((_,i)=>tabs.get(i)?.status),pinned:win.isAlwaysOnTop(),status:tab?.status,version:app.getVersion()})
   }
   function layout(){
     const [width,height]=win.getContentSize()
@@ -72,6 +73,7 @@ function start(testPage){
     report()
   }
   function key(e,k){
+    if(progress)return
     if(k.type!=='keyDown'||k.isAutoRepeat)return
     let dest
     if(k.alt && /^Digit[123]$/.test(k.code))dest=Number(k.code.slice(-1))-1
@@ -170,7 +172,12 @@ function start(testPage){
   }
   const route=(_e,cmd,arg)=>{
     if(!mainFrame(_e)||quitting)return
+    if(progress&&!['ready','dismissUpdate','close','min'].includes(cmd))return
     switch(cmd){
+      case 'dismissUpdate':
+        if(progress?.stage==='UpdateError'){progress=null;report()}
+        break
+      case 'news':readVersion=app.getVersion();save();report();break
       case 'unlock':
         if(arg==='HESOYAM'){unlocked=true;save();report()}
         break
@@ -214,10 +221,23 @@ function start(testPage){
   win.on('resize',layout)
   for(const event of ['resize','move'])win.on(event,()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,300)})
   for(const event of ['minimize','restore'])win.on(event,()=>{for(const tab of tabs.values())refresh(tab)})
-  win.on('close',()=>{
+  win.on('close',e=>{
+    if(progress?.stage==='Install'&&!quitting){e.preventDefault();return}
     quitting=true;save();ipcMain.off('command',route);clear()
   })
-  win.once('ready-to-show',()=>win.show())
+  win.once('ready-to-show',()=>{
+    win.show()
+    if(checkUpdates){
+      const fetch=(url,options)=>require('electron').net.fetch(url,options)
+      require('./update.cjs').update(app,fetch,value=>{
+        if(quitting||win.isDestroyed())return false
+        if(current!==-1)select(-1)
+        progress=value;report()
+        return true
+      })
+    }
+  })
+  app.once('before-quit',()=>{if(progress?.stage==='Install')progress=null})
   win.loadFile(local)
   return {win,tabs,select,save}
 }

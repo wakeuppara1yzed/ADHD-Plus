@@ -1,4 +1,4 @@
-﻿ADHD+ 0.6.0   /   Windows 10 and 11, x64
+﻿ADHD+ 0.7.0   /   Windows 10 and 11, x64
 
 Open Reels, TikTok or Shorts. Click a platform name to switch feeds.
 Use the mouse wheel to browse videos. Opened feeds stay in memory.

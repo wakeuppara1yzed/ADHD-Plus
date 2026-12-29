@@ -2,9 +2,9 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**macOS and Linux preview**](#preview)  ·  [VPN and proxy setup](#vpn-windows)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
+[**Download for Windows x64**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-Setup-0.7.0-x64.exe) · [**macOS and Linux preview**](#preview)  ·  [VPN and proxy setup](#vpn-windows)  ·  [All releases](https://github.com/wakeuppara1yzed/ADHD-Plus/releases)
 
-[![Donate USDT](https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/donate.svg)](#donate)
+[![Donate USDT](https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.7.0/docs/donate.svg)](#donate)
 
 **Instagram Reels, TikTok, and YouTube Shorts in one phone-sized window on Windows, macOS and Linux.**
 
@@ -12,26 +12,28 @@ Click a platform name to switch feeds. Scroll to watch the next video. Each serv
 
 The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resize it to fit a second monitor, or pin it above another window. If you prefer the keyboard, press **Alt + 1**, **Alt + 2**, or **Alt + 3** to jump straight to a feed.
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.7.0/docs/home.png" width="320" alt="ADHD+ home screen showing the three feeds, browser selector, and connection mode">
+
+**Automatic updates from 0.7.0** · Install this release once. At startup ADHD+ checks GitHub for newer signed releases, including previews. It shows download progress and time remaining, installs the update, then restarts. On Linux, approve the package manager prompt. On macOS, keep ADHD+.app in a writable Applications folder. Click the bell next to ADHD+ to read the changes and dismiss it for that version.
 
 <a name="preview"></a>
 
-## macOS and Linux preview · 0.6.0
+## macOS and Linux preview · 0.7.0
 
-Choose the build for your computer on the [0.6.0 release page](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0). These are test builds. [Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) remains the stable release.
+Choose the build for your computer on the [0.7.0 release page](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.7.0). These are test builds. [Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) remains the stable release.
 
 | Platform | Installation |
 | --- | --- |
-| macOS 13+ · Intel | [Download the Intel ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Intel.zip), extract it and drag **ADHD+.app** to Applications. |
-| macOS 13+ · Apple silicon (M series) | [Download the Apple silicon ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Apple-Silicon.zip), extract it and drag **ADHD+.app** to Applications. |
-| Debian 12+ · amd64 | [Download the .deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus_0.6.0_amd64.deb). In the download directory, run `sudo apt install ./adhd-plus_0.6.0_amd64.deb`. |
-| Arch Linux · x86_64 | [Download the package](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus-0.6.0-1-x86_64.pkg.tar.zst). In the download directory, run `sudo pacman -U ./adhd-plus-0.6.0-1-x86_64.pkg.tar.zst`. |
+| macOS 13+ · Intel | [Download the Intel ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-0.7.0-macOS-Intel.zip), extract it and drag **ADHD+.app** to Applications. |
+| macOS 13+ · Apple silicon (M series) | [Download the Apple silicon ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-0.7.0-macOS-Apple-Silicon.zip), extract it and drag **ADHD+.app** to Applications. |
+| Debian 12+ · amd64 | [Download the .deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/adhd-plus_0.7.0_amd64.deb). In the download directory, run `sudo apt install ./adhd-plus_0.7.0_amd64.deb`. |
+| Arch Linux · x86_64 | [Download the package](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/adhd-plus-0.7.0-1-x86_64.pkg.tar.zst). In the download directory, run `sudo pacman -U ./adhd-plus-0.7.0-1-x86_64.pkg.tar.zst`. |
 
 On a Mac, check **Apple menu → About This Mac**. Choose Intel for an Intel processor or Apple silicon for an M-series chip. The builds are ad hoc signed, without an Apple Developer ID or notarization. [macOS may block the first launch](https://support.apple.com/en-us/102445). Linux users can open **ADHD+** from the app menu or run `adhd-plus`. Some Wayland desktops control window position and pinning.
 
 **First launch on macOS**
 
-If macOS says Apple could not verify the app, click Done. Only if you trust the source and have checked the ZIP against [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/SHA256SUMS.txt), open System Settings → Privacy & Security → Security, find ADHD+.app, click Open Anyway and confirm. If macOS reports malware or a damaged app, stop.
+If macOS says Apple could not verify the app, click Done. Only if you trust the source and have checked the ZIP against [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/SHA256SUMS.txt), open System Settings → Privacy & Security → Security, find ADHD+.app, click Open Anyway and confirm. If macOS reports malware or a damaged app, stop.
 
 The preview includes its own browser engine. Select a feed and sign in on the site. Your usual browser sessions stay separate. [Google may reject sign-in in embedded browsers](https://support.google.com/accounts/answer/7675428?hl=en). Please test sign-in, playback, likes and feed switching with your own accounts.
 
@@ -41,7 +43,7 @@ The preview includes its own browser engine. Select a feed and sign in on the si
 
 ## Windows installation
 
-1. Open **Releases** on this repository and download `ADHD-Plus-Setup-0.6.0-x64.exe`.
+1. Open **Releases** on this repository and download `ADHD-Plus-Setup-0.7.0-x64.exe`.
 2. Run the installer and select whether to create a desktop shortcut.
 3. Launch **ADHD+** from the Start menu or desktop. Choose a feed and sign in on the website if you want personalized recommendations.
 
@@ -85,7 +87,7 @@ Uninstalling ADHD+ leaves local profiles and preferences on the computer. If you
 
 ## VPN and proxy setup · Windows
 
-ADHD+ 0.6.0 works without a VPN. To change the connection, click the **ADHD+** logo to return home. The label at the bottom shows the **current** mode. Click it and confirm only if you want to switch. Changing modes closes open feeds and uses separate sign-ins.
+ADHD+ 0.7.0 works without a VPN. To change the connection, click the **ADHD+** logo to return home. The label at the bottom shows the **current** mode. Click it and confirm only if you want to switch. Changing modes closes open feeds and uses separate sign-ins.
 
 | What you have | Mode in ADHD+ | Who starts and stops the connection? |
 | --- | --- | --- |
@@ -144,7 +146,7 @@ Select **Connection · System** in ADHD+. Connect before opening a feed. After c
 
 ### Other proxies
 
-Use **Connection · System**. ADHD+ 0.6.0 has no custom proxy address or password field. Windows proxy settings also affect other applications that honor them. Record the previous settings before making changes.
+Use **Connection · System**. ADHD+ 0.7.0 has no custom proxy address or password field. Windows proxy settings also affect other applications that honor them. Record the previous settings before making changes.
 
 - **HTTP proxy for web traffic.** Go to **Settings → Network & internet → Proxy → Manual proxy setup**. Enable the proxy, enter the host and port separately and save. Use a proxy that supports HTTPS sites. If the proxy itself requires an HTTPS connection, use the provider’s client or setup script.
 - **Automatic configuration (PAC).** Under **Proxy → Automatic proxy setup**, enable **Use setup script**, paste the provider’s script URL and save. Only use a script from a trusted source. [Microsoft’s proxy guide](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/use-a-proxy-server-in-windows).

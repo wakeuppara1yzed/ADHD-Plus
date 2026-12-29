@@ -2,30 +2,32 @@
 
 [English](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/README.md) · [Русский](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ru.md) · [简体中文](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.zh-CN.md) · [日本語](https://github.com/wakeuppara1yzed/ADHD-Plus/blob/main/docs/README.ja.md)
 
-[**下载 Windows x64 版**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**macOS 和 Linux 预览版**](#preview) · [VPN 和代理设置](#vpn) · [所有版本](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [支持项目](#donate)
+[**下载 Windows x64 版**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-Setup-0.7.0-x64.exe) · [**macOS 和 Linux 预览版**](#preview) · [VPN 和代理设置](#vpn) · [所有版本](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [支持项目](#donate)
 
 **在一个手机屏幕大小的窗口中观看 Instagram Reels、TikTok 和 YouTube Shorts。** 点击名称即可切换平台，返回时可以继续观看。每个平台都有独立的账号、关注列表和推荐内容。
 
-<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home-zh.png" width="320" alt="ADHD+">
+<img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.7.0/docs/home-zh.png" width="320" alt="ADHD+">
+
+**从 0.7.0 开始自动更新** · 请先手动安装此版本。以后每次启动时，应用会在 GitHub 上检查已签名的新版本（包括预览版），显示下载进度及预计剩余时间，并在安装后重新启动。Linux 用户需确认系统安装提示。macOS 用户请将 ADHD+.app 放在可写的“应用程序”文件夹中。点击主页上 ADHD+ 旁的铃铛即可阅读更新内容，铃铛会隐藏至下次更新。
 
 <a name="preview"></a>
 
-## macOS 和 Linux 预览版 · 0.6.0
+## macOS 和 Linux 预览版 · 0.7.0
 
-请在 [0.6.0 发布页面](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0)选择适合您电脑的测试版本。[Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) 仍为稳定版。
+请在 [0.7.0 发布页面](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.7.0)选择适合您电脑的测试版本。[Windows 0.5.0](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.5.0) 仍为稳定版。
 
 | 平台 | 安装方法 |
 | --- | --- |
-| macOS 13 及以上 · Intel | 下载 [Intel ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Intel.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
-| macOS 13 及以上 · Apple 芯片（M 系列） | 下载 [Apple 芯片 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-0.6.0-macOS-Apple-Silicon.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
-| Debian 12 及以上 · amd64 | 下载 [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus_0.6.0_amd64.deb)，在下载目录中执行 `sudo apt install ./adhd-plus_0.6.0_amd64.deb`。 |
-| Arch Linux · x86_64 | 下载 [Arch 软件包](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/adhd-plus-0.6.0-1-x86_64.pkg.tar.zst)，在下载目录中执行 `sudo pacman -U ./adhd-plus-0.6.0-1-x86_64.pkg.tar.zst`。 |
+| macOS 13 及以上 · Intel | 下载 [Intel ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-0.7.0-macOS-Intel.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
+| macOS 13 及以上 · Apple 芯片（M 系列） | 下载 [Apple 芯片 ZIP](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/ADHD-Plus-0.7.0-macOS-Apple-Silicon.zip)，解压后将 **ADHD+.app** 拖入“应用程序”。 |
+| Debian 12 及以上 · amd64 | 下载 [.deb](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/adhd-plus_0.7.0_amd64.deb)，在下载目录中执行 `sudo apt install ./adhd-plus_0.7.0_amd64.deb`。 |
+| Arch Linux · x86_64 | 下载 [Arch 软件包](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/adhd-plus-0.7.0-1-x86_64.pkg.tar.zst)，在下载目录中执行 `sudo pacman -U ./adhd-plus-0.7.0-1-x86_64.pkg.tar.zst`。 |
 
 在苹果菜单中打开“关于本机”查看处理器型号。M 系列请选择 Apple 芯片版。两个版本均采用本地临时签名，未使用 Apple Developer ID，也未经过苹果公证。[macOS 可能会阻止首次启动](https://support.apple.com/zh-cn/102445)。在 Linux 上可从应用菜单启动 ADHD+，或运行 `adhd-plus`。部分 Wayland 环境会自行管理窗口位置与置顶行为。
 
 **在 Mac 上首次启动**
 
-如果 Apple 无法验证此应用，请点按“完成”。仅当您信任来源并已对照 [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/SHA256SUMS.txt) 核实 ZIP 校验值后，才可前往“系统设置”→“隐私与安全性”→“安全性”，找到 ADHD+.app，点按“仍要打开”并确认。如果系统提示恶意软件或应用已损坏，请勿运行。
+如果 Apple 无法验证此应用，请点按“完成”。仅当您信任来源并已对照 [SHA256SUMS.txt](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.7.0/SHA256SUMS.txt) 核实 ZIP 校验值后，才可前往“系统设置”→“隐私与安全性”→“安全性”，找到 ADHD+.app，点按“仍要打开”并确认。如果系统提示恶意软件或应用已损坏，请勿运行。
 
 这些版本内置浏览器，与日常浏览器的登录状态相互独立。请选择平台并在网站登录。[Google 可能限制嵌入式浏览器登录](https://support.google.com/accounts/answer/7675428?hl=zh-Hans)。测试时请检查登录、播放、点赞和平台切换。
 
@@ -35,7 +37,7 @@
 
 ## Windows 安装
 
-1. 下载 `ADHD-Plus-Setup-0.6.0-x64.exe`。升级前请先正常关闭 ADHD+。
+1. 下载 `ADHD-Plus-Setup-0.7.0-x64.exe`。升级前请先正常关闭 ADHD+。
 2. 运行安装程序，选择是否创建桌面快捷方式。程序会安装到当前 Windows 用户账户下。
 3. 从桌面或开始菜单启动 ADHD+，选择平台并在官方网站上登录。
 

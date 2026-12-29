@@ -21,6 +21,7 @@
 </defs></svg>
 <header>
 <button id="brand" data-action="home"><svg><use href="#mark"/></svg>ADHD+</button>
+<button id="news" class="homeOnly" data-action="news" hidden><svg viewBox="0 0 24 24"><path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zM10 20q2 2 4 0M12 3V2"/><circle cx="18" cy="5" r="3.7" fill="#74f4c2" stroke="#0f1014"/></svg></button>
 <span class="spacer"></span>
 <button id="language" data-action="language" class="homeOnly" aria-haspopup="true" aria-expanded="false"></button>
 <button data-action="info" class="homeOnly"><svg><use href="#info"/></svg></button>
@@ -48,4 +49,6 @@
 <footer><button data-action="dismiss"></button><button class="primary" data-action="apply" data-i="Apply"></button></footer>
 </dialog>
 <dialog id="entry"><input autocomplete="off" spellcheck="false" maxlength="64"><button class="primary">OK</button></dialog>
+<dialog id="changes"><strong></strong><p></p><button class="primary"></button></dialog>
+<dialog id="update"><strong></strong><p></p><progress max="100"></progress><p id="eta"></p><button data-action="dismissUpdate" class="primary" hidden></button></dialog>
 </body></html>

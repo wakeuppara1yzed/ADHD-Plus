@@ -14,7 +14,7 @@ else {
   app.on('second-instance',()=>{if(win&&!win.isDestroyed()){if(win.isMinimized())win.restore();win.show();win.focus()}})
   app.whenReady().then(()=>{
     Menu.setApplicationMenu(process.platform==='darwin'?Menu.buildFromTemplate([{role:'appMenu'},{role:'editMenu'},{role:'windowMenu'}]):null)
-    win=start().win
+    win=start(undefined,app.isPackaged&&!check).win
     if(check)win.webContents.once('did-finish-load',async()=>{
       const ok=await win.webContents.executeJavaScript(`new Promise(resolve=>{
         const timer=setInterval(()=>{

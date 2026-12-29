@@ -5,7 +5,7 @@ pkgdesc='Compact desktop viewer for Reels, TikTok and Shorts'
 arch=('x86_64')
 url='https://github.com/wakeuppara1yzed/ADHD-Plus'
 license=('custom')
-depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libcups' 'libdrm' 'libnotify' 'libsecret' 'libxss' 'libxtst' 'libxkbcommon' 'mesa' 'nss' 'xdg-utils' 'ca-certificates')
+depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libcups' 'libdrm' 'libnotify' 'libsecret' 'libxss' 'libxtst' 'libxkbcommon' 'mesa' 'nss' 'xdg-utils' 'ca-certificates' 'polkit')
 options=('!strip' '!debug')
 package() {
     cp -a --no-preserve=ownership /payload/opt /payload/usr "$pkgdir/"

@@ -87,6 +87,12 @@ sealed partial class Shell {
         Color color=id==Pin && TopMost?Mint:hover==id?Ink:C(0xc3c5d0);
         using(var p=new Pen(color,1.45f)){
             switch(id){
+                case Bell:
+                    g.DrawArc(p,-5,-7,10,10,180,180);
+                    Stroke(g,color,1.45f,-5,-2,-5,1,-7,5,7,5,5,1,5,-2);
+                    g.DrawArc(p,-2,5,4,4,10,160);
+                    using(var dot=new SolidBrush(Mint))g.FillEllipse(dot,2,-10,8,8);
+                    break;
                 case Min:Stroke(g,color,1.4f,-5,1,5,1);break;
                 case Quit:Stroke(g,color,1.4f,-5,-5,5,5);Stroke(g,color,1.4f,5,-5,-5,5);break;
                 case ResetSize:
@@ -110,9 +116,12 @@ sealed partial class Shell {
             if(hover==Home)Fill(g,C(0x282a31),6,5,106,34,8);
         }
         Mark(g,15,11,22);TextAt(g,"ADHD+",17,Ink,41,0,73,43,true);
-        float slot=home && unlocked?Math.Min(36,(W-200)/5):W<357?29:36;
+        bool bell=home && unread;
+        bool tight=bell && unlocked && W<353;
+        float slot=home?Math.Min(36,(W-(unlocked?200:167)-(bell?27:0)+(tight?18:0))/5):W<357?29:36;
+        if(bell)HeaderButton(g,Bell,106,26);
         if(unlocked){
-            float x=home?W-3-5*slot-90:Math.Min(176,W-3-4*slot-31);
+            float x=home?W-3-5*slot-90+(tight?18:0):Math.Min(176,W-3-4*slot-31);
             targets[Triple]=new RectangleF(x,6,31,32);
             Fill(g,triple?C(0x173b34):hover==Triple?C(0x30333a):C(0x1e2026),x,9,31,26,9);
             TextAt(g,"×3",14,Mint,x,9,31,26,true,true);
@@ -121,11 +130,11 @@ sealed partial class Shell {
         HeaderButton(g,Pin,W-3-3*slot,slot-1);HeaderButton(g,ResetSize,W-3-4*slot,slot-1);
         if(home){
             HeaderButton(g,Info,W-3-5*slot,slot-1);
-            float lx=W-3-5*slot-56;
-            targets[Language]=new RectangleF(lx,5,55,34);
-            Fill(g,hover==Language?C(0x30333a):C(0x1e2026),lx,9,55,26,10);
+            float lx=W-3-5*slot-56+(tight?18:0);
+            targets[Language]=new RectangleF(lx,5,tight?37:55,34);
+            Fill(g,hover==Language?C(0x30333a):C(0x1e2026),lx,9,tight?37:55,26,10);
             TextAt(g,Words.Code.ToUpperInvariant(),12,Mint,lx+3,9,31,26,true,true);
-            Stroke(g,Dim,1.4f,lx+36,20,lx+40,24,lx+44,20);
+            if(!tight)Stroke(g,Dim,1.4f,lx+36,20,lx+40,24,lx+44,20);
         }
         else{ float step=unlocked && W<330?27:32; HeaderButton(g,Back,112,step);HeaderButton(g,Reload,112+step,step); }
         if(home)return;

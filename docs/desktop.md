@@ -1,6 +1,6 @@
-# ADHD+ desktop preview · 0.6.0
+# ADHD+ desktop preview · 0.7.0
 
-[Downloads](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.6.0) · [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+[Downloads](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/tag/v0.7.0) · [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ## Before testing
 
@@ -45,3 +45,11 @@ node --test desktop/test/model.test.cjs
 ```
 
 With a matching Electron executable you can also run `electron desktop/test/smoke.cjs`. It uses a temporary profile and local fixture pages. The checks cover launch, localization, help, session separation, renderer isolation, audio muting, preserving page state, and switching connection modes. They do not authenticate with any service.
+
+## Publishing an update
+
+Use a new numeric version in the Windows assembly, installer and Electron package. Update the localized Changes row in src/Languages.txt before building. The home bell uses those bundled notes, including offline. Preview releases participate in automatic updates.
+
+Validate the five packages. In the draft release, include SHA256SUMS.txt with one lowercase SHA-256 digest, two spaces and the exact filename on each line. On the release owner’s Windows computer run `./tools/sign-update.ps1 ./SHA256SUMS.txt` and upload the resulting binary SHA256SUMS.txt.sig unchanged. Verify the signature and hashes before publishing. The private key stays in the Windows user key container. Keep that user profile and machine available. A new key requires a transition build signed with the previous key or manual reinstallation.
+
+The updater checks public GitHub releases at startup and skips unsigned packages. Linux uses pkexec with dpkg or pacman. macOS requires a writable parent folder and checks the extracted bundle with codesign. The release signature is separate from Apple notarization.

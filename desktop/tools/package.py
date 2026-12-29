@@ -140,7 +140,7 @@ Homepage: {URL}
 Section: video
 Priority: optional
 Installed-Size: {sum(f.stat().st_size for f in opt.rglob('*') if f.is_file())//1024}
-Depends: libc6 (>= 2.36), libgtk-3-0 | libgtk-3-0t64, libnotify4, libnss3, libxss1, libxtst6, libatspi2.0-0 | libatspi2.0-0t64, libx11-xcb1, libdrm2, libgbm1, libasound2 | libasound2t64, libxkbcommon0, libxdamage1, libxrandr2, libcups2 | libcups2t64, libsecret-1-0, ca-certificates, xdg-utils
+Depends: libc6 (>= 2.36), libgtk-3-0 | libgtk-3-0t64, libnotify4, libnss3, libxss1, libxtst6, libatspi2.0-0 | libatspi2.0-0t64, libx11-xcb1, libdrm2, libgbm1, libasound2 | libasound2t64, libxkbcommon0, libxdamage1, libxrandr2, libcups2 | libcups2t64, libsecret-1-0, ca-certificates, xdg-utils, pkexec
 Description: Compact desktop viewer for Reels, TikTok and Shorts
  Watch short videos in separate persistent browser sessions.
 """)

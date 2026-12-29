@@ -2,7 +2,7 @@ name: Desktop preview
 on:
   workflow_dispatch:
   push:
-    branches: [preview/0.6.0]
+    branches: [preview/0.7.0]
     paths: ['desktop/**', 'src/Languages.txt', 'src/fonts/**', 'src/ADHD+.ico', '.github/workflows/desktop-preview.yml']
 permissions:
   contents: read

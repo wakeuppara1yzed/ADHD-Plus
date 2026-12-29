@@ -9,7 +9,7 @@ const node=(tag,text='')=>{
 const logo=i=>{
   const el=node('img');el.alt='';el.src=i===3?'icon.png':'p'+i+'.png';el.draggable=false;return el
 }
-const labels={home:'Home',info:'Info',reset:'Reset',pin:'Pin',close:'Close',min:'Min',reload:'Reload',back:'Back',connection:'Settings',language:'Language',dismiss:'Close'}
+const labels={news:'News',home:'Home',info:'Info',reset:'Reset',pin:'Pin',close:'Close',min:'Min',reload:'Reload',back:'Back',connection:'Settings',language:'Language',dismiss:'Close'}
 function hideMenu(){
   menu.hidden=true;$('#language').setAttribute('aria-expanded','false')
 }
@@ -25,6 +25,21 @@ entry.onclose=()=>{input.value=''}
 function render(s){
   const t=s.labels
   state=s
+  $('#news').hidden=!s.unread
+  const panel=$('#update'),p=s.progress
+  if(p){
+    dialog.close();entry.close();$('#changes').close();hideMenu()
+    $('#update strong').textContent='ADHD+ '+(p.v||'')
+    $('#update p').textContent=t[p.stage]+(p.stage==='Download'?' · '+p.percent+'%':'')
+    const fail=p.stage==='UpdateError'
+    $('#update progress').hidden=fail
+    $('#update progress').value=p.percent||0
+    $('#eta').textContent=p.seconds>0?t.Remaining+' ≈ '+Math.floor(p.seconds/60)+':'+String(p.seconds%60).padStart(2,'0'):''
+    $('#update button').hidden=!fail
+    $('#update button').textContent=t.Close
+    panel.oncancel=e=>{e.preventDefault();if(fail)send('dismissUpdate')}
+    if(!panel.open)panel.showModal()
+  }else panel.close()
   $('[data-action=triple]').hidden=!s.unlocked
   $('[data-action=triple]').setAttribute('aria-pressed',String(s.triple))
   document.body.classList.toggle('unlocked',s.unlocked)
@@ -105,6 +120,15 @@ document.addEventListener('click',e=>{
   if(cmd!=='language')hideMenu()
   if(!cmd)return
   switch(cmd){
+    case 'news':
+      $('#changes strong').textContent=state.labels.News+' · '+state.version
+      $('#changes p').textContent=state.labels.Changes
+      $('#changes p').dir='auto'
+      $('#changes button').textContent=state.labels.Close
+      $('#changes button').onclick=()=>$('#changes').close()
+      $('#changes').showModal()
+      send('news')
+      break
     case 'language':
       menu.hidden=!menu.hidden
       b.setAttribute('aria-expanded',String(!menu.hidden))

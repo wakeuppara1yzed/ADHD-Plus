@@ -1,7 +1,7 @@
 {
   "name": "adhd-plus",
   "productName": "ADHD+",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Reels, TikTok and Shorts in one compact window",
   "main": "bootstrap.cjs",
   "private": true
