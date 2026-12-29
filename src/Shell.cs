@@ -15,7 +15,40 @@ sealed partial class Shell : Form {
     bool stopped, moving, compact, ready, shortcuts;
     const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
 
-    const int ResetSize=15;
+    const int ResetSize=15, Triple=16, RetryPane=17;
+    bool unlocked, triple;
+    Rectangle single;
+    string UnlockFile {get{return Path.Combine(Program.Folder,"x3.enabled");}}
+    void ShowFeed(Feed f){
+        if(f.Alive)f.Wake(scale,triple);
+        else if(!f.Pending){
+            try{f.Open();}catch{f.Failed=true;f.Pending=false;}
+        }
+    }
+    void ToggleTriple(){
+        if(!unlocked)return;
+        var work=Screen.FromControl(this).WorkingArea;
+        if(!triple){
+            RememberSize();single=Bounds;triple=true;
+            if(current<0)current=0;
+            int width=Math.Min(work.Width,Width*3);
+            int x=Math.Max(work.Left,Math.Min(work.Right-width,Left-(width-Width)/2));
+            Bounds=new Rectangle(x,Top,width,Height);
+            LayoutPages();
+            foreach(var f in feeds)if(f!=Active)ShowFeed(f);
+            ShowFeed(Active);
+        }else{
+            foreach(var f in feeds)if(f!=Active)f.Park();
+            triple=false;
+            work=Screen.FromRectangle(single).WorkingArea;
+            Size size=Fit(single.Size,work);
+            Bounds=new Rectangle(Math.Max(work.Left,Math.Min(single.Left,work.Right-size.Width)),
+                Math.Max(work.Top,Math.Min(single.Top,work.Bottom-size.Height)),size.Width,size.Height);
+            LayoutPages();
+            if(Active.Alive)Active.Wake(scale);
+        }
+        hover=-1;hint.RemoveAll();Invalidate();
+    }
     Size lastNormal;
     int lastDpi;
     Point lastOffset;
@@ -68,6 +101,7 @@ sealed partial class Shell : Form {
         return Fit(new Size(width,height),work);
     }
     void RememberSize(){
+        if(triple)return;
         if(WindowState!=FormWindowState.Normal || Width<MinimumSize.Width || Height<MinimumSize.Height)return;
         if(Left<=-30000 || Top<=-30000)return;
         var screen=Screen.FromRectangle(Bounds);
@@ -107,6 +141,7 @@ sealed partial class Shell : Form {
             new Feed(1,"TikTok","For You","https://www.tiktok.com/foryou",this),
             new Feed(2,"Shorts","YouTube","https://www.youtube.com/shorts",this)
         };
+        unlocked=File.Exists(UnlockFile);
         Bounds=StartupBounds();
         RememberSize();
         int dark=1,round=2;
@@ -122,8 +157,12 @@ sealed partial class Shell : Form {
         if(!ready || WindowState==FormWindowState.Minimized)return;
         compact=H<620;
         int y=Px(93);
-        foreach(var f in feeds)f.View.Bounds=new Rectangle(Px(4),y,Math.Max(1,ClientSize.Width-Px(8)),Math.Max(1,ClientSize.Height-y-Px(5)));
-        if(Active!=null && Active.Alive)Active.SizePage(scale);
+        int span=ClientSize.Width-Px(4);
+        foreach(var f in feeds){
+            int left=triple?span*f.Index/3:0,right=triple?span*(f.Index+1)/3:span;
+            f.View.Bounds=new Rectangle(left+Px(4),y,Math.Max(1,right-left-Px(4)),Math.Max(1,ClientSize.Height-y-Px(5)));
+            if((triple || f==Active) && f.Alive)f.SizePage(scale);
+        }
         Invalidate();
     }
     protected override void OnResize(EventArgs e){
@@ -131,28 +170,28 @@ sealed partial class Shell : Form {
         RememberSize();
         if(WindowState==FormWindowState.Minimized){
 
-            if(Active!=null)Active.Park();
+            foreach(var f in feeds)if(triple || f==Active)f.Park();
             stopped=true;
         }else{
             LayoutPages();
-            if(stopped && Active!=null)Active.Wake(scale);
+            if(stopped)foreach(var f in feeds)if(triple || f==Active)f.Wake(scale,triple);
             stopped=false;
         }
     }
     void SelectFeed(int index,bool restart=false){
         if(index< -1 || index>2 || (index==current && !restart))return;
+        if(triple && index<0)ToggleTriple();
+        if(triple){
+            current=index;
+            if(restart)Active.Close();
+            ShowFeed(Active);Invalidate();return;
+        }
         if(Active!=null){
             if(Active.Waiting || (restart && index==current))Active.Close();
             else Active.Park();
         }
         current=index;hover=-1;hint.RemoveAll();
-        if(Active!=null){
-            Feed f=Active;
-            if(f.Alive)f.Wake(scale);
-            else if(!f.Pending){
-                try{f.Open();}catch{f.Failed=true;f.Pending=false;}
-            }
-        }
+        if(Active!=null)ShowFeed(Active);
         Invalidate();
     }
     int checkedAt;
@@ -164,12 +203,12 @@ sealed partial class Shell : Form {
         }
         for(int i=0;i<feeds.Length;i++){
             Feed f=feeds[i];
-            bool front=i==current && !stopped;
+            bool front=(triple || i==current) && !stopped;
             if(f.Pending){
                 f.Attach();
                 if(f.Alive){
                     if(front){
-                        f.Wake(scale);
+                        f.Wake(scale,triple);
                     }else f.Park();
                 }
                 Invalidate();
@@ -214,6 +253,7 @@ sealed partial class Shell : Form {
         }
     }
     void ActionFor(int id){
+        if(id>=RetryPane && id<RetryPane+3){SelectFeed(id-RetryPane,true);return;}
         if(id>=0 && id<3){SelectFeed(id,current==id && feeds[id].Failed);return;}
         switch(id){
             case Language:ShowLanguages();break;
@@ -232,7 +272,8 @@ sealed partial class Shell : Form {
                 Invalidate();break;
             case Browser:foreach(var f in feeds)f.Close();Program.ChangeBrowser();hint.RemoveAll();hover=-1;Invalidate();break;
             case Home:SelectFeed(-1);break;
-            case ResetSize:RestoreBaseSize();break;
+            case Triple:ToggleTriple();break;
+            case ResetSize:if(triple)ToggleTriple();RestoreBaseSize();break;
             case Pin:TopMost=!TopMost;hint.SetToolTip(this,Hint(Pin));Invalidate();break;
             case Min:WindowState=FormWindowState.Minimized;break;
             case Quit:Close();break;
@@ -240,7 +281,11 @@ sealed partial class Shell : Form {
             case Back:if(Active!=null)Active.Navigate(1);break;
             case Reload:if(Active!=null){if(Active.Alive)Active.Navigate(3);else SelectFeed(current,true);}break;
             case Info:
-                ShowPanel(Words.Get("Info"),Words.Get("Help"),true);
+                if(ShowPanel(Words.Get("Info"),Words.Get("Help"),true)){
+                    unlocked=true;
+                    try{Program.WriteChanged(UnlockFile,"1");}catch(IOException){}catch(UnauthorizedAccessException){}
+                    Invalidate();
+                }
                 break;
         }
     }

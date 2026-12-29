@@ -110,7 +110,13 @@ sealed partial class Shell {
             if(hover==Home)Fill(g,C(0x282a31),6,5,106,34,8);
         }
         Mark(g,15,11,22);TextAt(g,"ADHD+",17,Ink,41,0,73,43,true);
-        float slot=W<357?29:36;
+        float slot=home && unlocked?Math.Min(36,(W-200)/5):W<357?29:36;
+        if(unlocked){
+            float x=home?W-3-5*slot-90:Math.Min(176,W-3-4*slot-31);
+            targets[Triple]=new RectangleF(x,6,31,32);
+            Fill(g,triple?C(0x173b34):hover==Triple?C(0x30333a):C(0x1e2026),x,9,31,26,9);
+            TextAt(g,"×3",14,Mint,x,9,31,26,true,true);
+        }
         HeaderButton(g,Quit,W-3-slot,slot-1);HeaderButton(g,Min,W-3-2*slot,slot-1);
         HeaderButton(g,Pin,W-3-3*slot,slot-1);HeaderButton(g,ResetSize,W-3-4*slot,slot-1);
         if(home){
@@ -121,7 +127,7 @@ sealed partial class Shell {
             TextAt(g,Words.Code.ToUpperInvariant(),12,Mint,lx+3,9,31,26,true,true);
             Stroke(g,Dim,1.4f,lx+36,20,lx+40,24,lx+44,20);
         }
-        else{ HeaderButton(g,Back,112,32);HeaderButton(g,Reload,144,32); }
+        else{ float step=unlocked && W<330?27:32; HeaderButton(g,Back,112,step);HeaderButton(g,Reload,112+step,step); }
         if(home)return;
         float tw=(W-20)/3f;
         Fill(g,C(0x1b1c22),8,44,W-16,42,13);
@@ -221,16 +227,22 @@ sealed partial class Shell {
         g.TextRenderingHint=TextRenderingHint.AntiAlias;g.ScaleTransform(scale,scale);
         targets.Clear();
         if(current<0)Landing(g);
-        else if(!Active.Alive){
+        else foreach(var f in feeds){
+            if((!triple && f!=Active) || f.Alive)continue;
+            float left=f.View.Left/scale,width=f.View.Width/scale;
+            var saved=g.Save();
+            g.TranslateTransform(left,0);
+            g.SetClip(new RectangleF(0,93,width,H-93));
             float mid=(H+93)*.5f;
-            Platform(g,current,W*.5f-25,mid-84,50);
-            TextAt(g,Active.ProxyError?Words.Get("Offline"):Active.Waiting?Words.Get("Connecting"):Active.Failed?Words.Get("Failed"):Words.Get("Opening")+Active.Name+"…",18,Ink,0,mid-21,W,31,true,true);
-            if(Active.ProxyError)TextAt(g,Words.Get("Check"),13,Dim,0,mid+5,W,22,false,true);
-            if(Active.Failed){
-                float x=(W-186)*.5f;targets[Retry]=new RectangleF(x,mid+28,186,45);
+            Platform(g,f.Index,width*.5f-25,mid-84,50);
+            TextAt(g,f.ProxyError?Words.Get("Offline"):f.Waiting?Words.Get("Connecting"):f.Failed?Words.Get("Failed"):Words.Get("Opening")+f.Name+"…",18,Ink,0,mid-21,width,31,true,true);
+            if(f.ProxyError)TextAt(g,Words.Get("Check"),13,Dim,0,mid+5,width,22,false,true);
+            if(f.Failed){
+                float x=(width-186)*.5f;targets[RetryPane+f.Index]=new RectangleF(left+x,mid+28,186,45);
                 Fill(g,Mint,x,mid+28,186,45,13);
                 TextAt(g,Words.Get("Retry"),15,Black,x,mid+28,186,45,true,true);
             }
+            g.Restore(saved);
         }
         Header(g);
         Frame(g,C(0x3a3b43),.5f,.5f,W-1,H-1,8);

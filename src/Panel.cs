@@ -77,6 +77,26 @@ sealed partial class Shell {
     }
     sealed class PanelDialog:Form {
         readonly bool info;
+        RectangleF trigger;
+        protected override void OnMouseClick(MouseEventArgs e){
+            base.OnMouseClick(e);
+            if(!info || e.Button!=MouseButtons.Left || !trigger.Contains(e.X/unit,e.Y/unit))return;
+            using(var prompt=new Form{BackColor=BackColor,FormBorderStyle=FormBorderStyle.None,
+                ShowInTaskbar=false,StartPosition=FormStartPosition.CenterParent,AutoScaleMode=AutoScaleMode.None,
+                ClientSize=new Size(U(264),U(70))})
+            using(var font=UiFont("ADHD+",17,true)){
+                using(var shape=Box(0,0,prompt.Width,prompt.Height,U(15)))prompt.Region=new Region(shape);
+                var input=new TextBox{BorderStyle=BorderStyle.None,Font=font,BackColor=BackColor,
+                    ForeColor=Ink,TextAlign=HorizontalAlignment.Center,MaxLength=64,Width=U(174),Left=U(16)};
+                input.Top=(prompt.Height-input.PreferredHeight)/2;
+                var ok=new DialogButton{Primary=true,Text="OK",BackColor=BackColor,
+                    Bounds=new Rectangle(U(196),U(14),U(54),U(42)),DialogResult=DialogResult.OK};
+                prompt.Controls.Add(input);prompt.Controls.Add(ok);prompt.AcceptButton=ok;
+                prompt.KeyPreview=true;
+                prompt.KeyDown+=(sender,key)=>{if(key.KeyCode==Keys.Escape)prompt.DialogResult=DialogResult.Cancel;};
+                if(prompt.ShowDialog(this)==DialogResult.OK && input.Text=="HESOYAM")DialogResult=DialogResult.Yes;
+            }
+        }
         readonly string heading,body,note;
         readonly float unit,w,h,pad,bodyY,bodyH,noteY,noteH,rowsY,sz,titleSize,titleH;
         int U(float n){return (int)Math.Round(unit*n);}
@@ -140,6 +160,14 @@ sealed partial class Shell {
             Paragraph(g,heading,pad,49,inner-36,titleSize,Ink,true,true);
             Paragraph(g,body,pad,bodyY,inner,sz,C(0xd1d2dc),true);
             if(!info)return;
+            using(var font=UiFont(heading,titleSize,true))
+            using(var fmt=new StringFormat()){
+                if(Words.Arabic(heading))fmt.FormatFlags=StringFormatFlags.DirectionRightToLeft;
+                int length=heading.IndexOfAny(new[]{' ','与','と'});
+                fmt.SetMeasurableCharacterRanges(new[]{new CharacterRange(0,length<0?heading.Length:length)});
+                using(var area=g.MeasureCharacterRanges(heading,font,new RectangleF(pad,49,inner-36,titleH),fmt)[0])
+                    trigger=area.GetBounds(g);
+            }
             Fill(g,C(0x21232b),pad,rowsY,inner,148,13);
             Frame(g,C(0x30323c),pad,rowsY,inner,148,13);
             string[] names={"Reels","TikTok","Shorts",Words.Get("Home")};

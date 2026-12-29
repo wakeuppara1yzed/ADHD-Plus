@@ -33,15 +33,16 @@ function start(testPage){
     webPreferences:{...sandbox,preload:here('preload.cjs')}})
   const contents=win.webContents
   let current=-1,ready=false,quitting=false,saveTimer
+  let unlocked=prefs.unlocked===true,single=null
   const tabs=new Map(),popups=new Set()
   const mainFrame=e=>e.sender===contents && e.senderFrame===contents.mainFrame && contents.getURL()===pathToFileURL(local).href
   function save(){
     clearTimeout(saveTimer)
     if(win.isDestroyed())return
-    const rect=win.getNormalBounds()
+    const rect=single||win.getNormalBounds()
     const bounds=savedPlacement(rect,screen.getDisplayMatching(rect))
     try{
-      fs.writeFileSync(settings+'.tmp',JSON.stringify({language,proxy,bounds}),{mode:0o600})
+      fs.writeFileSync(settings+'.tmp',JSON.stringify({language,proxy,bounds,unlocked}),{mode:0o600})
       fs.renameSync(settings+'.tmp',settings)
     }catch(err){console.error('Could not save preferences',err.code)}
   }
@@ -49,12 +50,14 @@ function start(testPage){
     if(!ready||quitting||contents.isDestroyed())return
     const tab=tabs.get(current)
     contents.send('state',{language,labels:lang[language],languages:Object.entries(lang).map(([code,l])=>[code,l.Name]),
-      current,proxy,pinned:win.isAlwaysOnTop(),status:tab?.status,version:app.getVersion()})
+      current,proxy,unlocked,triple:!!single,statuses:feeds.map((_,i)=>tabs.get(i)?.status),pinned:win.isAlwaysOnTop(),status:tab?.status,version:app.getVersion()})
   }
   function layout(){
     const [width,height]=win.getContentSize()
     for(const tab of tabs.values()){
-      tab.view.setBounds({x:4,y:93,width:Math.max(1,width-8),height:Math.max(1,height-98)})
+      const edge=i=>Math.floor((width-4)*i/3)
+      const x=single?edge(tab.index):0,end=single?edge(tab.index+1):width-4
+      tab.view.setBounds({x:x+4,y:93,width:Math.max(1,end-x-4),height:Math.max(1,height-98)})
     }
   }
   function visibility(tab,show){
@@ -62,10 +65,10 @@ function start(testPage){
     if(wc.isDestroyed())return
     tab.view.setVisible(show && tab.status==='ok')
     wc.setAudioMuted(!show)
-    if(tab.loaded)wc.send('visibility',show)
+    if(tab.loaded)wc.send('visibility',show,show && !!single)
   }
   function refresh(tab){
-    visibility(tab,current===tab.index&&!win.isMinimized())
+    visibility(tab,(!!single||current===tab.index)&&!win.isMinimized())
     report()
   }
   function key(e,k){
@@ -120,9 +123,29 @@ function start(testPage){
     void tab.load()
     return tab
   }
+  function toggleTriple(){
+    if(!unlocked)return
+    if(single){
+      const bounds=single
+      single=null
+      for(const tab of tabs.values())if(tab.index!==current)visibility(tab,false)
+      win.setBounds(bounds)
+    }else{
+      if(win.isMaximized())win.unmaximize()
+      single=win.getNormalBounds()
+      const area=screen.getDisplayMatching(single).workArea
+      const width=Math.min(area.width,single.width*3)
+      const x=Math.max(area.x,Math.min(area.x+area.width-width,single.x-Math.floor((width-single.width)/2)))
+      win.setBounds({...single,x,width})
+      if(current<0)current=0
+      feeds.forEach((_,i)=>refresh(tabs.get(i)||create(i)))
+    }
+    layout();select(current)
+  }
   function select(index){
     if(!Number.isInteger(index)||index< -1||index>=feeds.length||quitting)return
-    if(index!==current && tabs.has(current))visibility(tabs.get(current),false)
+    if(index===-1 && single)toggleTriple()
+    if(!single && index!==current && tabs.has(current))visibility(tabs.get(current),false)
     current=index
     if(index>=0){
       const tab=tabs.get(index)||create(index)
@@ -148,6 +171,15 @@ function start(testPage){
   const route=(_e,cmd,arg)=>{
     if(!mainFrame(_e)||quitting)return
     switch(cmd){
+      case 'unlock':
+        if(arg==='HESOYAM'){unlocked=true;save();report()}
+        break
+      case 'triple':toggleTriple();break
+      case 'retry':
+        if(single && Number.isInteger(arg) && arg>=0 && arg<feeds.length){
+          select(arg);if(tabs.get(arg)?.status==='error')reload()
+        }
+        break
       case 'ready':ready=true;report();break
       case 'select':select(arg);break
       case 'back':{
@@ -163,6 +195,7 @@ function start(testPage){
         if(current===-1 && typeof arg==='boolean' && arg!==proxy){clear();proxy=arg;save();report()}
         break
       case 'reset':{
+        if(single)toggleTriple()
         if(win.isMaximized())win.unmaximize()
         const d=screen.getDisplayMatching(win.getBounds())
         const {left,top,screen:id}=savedPlacement(win.getBounds(),d)
@@ -180,7 +213,7 @@ function start(testPage){
   contents.on('before-input-event',key)
   win.on('resize',layout)
   for(const event of ['resize','move'])win.on(event,()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,300)})
-  for(const event of ['minimize','restore'])win.on(event,()=>{if(tabs.has(current))refresh(tabs.get(current))})
+  for(const event of ['minimize','restore'])win.on(event,()=>{for(const tab of tabs.values())refresh(tab)})
   win.on('close',()=>{
     quitting=true;save();ipcMain.off('command',route);clear()
   })

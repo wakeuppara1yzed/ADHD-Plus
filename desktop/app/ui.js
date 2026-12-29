@@ -13,9 +13,22 @@ const labels={home:'Home',info:'Info',reset:'Reset',pin:'Pin',close:'Close',min:
 function hideMenu(){
   menu.hidden=true;$('#language').setAttribute('aria-expanded','false')
 }
+const entry=$('#entry'),input=$('#entry input')
+const notices=names.map((_,i)=>i?$('#notices').appendChild($('.notice').cloneNode(true)):$('.notice'))
+function submit(){
+  send('unlock',input.value)
+  entry.close()
+}
+$('#entry button').onclick=submit
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit()}
+entry.onclose=()=>{input.value=''}
 function render(s){
   const t=s.labels
   state=s
+  $('[data-action=triple]').hidden=!s.unlocked
+  $('[data-action=triple]').setAttribute('aria-pressed',String(s.triple))
+  document.body.classList.toggle('unlocked',s.unlocked)
+  if(s.current>=0){dialog.close();entry.close()}
   document.body.classList.toggle('feed',s.current>=0)
   document.documentElement.lang=s.language
   $('#language').textContent=s.language.toUpperCase()
@@ -50,18 +63,27 @@ function render(s){
   }
   if(s.current>=0)hideMenu()
   Array.from($('nav').children).forEach((b,i)=>b.classList.toggle('selected',i===s.current))
-  const error=s.status==='error'||!s.status
-  $('#notice').hidden=s.current<0 || s.status==='ok'
-  if(!$('#notice').hidden){
-    $('#notice img').src='p'+s.current+'.png'
-    $('#notice h2').textContent=error?t.Failed:t.Opening+' '+names[s.current]+'…'
-    $('#notice p').textContent=error&&s.proxy?'SOCKS5 · 127.0.0.1:10808':''
-    $('#notice button').hidden=!error
-  }
+  notices.forEach((notice,i)=>{
+    const status=s.statuses[i],error=status==='error'||!status
+    notice.hidden=s.current<0||(!s.triple&&s.current!==i)
+    if(notice.hidden)return
+    notice.classList.toggle('loaded',status==='ok')
+    notice.querySelector('img').src='p'+i+'.png'
+    notice.querySelector('h2').textContent=error?t.Failed:t.Opening+' '+names[i]+'…'
+    notice.querySelector('p').textContent=error&&s.proxy?'SOCKS5 · 127.0.0.1:10808':''
+    const retry=notice.querySelector('button')
+    retry.hidden=!error
+    retry.onclick=e=>{e.stopPropagation();send(s.triple?'retry':'reload',i)}
+  })
 }
 function modal(help){
   const t=state.labels
   $('dialog h2').textContent=help?t.Info:t.Settings
+  if(help){
+    const first=t.Info.split(/[ 与と]/u)[0],word=node('span',first)
+    word.onclick=()=>{dialog.close();entry.showModal();input.focus()}
+    $('dialog h2').replaceChildren(word,t.Info.slice(first.length))
+  }
   $('#description').textContent=help?t.Help:(state.proxy?t.ProxyOff:t.ProxyOn)
   $('#keys').hidden=!help
   $('#keys').replaceChildren()

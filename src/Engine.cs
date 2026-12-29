@@ -177,7 +177,7 @@ sealed class Feed {
         string root=Program.UseChrome?Path.Combine(Program.Folder,"ChromeProfile"):Program.Profile;
         if(!Program.ViaHapp)root=Path.Combine(Program.Folder,"System",Program.UseChrome?"Chrome":"Edge");
         string profile=Path.Combine(root,Index==2?"YouTube":Index==1?"TikTok":"Instagram");
-        string args="--lang="+Words.SystemLocale+" --accept-lang="+Words.SystemLocale+" --no-first-run --no-default-browser-check --disable-background-mode --disable-sync "+
+        string args="--autoplay-policy=no-user-gesture-required --lang="+Words.SystemLocale+" --accept-lang="+Words.SystemLocale+" --no-first-run --no-default-browser-check --disable-background-mode --disable-sync "+
             (Program.ViaHapp?"--proxy-server=socks5://127.0.0.1:"+Happ.Port+" --disable-quic "+
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp ":"")+
             "--user-data-dir=\""+profile+"\" --window-size=396,740 --app=\""+new Uri(page).AbsoluteUri+"?"+Token+"\"";
@@ -217,14 +217,14 @@ sealed class Feed {
         Win.SetWindowPos(Window,IntPtr.Zero,-edge,-top,View.Width+edge*2,View.Height+top+edge,0x14);
     }
     public void Park(){
-        if(playback!=null)playback.SetHidden(true);
+        if(playback!=null)playback.Display(false);
         View.Hide();
     }
-    public void Wake(float dpi){
+    public void Wake(float dpi,bool multiple=false){
 
         if(!Alive)return;
         SizePage(dpi);View.Show();View.BringToFront();
-        if(playback!=null)playback.SetHidden(false);
+        if(playback!=null)playback.Display(true,multiple);
         if(View.FindForm().ContainsFocus || Win.GetForegroundWindow()==Window)Win.SetForegroundWindow(View.FindForm().Handle);
         if(View.FindForm().ContainsFocus || Win.GetForegroundWindow()==View.FindForm().Handle)Win.SetFocus(Window);
     }

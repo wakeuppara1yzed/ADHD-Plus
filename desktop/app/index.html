@@ -26,6 +26,7 @@
 <button data-action="info" class="homeOnly"><svg><use href="#info"/></svg></button>
 <button data-action="back" class="feedOnly"><svg><use href="#back"/></svg></button>
 <button data-action="reload" class="feedOnly"><svg><use href="#reload"/></svg></button>
+<button data-action="triple" hidden aria-pressed="false">×3</button>
 <button data-action="reset"><svg><use href="#size"/></svg></button>
 <button data-action="pin"><svg><use href="#pin"/></svg></button>
 <button data-action="min"><svg><use href="#min"/></svg></button>
@@ -40,10 +41,11 @@
 <button id="connection" data-action="connection"></button>
 </main>
 <nav class="feedOnly"></nav>
-<section id="notice" hidden><img alt=""><h2></h2><p></p><button class="primary" data-action="reload" data-i="Retry"></button></section>
+<div id="notices"><section class="notice" hidden><img alt=""><h2></h2><p></p><button class="primary" data-action="reload" data-i="Retry"></button></section></div>
 <dialog>
 <div class="cap"><svg><use href="#mark"/></svg>ADHD+ <span class="spacer"></span><button data-action="dismiss" data-i-title="Close"><svg><use href="#close"/></svg></button></div>
 <h2></h2><p id="description"></p><div id="keys"></div><p id="note"></p>
 <footer><button data-action="dismiss"></button><button class="primary" data-action="apply" data-i="Apply"></button></footer>
 </dialog>
+<dialog id="entry"><input autocomplete="off" spellcheck="false" maxlength="64"><button class="primary">OK</button></dialog>
 </body></html>

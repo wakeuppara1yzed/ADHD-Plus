@@ -44,8 +44,8 @@ nav{display:flex;gap:3px;height:42px;padding:3px;background:#1b1c22;margin:1px 7
 nav button{flex:1;font-size:13px;color:var(--dim)}
 nav img,#keys img{width:20px;height:20px}
 nav .selected{background:#35373f;color:var(--ink);box-shadow:inset 0 0 0 1px #50515c}
-#notice{height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
-#notice img{width:48px}
+.notice{height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.notice img{width:48px}
 h2{font-size:19px;letter-spacing:-.4px;font-weight:600}
 dialog{background:#17181e;border:1px solid #41434d;padding:16px 19px 19px;border-radius:18px;color:inherit;width:min(412px,calc(100vw - 24px));max-height:calc(100vh - 16px);box-shadow:0 14px 40px #0007}
 dialog::backdrop{background:#08090dbf}
@@ -60,6 +60,17 @@ footer{display:flex;gap:8px;margin-top:18px}
 footer button,.primary{flex:1;background:#292c35;font-weight:600;min-height:42px;padding:0 10px}
 .primary{background:var(--mint);color:var(--bg)}
 .primary:hover{background:#a6ffdc}
-#notice button{flex:none;padding:0 32px}
+.notice button{flex:none;padding:0 32px}
 @media(max-height:520px){.art{display:none}#home{justify-content:center}#connection{margin-bottom:0}}
 @media(max-width:355px){header{padding-left:2px;gap:0}#brand{width:92px}#languages{right:42vw}dialog{padding:10px 14px;font-size:13px}}
+
+#notices{display:flex}
+.notice{flex:1;min-width:0;overflow:hidden}
+.notice.loaded{visibility:hidden}
+[data-action=triple]{color:var(--mint);font-weight:600;background:#202229}
+[data-action=triple][aria-pressed=true]{background:#173b34}
+#entry{width:264px;padding:14px}
+#entry[open]{display:flex;gap:8px}
+#entry input{width:0;flex:1;outline:none;border:none;background:transparent;color:var(--ink);font:600 17px Inter,sans-serif;text-align:center;user-select:text}
+#entry button{flex:none;width:54px;height:42px}
+@media(max-width:390px){.unlocked:not(.feed) header{gap:0;padding:0 2px}.unlocked:not(.feed) header button:not(#brand,#language){width:calc((100vw - 150px)/6)}}
