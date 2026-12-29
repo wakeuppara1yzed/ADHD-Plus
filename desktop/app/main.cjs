@@ -32,7 +32,7 @@ function start(testPage){
     minWidth:318,minHeight:484,autoHideMenuBar:true,fullscreenable:false,
     webPreferences:{...sandbox,preload:here('preload.cjs')}})
   const contents=win.webContents
-  let current=-1,ready=false,quitting=false,saveTimer,stepAt=0
+  let current=-1,ready=false,quitting=false,saveTimer
   const tabs=new Map(),popups=new Set()
   const mainFrame=e=>e.sender===contents && e.senderFrame===contents.mainFrame && contents.getURL()===pathToFileURL(local).href
   function save(){
@@ -130,11 +130,6 @@ function start(testPage){
       if(tab.loaded)tab.view.webContents.focus()
     }else{contents.focus();report()}
   }
-  function step(dir){
-    if((dir!==1&&dir!==-1)||Date.now()-stepAt<380)return
-    stepAt=Date.now()
-    select(current<0?(dir===1?0:2):(current+dir+3)%3)
-  }
   function reload(){
     const tab=tabs.get(current)
     if(!tab){if(current>=0)select(current);return}
@@ -155,7 +150,6 @@ function start(testPage){
     switch(cmd){
       case 'ready':ready=true;report();break
       case 'select':select(arg);break
-      case 'step':step(arg);break
       case 'back':{
         const h=tabs.get(current)?.view.webContents.navigationHistory
         if(h?.canGoBack())h.goBack();else select(-1)
@@ -180,20 +174,15 @@ function start(testPage){
       case 'close':win.close();break
     }
   }
-  const gesture=(e,d)=>{
-    if(e.sender===tabs.get(current)?.view.webContents && e.senderFrame===e.sender.mainFrame)step(d)
-  }
   ipcMain.on('command',route)
-  ipcMain.on('step',gesture)
   contents.setWindowOpenHandler(()=>({action:'deny'}))
   contents.on('will-navigate',e=>e.preventDefault())
   contents.on('before-input-event',key)
-  win.on('swipe',(_,direction)=>{if(['left','right'].includes(direction))step(direction==='left'?1:-1)})
   win.on('resize',layout)
   for(const event of ['resize','move'])win.on(event,()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,300)})
   for(const event of ['minimize','restore'])win.on(event,()=>{if(tabs.has(current))refresh(tabs.get(current))})
   win.on('close',()=>{
-    quitting=true;save();ipcMain.off('command',route);ipcMain.off('step',gesture);clear()
+    quitting=true;save();ipcMain.off('command',route);clear()
   })
   win.once('ready-to-show',()=>win.show())
   win.loadFile(local)

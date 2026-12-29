@@ -16,7 +16,6 @@ using System.Collections.Generic;
 
 static class Win {
     [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] internal static extern short GetAsyncKeyState(int virtualKey);
     [DllImport("user32.dll")] internal static extern bool RegisterHotKey(IntPtr h, int id,uint mods,uint key);
     [DllImport("user32.dll")] internal static extern bool UnregisterHotKey(IntPtr h, int id);
     [DllImport("user32.dll")] internal static extern IntPtr SetParent(IntPtr h, IntPtr parent);

@@ -1,7 +1,7 @@
 ﻿ADHD+ 0.6.0   /   Windows 10 and 11, x64
 
-Open Reels, TikTok or Shorts. Drag sideways across the platform bar to
-switch services. Use the mouse wheel to browse videos. Opened feeds stay in memory.
+Open Reels, TikTok or Shorts. Click a platform name to switch feeds.
+Use the mouse wheel to browse videos. Opened feeds stay in memory.
 Switching pauses the video. Return to resume it. A manually paused video
 stays paused. Reloading, switching browsers or connection modes, and
 closing the app end the current viewing session.

@@ -13,7 +13,7 @@
 
 1. Start the app from Applications or the Linux application menu. Resize it, move it and close it normally. Open it again and check the position. Click the phone icon to restore the initial dimensions.
 2. Open the language menu and try two languages, including Arabic. Check the help panel. Close and reopen the app to verify that the language is saved.
-3. Open Reels, TikTok and Shorts in turn. Try a swipe across the platform bar and the Alt or Option shortcuts. Check the back and reload controls.
+3. Open Reels, TikTok and Shorts in turn. Try the platform buttons and Alt or Option shortcuts. Verify horizontal scrolling never changes the active feed. Check the back and reload controls.
 4. Sign in directly on each site you intend to use. Restart and check whether your session remains active. A website may ask you to sign in again.
 5. Play a video, switch platforms and listen for background audio. Return to the first feed. Repeat after manually pausing a video and after minimizing the window. Feed position is kept only for the current session.
 6. If you normally like videos, check whether a like you choose to make persists when you revisit that video. Note any message shown by the site.
@@ -33,7 +33,7 @@ From the repository root, run the following command on each target platform.
 python3 desktop/tools/package.py
 ```
 
-The native Mac build verifies the Mach-O architecture, signs the bundle locally, launches it, archives it with ditto and checks the signature after extraction. On Intel, the optional `--also-arm64` flag builds a second archive and verifies its signature. Running the ARM build still requires an Apple silicon machine.
+The native Mac build verifies the Mach-O architecture, signs the bundle locally, launches it, archives it with ditto and checks the signature after extraction. On macOS, the optional `--both-mac` flag builds both architectures and verifies both signatures. The launch test runs on the native architecture.
 
 The Linux build creates a Debian package and an Arch package. The app runs under Xvfb on the host. Distro containers install the actual packages and check executable permissions and shared libraries. Output goes to `desktop/dist/`. GitHub Actions also supports manual runs from the Actions tab.
 

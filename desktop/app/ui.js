@@ -102,25 +102,5 @@ document.addEventListener('keydown',e=>{
     menu.children[(pos+(e.key==='ArrowDown'?1:-1)+menu.children.length)%menu.children.length].focus()
   }
 })
-let first,skipClick=false,delta=0,previous=0
-for(const area of [$('nav'),$('#home')]){
-  area.onpointerdown=e=>{if(e.button===0)first={x:e.clientX,y:e.clientY}}
-  area.onpointercancel=()=>{first=null}
-  area.addEventListener('click',e=>{if(skipClick){e.stopImmediatePropagation();skipClick=false}},true)
-  area.onpointerup=e=>{
-    if(!first)return
-    const dx=e.clientX-first.x,dy=e.clientY-first.y;first=null
-    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){
-      skipClick=true;setTimeout(()=>{skipClick=false},180);send('step',dx<0?1:-1)
-    }
-  }
-  area.onwheel=e=>{
-    const d=e.shiftKey?e.deltaY:e.deltaX
-    if(!d)return
-    if(Date.now()-previous>220)delta=0
-    previous=Date.now();delta+=d
-    if(Math.abs(delta)>65){send('step',Math.sign(delta));delta=0}
-  }
-}
 api.observe(render)
 send('ready')

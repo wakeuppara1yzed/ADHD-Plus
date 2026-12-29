@@ -4,7 +4,7 @@
 
 [**下载 Windows x64 版**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**macOS 和 Linux 预览版**](#preview) · [VPN 和代理设置](#vpn) · [所有版本](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [支持项目](#donate)
 
-**在一个手机屏幕大小的窗口中观看 Instagram Reels、TikTok 和 YouTube Shorts。** 左右滑动即可切换平台，返回时可以继续观看。每个平台都有独立的账号、关注列表和推荐内容。
+**在一个手机屏幕大小的窗口中观看 Instagram Reels、TikTok 和 YouTube Shorts。** 点击名称即可切换平台，返回时可以继续观看。每个平台都有独立的账号、关注列表和推荐内容。
 
 <img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home-zh.png" width="320" alt="ADHD+">
 
@@ -48,7 +48,7 @@
 | 操作 | 方法 |
 | --- | --- |
 | 浏览视频 | 在视频上滚动鼠标滚轮 |
-| 切换平台 | 在平台栏左右拖动，或点击平台名称 |
+| 切换平台 | 点击上方的平台名称 |
 | 打开 Reels、TikTok、Shorts | 分别按 **Alt + 1**、**Alt + 2**、**Alt + 3** |
 | 返回主页 | 点击 **ADHD+** 或按 **Alt + Home** |
 | 恢复默认大小 | 点击图钉左侧的手机图标 |

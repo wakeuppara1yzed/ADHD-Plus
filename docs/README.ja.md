@@ -4,7 +4,7 @@
 
 [**Windows x64 版をダウンロード**](https://github.com/wakeuppara1yzed/ADHD-Plus/releases/download/v0.6.0/ADHD-Plus-Setup-0.6.0-x64.exe) · [**macOS・Linux プレビュー版**](#preview) · [VPN とプロキシの設定](#vpn) · [リリース一覧](https://github.com/wakeuppara1yzed/ADHD-Plus/releases) · [開発を支援する](#donate)
 
-**Instagram Reels、TikTok、YouTube Shorts をスマートフォンほどの大きさのウィンドウで楽しめます。** 横にスワイプしてサービスを切り替え、戻ったときに続きを再生できます。アカウント、フォロー、おすすめはサービスごとに独立しています。
+**Instagram Reels、TikTok、YouTube Shorts をスマートフォンほどの大きさのウィンドウで楽しめます。** クリックでサービスを切り替え、戻ったときに続きを再生できます。アカウント、フォロー、おすすめはサービスごとに独立しています。
 
 <img src="https://raw.githubusercontent.com/wakeuppara1yzed/ADHD-Plus/v0.6.0/docs/home-ja.png" width="320" alt="ADHD+">
 
@@ -48,7 +48,7 @@ Windows 10 バージョン 1809 以降または Windows 11（x64）、インタ�
 | 操作 | 方法 |
 | --- | --- |
 | 動画を送る、戻す | 動画の上でマウスホイールを回します |
-| サービスを切り替える | 上部のバーを左右にドラッグするか、サービス名をクリックします |
+| サービスを切り替える | 上部のサービス名をクリックします |
 | Reels、TikTok、Shorts を開く | 順に **Alt + 1**、**Alt + 2**、**Alt + 3** |
 | ホームに戻る | **ADHD+** をクリックするか **Alt + Home** |
 | 標準サイズに戻す | ピンの左にあるスマートフォンのアイコン |

@@ -1,7 +1,7 @@
-// This isolated preload has no page-facing API. It only handles media and gestures.
+// This isolated preload has no page-facing API. It only handles media playback.
 const {ipcRenderer}=require('electron')
 if(process.isMainFrame){
-  let hidden=false, resume=new Map(), first
+  let hidden=false, resume=new Map()
   function stop(media){
     if(media instanceof HTMLMediaElement && !media.paused && !media.ended){
       if(!resume.has(media))resume.set(media,media.currentSrc)
@@ -19,16 +19,4 @@ if(process.isMainFrame){
       resume.clear()
     }
   })
-  document.addEventListener('pointerdown',e=>{
-    first=e.isTrusted && e.button===0 && e.isPrimary && !e.target.closest?.('input,textarea,button,select,[contenteditable=true],[role=slider]')?
-      {x:e.clientX,y:e.clientY,id:e.pointerId}:null
-  },true)
-  document.addEventListener('pointerup',e=>{
-    const f=first
-    first=null
-    if(!e.isTrusted||!f||f.id!==e.pointerId)return
-    const dx=e.clientX-f.x
-    if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(e.clientY-f.y)*1.6)ipcRenderer.send('step',dx<0?1:-1)
-  },true)
-  document.addEventListener('pointercancel',()=>{first=null},true)
 }

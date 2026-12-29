@@ -188,7 +188,7 @@ sealed partial class Shell {
         float title=y-(compact?66:80);
         if(title>129)Art(g,(title+50)/2,Math.Min(W/275,Math.Min(1.32f,(title-62)/173)));
         TextAt(g,Words.Get("Choose"),compact?23:27,Ink,0,title,W,38,true,true);
-        TextAt(g,Words.Get("Swipe"),14,Dim,0,title+38,W,22,false,true);
+        TextAt(g,Words.Get("ChooseHint"),14,Dim,0,title+38,W,22,false,true);
         for(int i=0;i<3;i++){
             float top=y+i*(rh+gap),cy=top+rh/2;
             targets[i]=new RectangleF(x,top,width,rh);

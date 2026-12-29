@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Drawing;
@@ -10,9 +10,9 @@ sealed partial class Shell : Form {
     readonly Timer pulse=new Timer{Interval=28};
     readonly ToolTip hint=new ToolTip{InitialDelay=380,ReshowDelay=120,AutoPopDelay=4500};
     readonly Dictionary<int, RectangleF> targets=new Dictionary<int, RectangleF>();
-    int current=-1, hover=-1, down=-1, downX,downY, lastGesture, lastWheel, wheelTotal;
+    int current=-1, hover=-1, down=-1;
     float scale=1;
-    bool stopped, moving, compact, ready, held, tracking, shortcuts; int dragX,dragY,dragTime;
+    bool stopped, moving, compact, ready, shortcuts;
     const int Home=4, Back=5, Reload=6, Pin=7, Min=8, Quit=9, Retry=10, Info=11, Browser=12, Language=13, Connection=14;
 
     const int ResetSize=15;
@@ -146,7 +146,6 @@ sealed partial class Shell : Form {
             else Active.Park();
         }
         current=index;hover=-1;hint.RemoveAll();
-        lastGesture=Program.Now;
         if(Active!=null){
             Feed f=Active;
             if(f.Alive)f.Wake(scale);
@@ -155,10 +154,6 @@ sealed partial class Shell : Form {
             }
         }
         Invalidate();
-    }
-    void Step(int d){
-        if(Program.Since(lastGesture)<460 && current>=0)return;
-        SelectFeed(current<0?(d>0?0:2):(current+3+d)%3);
     }
     int checkedAt;
 
@@ -187,28 +182,8 @@ sealed partial class Shell : Form {
         bool manualPause=feeds[0].ManualPause || feeds[1].ManualPause || feeds[2].ManualPause;
         string caption=Program.Caption+(manualPause?" · "+Words.Get("Pause"):"");
         if(Text!=caption)Text=caption;
-        // Only watch for a horizontal left-button drag inside the current feed.
-        // No global input hook, keyboard capture, page content or browser add-on.
         bool foreground=(Win.GetForegroundWindow()==Handle || (Active!=null && Active.Alive && Win.GetForegroundWindow()==Active.Window)) && !stopped;
         if(foreground!=shortcuts)SetShortcuts(foreground);
-        if(!foreground || Active==null || !Active.Alive || moving){
-            held=false;tracking=false;return;
-        }
-        bool left=Win.GetAsyncKeyState(1)<0;
-        if(left){
-            Point p=PointToClient(Cursor.Position);
-            if(!held){
-                tracking=Active.View.Bounds.Contains(p) && p.Y>Px(125) && p.Y<Height-Px(32);
-                dragX=p.X;dragY=p.Y;dragTime=Program.Now;
-            }else if(tracking){
-                int dx=p.X-dragX,dy=Math.Abs(p.Y-dragY);
-                if(Program.Since(dragTime)>1050 || (dy>Px(24) && dy>Math.Abs(dx)))tracking=false;
-                else if(Math.Abs(dx)>Px(64) && Math.Abs(dx)>dy*1.6){
-                    tracking=false;Step(dx<0?1:-1);
-                }
-            }
-        }else tracking=false;
-        held=left;
     }
     void SetShortcuts(bool enable){
         shortcuts=enable;
@@ -272,7 +247,7 @@ sealed partial class Shell : Form {
     protected override void OnMouseDown(MouseEventArgs e){
         base.OnMouseDown(e);
         if(e.Button!=MouseButtons.Left)return;
-        down=Hit(e.X,e.Y);downX=e.X;downY=e.Y;
+        down=Hit(e.X,e.Y);
         if(down<0 && e.Y<Px(44)){
             Win.ReleaseCapture();Win.SendMessage(Handle,0xa1,(IntPtr)2,IntPtr.Zero);return;
         }
@@ -280,9 +255,6 @@ sealed partial class Shell : Form {
     }
     protected override void OnMouseMove(MouseEventArgs e){
         base.OnMouseMove(e);
-        if(moving && e.Button==MouseButtons.Left && downY>=Px(44) && Math.Abs(e.X-downX)>Px(48) && Math.Abs(e.X-downX)>Math.Abs(e.Y-downY)*1.4){
-            moving=false;Capture=false;down=-1; Step(e.X<downX?1:-1);return;
-        }
         int next=Hit(e.X,e.Y);if(next==hover)return;
         hover=next;Cursor=hover<0?Cursors.Default:Cursors.Hand;
         hint.SetToolTip(this,Hint(hover));Invalidate();
@@ -301,7 +273,8 @@ sealed partial class Shell : Form {
         if(key==(Keys.Alt|Keys.D1)||key==(Keys.Alt|Keys.D2)||key==(Keys.Alt|Keys.D3)){
             SelectFeed((int)(key&Keys.KeyCode)-(int)Keys.D1);return true;
         }
-        if(key==Keys.Left || key==Keys.Right){Step(key==Keys.Right?1:-1);return true;}
+        if(key==Keys.Right){SelectFeed((current+1)%feeds.Length);return true;}
+        if(key==Keys.Left){SelectFeed(current<=0?feeds.Length-1:current-1);return true;}
         if(key==Keys.F5 && Active!=null){ActionFor(Reload);return true;}
         return base.ProcessCmdKey(ref msg,key);
     }
@@ -318,13 +291,6 @@ sealed partial class Shell : Form {
             bool l=p.X<r,rt=p.X>=ClientSize.Width-r,t=p.Y<r,b=p.Y>=ClientSize.Height-r;
             m.Result=(IntPtr)(t?(l?13:rt?14:12):b?(l?16:rt?17:15):l?10:rt?11:1);
             return;
-        }
-        if(ready && (m.Msg==0x20e || (m.Msg==0x20a && (ModifierKeys&Keys.Shift)!=0))){
-            if(Program.Since(lastWheel)>250)wheelTotal=0;
-            wheelTotal+=unchecked((short)(m.WParam.ToInt64()>>16))*(m.Msg==0x20a?-1:1);
-            lastWheel=Program.Now;
-            if(Math.Abs(wheelTotal)>=64){Step(Math.Sign(wheelTotal));wheelTotal=0;}
-            m.Result=IntPtr.Zero;return;
         }
         if(m.Msg==0x2e0 && ready){
             scale=(m.WParam.ToInt32()&0xffff)/96f;

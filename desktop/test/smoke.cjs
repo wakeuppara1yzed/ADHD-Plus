@@ -35,7 +35,17 @@ app.whenReady().then(async()=>{
   const first=tabs.get(0).view.webContents
   assert.equal(await first.executeJavaScript('typeof require+":"+typeof window.shellAPI'),'undefined:undefined')
   await first.executeJavaScript('window.marker=123')
-  select(1)
+  await run(`(()=>{
+    const nav=document.querySelector('nav')
+    nav.dispatchEvent(new PointerEvent('pointerdown',{clientX:240,clientY:25,button:0}))
+    nav.dispatchEvent(new PointerEvent('pointerup',{clientX:40,clientY:25,button:0}))
+    nav.dispatchEvent(new WheelEvent('wheel',{deltaX:120}))
+    nav.dispatchEvent(new WheelEvent('wheel',{deltaY:120,shiftKey:true}))
+  })()`)
+  await wait(180)
+  assert.equal(tabs.size,1)
+  assert.equal(first.isAudioMuted(),false)
+  await run('document.querySelectorAll("nav button")[1].click()')
   await until(()=>tabs.get(1)?.loaded,'second feed')
   assert.ok(first.isAudioMuted())
   assert.notEqual(first.session,tabs.get(1).view.webContents.session)

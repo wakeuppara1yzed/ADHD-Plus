@@ -174,7 +174,8 @@ if __name__ == '__main__':
             macos(root, ARCH)
         else:
             linux(root)
-    if MAC and ARCH=='x64' and '--also-arm64' in sys.argv:
+    if MAC and '--both-mac' in sys.argv:
+        other = 'arm64' if ARCH == 'x64' else 'x64'
         with tempfile.TemporaryDirectory() as work:
-            runtime(Path(work), 'arm64')
-            macos(Path(work), 'arm64')
+            runtime(Path(work), other)
+            macos(Path(work), other)

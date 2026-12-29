@@ -8,7 +8,7 @@
 
 **Instagram Reels, TikTok, and YouTube Shorts in one phone-sized window on Windows, macOS and Linux.**
 
-ADHD+ puts all three feeds within a sideways swipe. Scroll to watch the next video on the current platform, or drag across the platform bar to move to another one. Each service keeps its own recommendations, follows, and account.
+Click a platform name to switch feeds. Scroll to watch the next video. Each service keeps its own recommendations, follows, and account.
 
 The window opens at about 394 × 780 pixels. You can tuck it beside a chat, resize it to fit a second monitor, or pin it above another window. If you prefer the keyboard, press **Alt + 1**, **Alt + 2**, or **Alt + 3** to jump straight to a feed.
 
@@ -49,7 +49,7 @@ You need Windows 10 version 1809 or later, or Windows 11, on an x64 PC with inte
 
 ## Key features
 
-- **One window for three platforms.** Switch between Reels, TikTok, and Shorts with a swipe or a keyboard shortcut.
+- **One window for three platforms.** Switch between Reels, TikTok, and Shorts with a click or a keyboard shortcut.
 - **Personalized feeds.** Sign in on each platform and keep your sessions in dedicated browser profiles.
 - **Always on top.** Pin the resizable window beside another app.
 - **[Optional Happ integration](#optional-happ-connection).** Route video feeds through a local SOCKS5 proxy.
@@ -60,7 +60,7 @@ You need Windows 10 version 1809 or later, or Windows 11, on an x64 PC with inte
 | Action | How |
 | --- | --- |
 | Browse videos | Scroll up or down over the feed |
-| Switch platforms | Drag left or right across the platform bar, or click a platform name |
+| Switch platforms | Click a platform name in the top bar |
 | Jump to Reels, TikTok, or Shorts | Press **Alt + 1**, **Alt + 2**, or **Alt + 3**, respectively |
 | Return home | Click **ADHD+** or press **Alt + Home** |
 | Restore the default size | Click the phone icon to the left of the pin. The app restores its monitor, position and size on launch. If the monitor is unavailable, the window opens on an available display. |
